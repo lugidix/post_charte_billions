@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="lcb-attente" viewBox="-46.75 -51.3 93.5 102.6"><title>Attente</title><style>@keyframes lcb-tourner{to{stroke-dashoffset:calc(var(--o) - 191.83px)}}
-.lcb-attente path{fill:none;stroke:var(--encre,#0B0B0B);stroke-width:17;stroke-dashoffset:var(--o)}
-.lcb-attente .tour{animation:lcb-tourner 1300ms linear infinite}
-.lcb-attente .fil{--o:-117.3px;stroke-dasharray:117 74.83}
-.lcb-attente .halo{--o:-108.8px;stroke:var(--fond,#FFF);stroke-width:33.4;stroke-dasharray:134 57.83}
-.lcb-attente rect{fill:var(--encre,#0B0B0B)}.lcb-attente .vide{fill:var(--fond,#FFF)}@media(prefers-reduced-motion:reduce){.lcb-entree .t,.lcb-attente .tour{animation:none}}
-</style><rect x="-8.5" y="-51.3" width="17" height="51.3"/><path class="tour halo" d="M-21.25-17H21.25A17 17 0 0 1 21.25 17H-21.25A17 17 0 0 1-21.25-17Z"/><path class="tour fil" d="M-21.25-17H21.25A17 17 0 0 1 21.25 17H-21.25A17 17 0 0 1-21.25-17Z"/><rect class="vide" x="-17" y="8" width="34" height="18"/><rect x="-8.5" y="-.3" width="17" height="51.6"/></svg>
