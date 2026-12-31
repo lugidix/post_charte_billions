@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : les polices</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Ortica Linear";font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica Linear";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-500-normal.woff2) format("woff2")}
+/* Ronzino est un peu plus grande : ramenée à la hauteur d'Apfel */
+@font-face{font-family:"Ronzino";font-weight:400;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:500;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:400;font-style:italic;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-400-italic.woff2) format("woff2")}
+/* Secours réglés pour que la page ne bouge pas pendant le chargement */
+@font-face{font-family:"Ortica secours";src:local("Palatino Linotype"),local("Palatino"),local("Georgia");size-adjust:103%;ascent-override:99%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:"Apfel secours";src:local("Segoe UI");size-adjust:96.6%;ascent-override:96.5%;descent-override:29%;line-gap-override:0%}
+
+:root{
+  --nuit:#0A1730;--givre:#E6EBF5;--brume:#8FA0BF;--ardoise:#3F557F;--cuivre:#D48257;--cuivre-fonce:#8D481F;
+  --titres:"Ortica Linear","Ortica secours","Palatino Linotype",Georgia,serif;
+  --texte:"Apfel Grotezk","Apfel secours","Segoe UI",Arial,sans-serif;
+  --montants:"Ronzino","Apfel secours","Segoe UI",Arial,sans-serif;
+  --t-phrase:clamp(2.75rem,1.4rem + 5.6vw,7.5rem);
+  --t-chiffre:clamp(4rem,2.886rem + 4.571vw,7rem);
+  --t-1:clamp(2.5rem,1.625rem + 3.592vw,5.25rem);
+  --t-2:clamp(1.75rem,1.379rem + 1.524vw,2.75rem);
+  --t-3:clamp(1.375rem,1.282rem + .381vw,1.625rem);
+  --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
+  --t-texte:1.125rem;
+  --t-petit:clamp(.875rem,.82rem + .225vw,1rem);
+  --marge:12vw;
+  --courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--nuit)}
+canvas{display:block;width:100%}
+body{margin:0;background:var(--nuit);color:var(--givre);font:400 var(--t-texte)/1.7 var(--texte);letter-spacing:.01em;font-kerning:normal;font-synthesis:none}
+h1,h2,h3,p,dl,dd,table{margin:0;font-weight:400}
+
+/* Titres : capitales à deux tailles. Une seule grande lettre, au premier mot du titre ; .np la redonne à un nom propre ou à un sigle. */
+.titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.titre span{display:inline-block}
+.titre>span:first-child::first-letter,.titre .np::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+.titre .v{--k:-.09em}.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
+.titre b{font-weight:400;white-space:nowrap}
+.titre .bord{margin-left:.05em} /* A, V, W, Y en début de ligne : l'empattement ne sort plus de la marge */
+.t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}.t3{font-size:var(--t-3)}
+/* La phrase qui ouvre un chapitre : bas de casse, une seule graisse */
+.phrase{font:300 var(--t-phrase)/1.06 var(--titres);letter-spacing:-.015em;text-wrap:balance}
+.chapo{font-size:var(--t-chapo);line-height:1.55;letter-spacing:0;max-width:24em;text-wrap:balance}
+.texte{max-width:22.5em;text-wrap:pretty}
+.petit{font-weight:500;font-size:var(--t-petit);line-height:1.55;letter-spacing:.02em}
+.montant{font-family:var(--montants);font-variant-numeric:tabular-nums;letter-spacing:0}
+em{font-family:var(--montants);font-style:italic;letter-spacing:0}
+sup{font-size:.62em;line-height:0;vertical-align:baseline;position:relative;top:-.52em}
+
+section,footer{position:relative;padding-block:100px}
+.claire{background:var(--givre);color:var(--nuit)}
+/* Sept colonnes : trois pour les mots, quatre pour ce qu'ils montrent */
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:36px;margin-inline:var(--marge)}
+.dit{grid-column:1/4}.vu{grid-column:4/8;min-width:0}
+.d{margin-inline:var(--marge)}
+.titre+.texte{margin-top:20px}
+
+/* Premier écran : la soie à droite, coupée net */
+.une{min-height:min(100svh,900px);padding-block:72px 84px;display:flex;flex-direction:column;justify-content:space-between;overflow:clip}
+.une canvas{position:absolute;right:0;top:0;width:34vw;height:100%}
+.une>:not(canvas){position:relative}
+.une .signe{display:block;fill:currentColor;height:150px;width:119.8px;margin-left:var(--marge)}
+.une h1{margin-top:64px}
+.une .d{margin-right:0;max-width:52vw}
+.une p{margin-top:28px}
+/* Le lien : souligné par le filet, qui monte au-dessus des lettres au survol */
+.lien{position:relative;display:inline-block;margin-top:40px;padding:10px 0 12px;min-height:44px;line-height:1.3;color:inherit;text-decoration:none}
+.lien::before{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--cuivre);transition:transform var(--court) var(--courbe)}
+.lien span{position:relative;-webkit-text-stroke:7px var(--nuit);paint-order:stroke fill}
+.lien:is(:hover,:focus-visible)::before{transform:translateY(-36px)}
+.lien:focus-visible{outline:1px solid var(--givre);outline-offset:10px;border-radius:2px}
+
+/* La phrase posée sur la toile */
+.ouvre{padding-top:0}
+.sur{position:relative}
+.sur canvas{height:clamp(560px,50vw,800px)}
+.sur .phrase{position:absolute;left:calc(var(--marge) + (100vw - 2*var(--marge) + 36px)/7);top:50%;transform:translateY(-50%);width:max-content}
+.suite{margin-top:100px}
+.signes{letter-spacing:.14em}
+.basse{font:300 var(--t-2)/1.45 var(--titres);margin-top:28px}
+
+/* L'échelle */
+.ech{row-gap:52px;margin-top:72px;align-items:baseline}
+.ech dt{grid-column:1/3}.ech dd{grid-column:3/8}
+.ech dt span{display:block;color:var(--brume);font-weight:400}
+
+/* La page de lecture : les notes à gauche, sur la ligne du paragraphe */
+.page{align-items:baseline;margin-top:28px}
+.page>*{grid-column:3/8}.page .note{grid-column:1/3;color:var(--ardoise);max-width:17em;text-wrap:balance}
+.page p.texte{margin-top:1.7em}
+
+/* Les chiffres */
+.chiffre{font:400 var(--t-chiffre)/1 var(--titres);font-feature-settings:"lnum";letter-spacing:0;margin-left:-.02em}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;text-align:right;padding:0 0 10px}td{text-align:right;padding:7px 0}
+th:first-child,td:first-child{text-align:left}
+
+/* Le nom : corps = 0,3794 fois la hauteur du signe, ligne de base sur celle du B */
+.sig{position:relative;height:var(--h);width:max-content;fill:currentColor}
+.sig svg{display:block;height:var(--h);width:calc(var(--h)*.7986)}
+.sig .titre{position:absolute;white-space:nowrap;line-height:0;left:calc(var(--h)*(.7986 + var(--e)));font-size:calc(var(--h)*var(--c));transform:translateY(-.492em)}
+.ligne{--c:.3794;--e:.333}.ligne .titre{top:calc(var(--h)*.6806)}
+.pile{--c:.19;--e:.25}.pile .titre:nth-of-type(1){top:calc(var(--h)*.3232)}.pile .titre:nth-of-type(2){top:calc(var(--h)*.5887)}.pile .titre:nth-of-type(3){top:calc(var(--h)*.8542)}
+
+/* Une signature sur une ligne est 5,82 fois plus large que haute */
+.grand{--h:min(100px,7vw);margin-bottom:84px}.pile{--h:168px}.bas{--h:56px}
+footer{padding-block:88px}
+
+@media(max-width:860px){
+  :root{--marge:26px}
+  section{padding-block:76px}
+  .g{display:block}.vu{margin-top:44px}
+  .grand,.bas{--h:min(56px,calc((100vw - 52px)/5.9))}.grand{margin-bottom:64px}.pile{--h:132px}
+  /* La soie passe sous les mots */
+  .une{padding-block:44px 0;min-height:0}
+  .une .signe{height:120px;width:95.8px}
+  .une h1{margin-top:52px}.une .d{max-width:none;margin-right:var(--marge)}
+  .une canvas{position:static;width:100%;height:210px;order:3;margin-top:52px}
+  .sur canvas{height:560px}
+  .sur .phrase{left:calc(100vw/6 + 8px);max-width:calc(100vw*5/6 - 34px)}
+  .suite{margin-top:64px}
+  .ech{margin-top:16px}.ech dt{padding-top:44px}.ech dt span{display:inline;margin-left:.6em}.ech dd{margin-top:6px}
+  .page .note{margin-top:30px;max-width:none}
+  .page .note+.texte{margin-top:6px}
+}
+/* Sous 390 px, les titres se règlent sur le mot le plus long */
+@media(max-width:389px){:root{--t-1:min(2.5rem,calc((100vw - 52px)/7.3));--t-2:min(1.75rem,calc((100vw - 52px)/11.6))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 805 1008"><path fill-rule="evenodd" d="M203 0H476V21C417.2 21 392 33.6 392 84V315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H392V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/><path d="M392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><path d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55Z"/><path d="M742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/></symbol>
+</defs></svg>
+
+<main>
+<section class="une">
+  <canvas data-etoffe="soie" role="img" aria-label="Une nappe de soie, éclairée par la gauche"></canvas>
+  <svg class="signe" role="img" aria-label="Les cents billions"><use href="#logo"/></svg>
+  <div class="d">
+    <h1 class="titre t1"><span class="t">Trois</span> polices,<br>trois rôles</h1>
+    <p class="chapo">Ortica annonce, Apfel explique, Ronzino range les montants. Chacune reste à sa place.</p>
+    <a class="lien" href="#ortica"><span>Lire le système</span></a>
+  </div>
+</section>
+
+<section class="ouvre" id="ortica">
+  <div class="sur"><canvas class="metier" data-etoffe="phrase" aria-hidden="true"></canvas><p class="phrase">Des pointes fines,<br>des courbes pleines</p></div>
+  <div class="g suite">
+    <div class="dit">
+      <h2 class="titre t2" id="voix"><span class="l">La</span> voix qui annonce</h2>
+      <p class="texte">Ortica ressemble au monogramme. Vous la trouvez dans les titres, dans le nom et dans les grands chiffres, en capitales et jamais en gras. Une seule chose passe en bas de casse&nbsp;: la phrase qui ouvre un chapitre.</p>
+    </div>
+    <div class="vu">
+      <p class="signes titre t2">À Â Ç É È Ê Ë Î Ï Ô Œ Ù Û Ü Ÿ «&nbsp;»&nbsp;’&nbsp;€&nbsp;¢</p>
+      <p class="basse">abcdefghijklm<wbr>nopqrstuvwxyz<br>à â ç é è ê î ô œ ù</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="titre t2 d" id="echelle"><span>Une</span> échelle courte</h2>
+  <dl class="g ech">
+    <dt class="petit">Phrase de chapitre<span>44 à 120 px</span></dt><dd class="phrase">Rien ne se perd</dd>
+    <dt class="petit">Titre 1<span>40 à 84 px</span></dt><dd class="titre t1"><span class="v bord">Vos</span> <span>outils</span><br><span>réunis</span></dd>
+    <dt class="petit">Titre 2<span>28 à 44 px</span></dt><dd class="titre t2"><span>Un</span> <span>expert</span> <span class="p">par</span> <span>domaine</span></dd>
+    <dt class="petit">Titre 3<span>22 à 26 px</span></dt><dd class="titre t3"><span>Sites,</span> <span class="p">plans,</span> <span class="t">tableaux,</span> <span class="v">visuels</span></dd>
+    <dt class="petit">Chapô<span>20 à 24 px</span></dt><dd class="chapo">Vous décrivez ce qui coince, un expert du domaine prend la suite, et toute l’équipe veille au résultat.</dd>
+    <dt class="petit">Texte<span>18 px</span></dt><dd class="texte">Apfel Grotezk reste ronde et ouverte. Elle se tient en retrait, pour que vous lisiez la phrase avant de voir la lettre.</dd>
+    <dt class="petit">Petit texte<span>14 à 16 px</span></dt><dd class="petit">Une légende, une date, l’aide d’un champ.</dd>
+  </dl>
+</section>
+
+<section class="claire">
+  <h2 class="titre t2 d" id="lecture"><span>Une</span> page se lit sans effort</h2>
+  <div class="g page">
+    <p class="chapo">Vous avez un site, des tableaux et des plans. Il leur manque un lien.</p>
+    <p class="note petit">Les capitales gardent leurs accents.</p>
+    <p class="texte">À force de recopier un chiffre d’un fichier à l’autre, vous finissez par douter du chiffre. Ça se règle. Vos outils restent les vôtres, et ils apprennent à se répondre&nbsp;: le site lit le tableau, le tableau nourrit le plan, et chacun retrouve la même valeur au même endroit.</p>
+    <p class="note petit">Une espace insécable tient les guillemets, les deux-points et l’euro.</p>
+    <p class="texte">Le cœur du travail tient en une question&nbsp;: «&nbsp;Qui a besoin de quoi, et quand&nbsp;?&nbsp;» La réponse décide du reste, de la première maquette au 1<sup>er</sup>&nbsp;jour de mise en ligne.</p>
+    <p class="note petit">Apfel n’a pas d’italique. Ronzino, dessinée par la même main, le lui prête.</p>
+    <p class="texte">Quand un texte cite un document, comme le rapport <em>Suivi des ventes</em>, son titre passe en italique, sans guillemets ni couleur.</p>
+  </div>
+</section>
+
+<section>
+  <div class="g">
+    <div class="dit"><h2 class="titre t2" id="chiffres"><span>Des</span> chiffres bien rangés</h2>
+    <p class="chiffre" style="margin-top:44px">1,38</p>
+    <p class="texte" style="margin-top:24px">La première lettre d’un titre mesure 1,38&nbsp;fois les autres. Elle est plus maigre, en 300 contre 400&nbsp;: à l’œil, le trait garde la même épaisseur.</p></div>
+    <div class="vu"><table>
+      <thead><tr class="petit"><th scope="col">Taille, en rem</th><th scope="col">Téléphone</th><th scope="col">Bureau</th></tr></thead>
+      <tbody>
+        <tr><td>Phrase de chapitre</td><td class="montant">2,750</td><td class="montant">7,500</td></tr>
+        <tr><td>Chiffre</td><td class="montant">4,000</td><td class="montant">7,000</td></tr>
+        <tr><td>Titre 1</td><td class="montant">2,500</td><td class="montant">5,250</td></tr>
+        <tr><td>Titre 2</td><td class="montant">1,750</td><td class="montant">2,750</td></tr>
+        <tr><td>Titre 3</td><td class="montant">1,375</td><td class="montant">1,625</td></tr>
+        <tr><td>Chapô</td><td class="montant">1,250</td><td class="montant">1,500</td></tr>
+        <tr><td>Texte</td><td class="montant">1,125</td><td class="montant">1,125</td></tr>
+        <tr><td>Petit texte</td><td class="montant">0,875</td><td class="montant">1,000</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="g">
+    <div class="dit"><h2 class="titre t2" id="nom"><span class="l">Le</span> nom<br>suit le&nbsp;<span class="np">B</span></h2>
+    <p class="texte">À côté du signe, le nom prend la hauteur du B et se pose sur la même ligne. Sur trois lignes, il prend la hauteur du C.</p></div>
+    <div class="vu"><div class="sig ligne grand" role="img" aria-label="Les cents billions, signature sur une ligne"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div>
+    <div class="sig pile" role="img" aria-label="Les cents billions, signature sur trois lignes"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span></p><p class="titre">cents</p><p class="titre">billions</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="claire">
+  <div class="d">
+    <div class="sig ligne bas" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div>
+    <p class="petit" style="margin-top:36px;max-width:34em;color:var(--ardoise)">Ortica Linear, de Benedetta Bovani. Apfel Grotezk, de Luigi Gorlero. Ronzino, de Luigi Gorlero et Nunzio Mazzaferro. Fonderie Collletttivo, licence SIL Open Font.</p>
+  </div>
+</footer>
+<script src="etoffe.js"></script>
+<script>
+/* La phrase se pose sur un rang uni : sa hauteur est lue dans la page */
+Etoffe.poser({
+  soie:()=>Etoffe.vue(1280,900,Etoffe.soie(1280,900)),
+  phrase(W,H,c){
+    const etroit=innerWidth<=860,m=etroit?22:34,a=c.getBoundingClientRect(),b=c.nextElementSibling.getBoundingClientRect();
+    return Etoffe.toile({W,H,cols:etroit?6:7,...Etoffe.rangs(H,etroit?70:W/9,[b.top-a.top-m,b.bottom-a.top+m]),devant:[0],parite:1});
+  }
+});
+</script>
+</body>
+</html>

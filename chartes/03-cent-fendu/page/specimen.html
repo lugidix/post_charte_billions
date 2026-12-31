@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : spécimen de la police</title>
+<meta name="description" content="Le système typographique de la marque : une seule famille, Geologica, tranchante pour annoncer, adoucie pour expliquer.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2">
+<style>
+/* ---------- 1. Police : un seul fichier, deux axes (graisse, tranchant) ---------- */
+@font-face{font-family:"Geologica";font-weight:100 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2) format("woff2-variations")}
+/* Secours calés sur la largeur de Geologica : la page ne saute pas pendant le chargement */
+@font-face{font-family:"Secours Titre";font-weight:900;src:local("Segoe UI Black");size-adjust:102.4%;ascent-override:95.2%;descent-override:26.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Titre 2";font-weight:900;src:local("Arial Black");size-adjust:88.9%;ascent-override:109.7%;descent-override:30.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:100 500;src:local("Segoe UI");size-adjust:107.7%;ascent-override:90.5%;descent-override:25.5%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:501 900;src:local("Segoe UI Semibold");size-adjust:108.2%;ascent-override:90.1%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte 2";src:local("Arial");size-adjust:106.5%;ascent-override:91.5%;descent-override:25.8%;line-gap-override:0%}
+
+/* ---------- 2. Jetons ---------- */
+:root{
+  --malachite:#1F6A57;--profonde:#0A2A23;--poudre:#E1ECE5;--veine:#9CC7B3;--joint:#C3D6CB;
+  --annonce:"Geologica","Secours Titre","Secours Titre 2",sans-serif;
+  --lecture:"Geologica","Secours Texte","Secours Texte 2",sans-serif;
+  --t1:clamp(min(3.25rem,13.3vw),1rem + 7.9vw,10.5rem);
+  --t2:clamp(2.5rem,1.757rem + 3.05vw,5.25rem);
+  --t3:clamp(1.75rem,1.471rem + 1.143vw,2.75rem);
+  --chapeau:clamp(1.3125rem,1.196rem + .476vw,1.625rem);
+  --texte:1.0625rem;
+  --petit:.875rem;
+  --trancher:cubic-bezier(.86,0,.07,1);
+}
+
+/* ---------- 3. Styles de texte ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--joint);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture);font-variation-settings:"SHRP" 0;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.t1,.t2,.t3,.nom{margin:0;font-family:var(--annonce);font-weight:900;font-variation-settings:"SHRP" 100;text-transform:uppercase;text-align:center;text-wrap:balance}
+.t1{font-size:var(--t1);line-height:.92;letter-spacing:-.01em}
+.t2{font-size:var(--t2);line-height:1.08;letter-spacing:-.005em}
+.t3{font-size:var(--t3);line-height:1.12}
+.chapeau{margin:0;font-weight:350;font-size:var(--chapeau);line-height:1.35;text-align:center;text-wrap:balance}
+.petit{margin:0;font-size:var(--petit);line-height:1.4;font-weight:560;letter-spacing:.01em;text-align:center;text-wrap:balance}
+.chiffre{font-family:var(--annonce);font-weight:700;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums lining-nums}
+.texte{margin:0;max-width:20.5em;text-wrap:pretty}
+.nom{line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ouverture .nom,.dessous .nom{position:relative;left:-.03em} /* centrage optique : le L a plus de blanc à gauche que le S à droite */
+.pendant{position:absolute}
+
+/* ---------- 4. Composition : un axe, deux moitiés, un vide de 6 px ---------- */
+svg{display:block;fill:currentColor}
+main{display:grid;gap:6px}
+section,.moitie{position:relative;display:grid;place-items:center;align-content:center}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:6px;place-items:stretch;align-content:stretch}
+.m{background:var(--malachite);color:var(--poudre)}
+.p{background:var(--profonde);color:var(--poudre)}
+.j{background:var(--joint)}
+.c{background:var(--poudre)}
+a{color:inherit;text-decoration:none}
+
+.ouverture{min-height:672px;align-content:start;padding-bottom:84px}
+.barre{width:100%;height:96px;display:flex;justify-content:space-between;align-items:center;padding:0 48px}
+.barre a,.pied a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:0 -20px;font-weight:560;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.barre a:hover,.barre a:focus-visible,.pied a:hover,.pied a:focus-visible{background:var(--poudre);color:var(--profonde);outline:0}
+.ouverture svg{width:320px;height:320px;margin-top:8px}
+.ouverture .nom{font-size:9vw;margin-top:calc(72px - .147em)}
+.appui .moitie{min-height:192px;gap:12px;padding:24px}
+
+.compter{min-height:480px;gap:44px;padding:48px 0}
+.compter .chiffre{font-size:8.76vw;line-height:1;letter-spacing:0;white-space:nowrap;margin:0}
+
+.coupe{background:var(--malachite)}
+.coupe .moitie{height:53.333vw;overflow:hidden}
+.lettre{position:absolute;font-family:var(--annonce);font-weight:900;font-size:62vw;line-height:1;top:50%;transform:translateY(-50%);user-select:none}
+.coupe .g .lettre{left:calc(100% - .323em);font-variation-settings:"SHRP" 0}
+.coupe .d .lettre{left:-.323em;font-variation-settings:"SHRP" 100}
+.etiquette{position:absolute;width:20.4vw;display:grid;gap:10px;top:50%;transform:translateY(-50%)}
+.g .etiquette{left:4.2vw}.d .etiquette{right:4.2vw}
+.etiquette .t3{font-size:min(var(--t3),2.78vw)}
+.g .etiquette .t3{font-variation-settings:"SHRP" 0}
+
+.titres{min-height:576px;padding:96px 24px}
+
+.lecture .moitie{min-height:480px;padding:132px 48px 96px;gap:28px;align-content:start} /* titres à la même hauteur, quel que soit le nombre de lignes */
+
+.echelle{min-height:768px;gap:30px;padding:96px 24px}
+.rang{width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:baseline}
+.rang>*{text-align:left;line-height:1}.rang>:first-child{text-align:right}
+.rang>:last-child{text-transform:none}.rang b{font-weight:inherit}
+.rang .chapeau,.rang .petit,.rang .texte{max-width:none;margin:0;line-height:1.1}
+
+.accents{min-height:576px;padding:96px 24px;gap:32px}
+.douze{display:grid;grid-template-columns:repeat(12,1fr);gap:0;background:var(--profonde);color:var(--poudre)}
+.douze span{display:grid;place-items:center;height:144px;font-size:56px;line-height:1;text-transform:none}
+
+.lisible{padding:84px 24px;gap:18px;min-height:384px}
+.lisible .petit{margin-bottom:14px}
+.valeur{width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;font-size:var(--t3);line-height:1.15;align-items:baseline}
+.valeur dt{text-align:right}.valeur dd{margin:0}.valeur dd span{display:inline-block;width:3em;text-align:right}
+dl{margin:0;width:100%;display:grid;gap:10px}
+
+.demande{min-height:576px;padding:96px 0;gap:48px}
+form{width:100%;display:grid;gap:48px;justify-items:center}
+.champs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-items:center}
+.champ{width:min(480px,100% - 48px);display:grid;gap:12px}
+.champ label{text-align:left}
+.champ input{appearance:none;width:100%;height:72px;border:0;border-radius:0;padding:0 24px;background:var(--poudre);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture);transition:background-color .16s var(--trancher)}
+.champ input::placeholder{color:var(--malachite);opacity:1}
+.champ input:focus{outline:6px solid var(--profonde);outline-offset:0}
+.bouton{appearance:none;border:0;display:inline-grid;place-items:center;min-height:72px;padding:0 44px;background:var(--profonde);color:var(--poudre);font:560 var(--texte)/1 var(--lecture);cursor:pointer;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.bouton:hover,.bouton:focus-visible{background:var(--poudre);color:var(--profonde);outline:0}
+
+.accord .moitie{min-height:576px;padding:72px 24px;color:var(--malachite)}
+.dessous{--h:min(240px,16.7vw);display:grid;justify-items:center}
+.dessous svg{width:var(--h);height:var(--h)}
+.dessous .nom{font-size:calc(var(--h)*.2223);margin-top:calc(var(--h)*.1875 - .147em)}
+.cote{--h:min(104px,7.23vw);display:flex;align-items:center;gap:calc(var(--h)*.1906)}
+.cote svg{width:var(--h);height:var(--h);flex:none}
+.cote .nom{font-size:calc(var(--h)*.4445)}
+
+.immense{height:80vw;overflow:hidden}
+.immense>svg{position:absolute;left:50%;top:50%;width:106.667vw;height:106.667vw;transform:translate(-50%,-50%);color:var(--profonde)}
+.appel{position:relative;display:grid;justify-items:center;gap:26px;width:36vw}
+.pied{min-height:96px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px}
+.pied p{margin:0;font-weight:560}.pied a:last-child{justify-self:end}.pied a:first-child{justify-self:start}
+
+.m-seul{display:none}
+
+/* ---------- 5. Téléphone : l'axe se couche, le haut répond au bas ---------- */
+@media (max-width:820px){
+  .deux{grid-template-columns:1fr}
+  .m-seul{display:inline}
+  .barre{height:80px;padding:0 24px}
+  .ouverture{min-height:0;padding-bottom:64px}
+  .ouverture svg{width:236px;height:236px;margin-top:20px}
+  .ouverture .nom{font-size:16.4vw;line-height:.92;margin-top:44px}
+  .appui .moitie{min-height:168px}
+  .compter{padding:72px 0;gap:36px}
+  .compter .chiffre{font-size:45vw;line-height:.84}
+  .compter .chiffre span{display:block}.compter .chiffre i{display:none}
+  .compter .petit,.compter .chapeau{padding:0 24px}
+  .coupe .moitie{height:auto;min-height:0;padding:0}
+  .coupe .g{height:86vw}.coupe .d{height:86vw}
+  .lettre{font-size:128vw;left:50%!important}
+  .coupe .g .lettre{top:100%;transform:translate(-50%,-50%)}
+  .coupe .d .lettre{top:0;transform:translate(-50%,-50%)}
+  .etiquette{width:auto;left:24px!important;right:24px!important;transform:none}
+  .etiquette .t3{font-size:var(--t3)}
+  .g .etiquette{top:40px}.d .etiquette{top:auto;bottom:40px}
+  .titres{min-height:0;padding:104px 0}
+  .lecture .moitie{min-height:0;padding:72px 24px}
+  .echelle{min-height:0;gap:34px;padding:80px 24px}
+  .rang{grid-template-columns:1fr;row-gap:6px}.rang>*,.rang>:first-child{text-align:center}
+  .accents{min-height:0;padding:80px 20px}
+  .douze{grid-template-columns:repeat(6,1fr);row-gap:6px;background:none}
+  .douze span{background:var(--profonde);height:88px;font-size:36px}
+  .lisible{padding:64px 12px;min-height:0}
+  .valeur{column-gap:24px}.valeur dd span{width:2.4em}
+  .champs{grid-template-columns:1fr;gap:24px}
+  .demande{padding:80px 0;min-height:0;gap:36px}form{gap:36px}
+  .accord .moitie{min-height:360px;padding:72px 12px}
+  .dessous{--h:min(146px,37vw)}.cote{--h:min(58px,15.6vw)}
+  .immense{height:auto;padding:88px 0 0;gap:64px;align-content:start;grid-template-columns:100%}
+  .appel{width:100%;padding:0 24px;order:0}
+  .immense>svg{position:static;transform:none;order:1;justify-self:start;margin:0 0 -13.333vw -3.333vw}
+  .pied{grid-template-columns:1fr 1fr;padding:12px 24px}.pied p{grid-column:1/-1;grid-row:1;text-align:center;padding:14px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="embleme" viewBox="-640 -640 1280 1280"><path d="M-12 -640C-324 -532.6 -560 -355 -560 0C-560 355 -324 532.6 -12 640L-70 320C-174.7 312.7 -240 205 -240 0C-240 -205 -174.7 -312.7 -70 -320Z"/><path d="M12 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320Z"/><path d="M12 640L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 12 640Z"/></symbol>
+</svg>
+
+<main>
+<section class="ouverture m">
+  <nav class="barre" aria-label="Navigation"><a href="#resoudre">Résoudre</a><a href="#ecrire">Écrire</a></nav>
+  <svg aria-hidden="true"><use href="#embleme"/></svg>
+  <h1 class="nom">Les cents<br class="m-seul"> billions</h1>
+</section>
+
+<div class="deux appui">
+  <div class="moitie p"><h2 class="t3">Choisir un&nbsp;expert</h2><p class="texte">Un par domaine.</p></div>
+  <div class="moitie p"><h2 class="t3">Garder une&nbsp;équipe</h2><p class="texte">La même, du début à la fin.</p></div>
+</div>
+
+<section class="compter m">
+  <h2 class="chapeau">Écrire le nom en chiffres</h2>
+  <p class="chiffre" role="img" aria-label="Cent billions : un suivi de quatorze zéros"><span>100</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span></p>
+  <p class="petit">Cent billions. En français, un billion vaut mille milliards.</p>
+</section>
+
+<section class="deux coupe" aria-label="Une même lettre, coupée sur l’axe : adoucie d’un côté, tranchée de l’autre">
+  <div class="moitie p g"><span class="lettre" aria-hidden="true">S</span><div class="etiquette"><h2 class="t3">Expliquer</h2><p class="petit">Texte : tranchant 0</p></div></div>
+  <div class="moitie p d"><span class="lettre" aria-hidden="true">S</span><div class="etiquette"><h2 class="t3">Annoncer</h2><p class="petit">Titres : tranchant 100</p></div></div>
+</section>
+
+<section class="titres m">
+  <h2 class="t1">Trancher<span class="pendant">.</span><br>Construire<span class="pendant">.</span><br>Tenir<span class="pendant">.</span></h2>
+</section>
+
+<div class="deux lecture" id="resoudre">
+  <article class="moitie p"><h2 class="t3">Nommer le&nbsp;problème</h2><p class="texte">Ouvrir le site, le tableau ou le plan. Chercher la cause avant le remède. Écrire ce qui bloque&nbsp;: une page, un fichier, une tâche. Choisir l’expert du domaine. Fixer un prix et une date.</p></article>
+  <article class="moitie p"><h2 class="t3">Livrer la&nbsp;réponse</h2><p class="texte">Dessiner, coder, modéliser, automatiser. Relire à plusieurs avant l’envoi. Remettre les fichiers, les accès et le mode d’emploi&nbsp;: l’œuvre reste là où elle sert. Mesurer le résultat, puis le montrer.</p></article>
+</div>
+
+<section class="echelle m" aria-label="Échelle des tailles, en pixels">
+  <div class="rang"><span class="t1">Titrer</span><span class="t1"><b data-taille>130</b>&nbsp;px</span></div>
+  <div class="rang"><span class="t2">Nommer</span><span class="t2"><b data-taille>72</b>&nbsp;px</span></div>
+  <div class="rang"><span class="t3">Ranger</span><span class="t3"><b data-taille>40</b>&nbsp;px</span></div>
+  <div class="rang"><span class="chapeau">Introduire</span><span class="chapeau"><b data-taille>26</b>&nbsp;px</span></div>
+  <div class="rang"><span class="texte">Expliquer</span><span class="texte"><b data-taille>17</b>&nbsp;px</span></div>
+  <div class="rang"><span class="petit">Préciser</span><span class="petit"><b data-taille>14</b>&nbsp;px</span></div>
+</section>
+
+<section class="accents j">
+  <h2 class="t2">Çà et là,<br>l’œuvre à&nbsp;façon</h2>
+  <p class="chapeau">«&nbsp;Où, déjà&nbsp;?&nbsp;» Là&nbsp;: 1&nbsp;234,50&nbsp;€ et 75&nbsp;¢, soit 100&nbsp;%&nbsp;; c’est reçu&nbsp;!</p>
+</section>
+<div class="douze chiffre" role="img" aria-label="Lettres françaises, en capitales puis en minuscules"><span>É</span><span>È</span><span>À</span><span>Ç</span><span>Œ</span><span>Ê</span><span>é</span><span>è</span><span>à</span><span>ç</span><span>œ</span><span>ê</span></div>
+
+<section class="lisible m">
+  <h2 class="petit">Lire sur Malachite, contraste mesuré</h2>
+  <dl>
+  <div class="valeur chiffre"><dt>Poudre</dt><dd><span>5,32</span></dd></div>
+  <div class="valeur chiffre" style="color:var(--joint)"><dt>Joint</dt><dd><span>4,23</span></dd></div>
+  <div class="valeur chiffre" style="color:var(--veine)"><dt>Veine</dt><dd><span>3,44</span></dd></div>
+  </dl>
+</section>
+<section class="lisible p">
+  <h2 class="petit">Lire sur Malachite profonde, contraste mesuré</h2>
+  <dl>
+  <div class="valeur chiffre"><dt>Poudre</dt><dd><span>12,66</span></dd></div>
+  <div class="valeur chiffre" style="color:var(--joint)"><dt>Joint</dt><dd><span>10,08</span></dd></div>
+  <div class="valeur chiffre" style="color:var(--veine)"><dt>Veine</dt><dd><span>8,20</span></dd></div>
+  </dl>
+</section>
+
+<section class="demande m" id="ecrire">
+  <h2 class="t2">Poser la&nbsp;question</h2>
+  <form onsubmit="return false">
+    <div class="champs">
+      <div class="champ"><label class="petit" for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" placeholder="Prénom et nom"></div>
+      <div class="champ"><label class="petit" for="courriel">Adresse électronique</label><input id="courriel" name="courriel" type="email" autocomplete="email" placeholder="nom@exemple.fr"></div>
+    </div>
+    <button class="bouton" type="submit">Envoyer la question</button>
+  </form>
+</section>
+
+<section class="deux accord" aria-label="Accord entre l’emblème et le nom">
+  <div class="moitie c"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+  <div class="moitie c"><div class="cote"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+</section>
+
+<section class="immense m">
+  <svg aria-hidden="true"><use href="#embleme"/></svg>
+  <div class="appel"><h2 class="t2">Résoudre</h2><p class="chapeau">Commencer par une phrase.</p><a class="bouton" href="#ecrire">Décrire le problème</a></div>
+</section>
+
+<footer class="pied p"><a href="https://openfontlicense.org/ofl-faq/">Lire la licence</a><p>Les cents billions</p><a href="https://github.com/googlefonts/geologica">Ouvrir la police</a></footer>
+</main>
+
+<script>
+/* Crénage du nom : corrections en millièmes de cadratin, mesurées paire par paire (voir police.md) */
+const CORRECTION={ES:-7,CE:8,NT:4,TS:-6,BI:2,IL:-9,IO:4,ON:4,NS:-13};
+document.querySelectorAll('.nom').forEach(nom=>{
+  const lu=nom.textContent.replace(/\s+/g,' ').trim();
+  nom.childNodes.forEach(n=>{
+    if(n.nodeType!==3)return;
+    const f=document.createDocumentFragment(),s=n.textContent;
+    [...s].forEach((l,i)=>{const k=CORRECTION[(l+(s[i+1]||'')).toUpperCase()];if(k){const e=document.createElement('span');e.style.letterSpacing=(-10+k)/1000+'em';e.textContent=l;f.append(e)}else f.append(l)});
+    n.replaceWith(f);
+  });
+  if(nom.matches('h1'))nom.setAttribute('aria-label',lu);else{nom.setAttribute('role','img');nom.setAttribute('aria-label',lu)}
+});
+/* Tailles réellement affichées */
+const tailles=()=>document.querySelectorAll('[data-taille]').forEach(e=>e.textContent=Math.round(parseFloat(getComputedStyle(e).fontSize)));
+tailles();addEventListener('resize',tailles);
+/* Contrôles */
+(async()=>{
+  await document.fonts.ready;
+  void('polices',[...document.fonts].map(f=>f.family+' '+f.weight+' '+f.status).join(' | '));
+  const e=document.createElement('span');e.style.cssText='position:absolute;white-space:nowrap;font-size:1000px;line-height:1';e.textContent='TRANCHER';document.body.append(e);
+  const w=(f,g,s)=>{e.style.fontFamily=f;e.style.fontWeight=g;e.style.fontVariationSettings=`"SHRP" ${s}`;return Math.round(e.getBoundingClientRect().width)};
+  void('chasse de TRANCHER : Geologica 900',w('Geologica,monospace',900,100),'; 350',w('Geologica,monospace',350,0),'; secours seul',w('monospace',900,0));e.remove();
+  void('débordement horizontal',document.documentElement.scrollWidth-innerWidth,'px');
+  document.querySelectorAll('.lecture .texte').forEach(p=>{const r=document.createRange();r.selectNodeContents(p);const t=p.textContent;let y=null,l=[],c=0;const n=p.firstChild;for(let i=0;i<t.length;i++){r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();if(y!==null&&b.top-y>8){l.push(c);c=0}y=b.top;c++}l.push(c);void('signes par ligne',l.join(' '))});
+  document.querySelectorAll('.t1,.t2,.t3,.nom,.compter .chiffre').forEach(n=>{const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();if(b.left<8||b.right>innerWidth-8)void('TROP LARGE',n.textContent.trim().slice(0,30),Math.round(b.left),Math.round(b.right))});
+})();
+</script>
+</body>
+</html>

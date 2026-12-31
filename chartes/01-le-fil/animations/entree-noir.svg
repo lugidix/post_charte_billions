@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lcb-entree" viewBox="0 0 170 280.5" overflow="visible"><title>Les cents billions</title><style>@keyframes lcb-tracer{from{stroke-dashoffset:var(--de)}to{stroke-dashoffset:var(--a)}}
+.lcb-entree{--d:2600ms;fill:var(--encre,#0B0B0B)}
+.lcb-entree .t{fill:none;stroke-dashoffset:var(--a);animation:lcb-tracer calc(var(--d)*var(--dur)) linear calc(var(--d)*var(--dep)) both}
+.lcb-entree .encre-fil{--de:813;--a:0;--dep:.04954;--dur:.6651;stroke-dasharray:813 2000}
+.lcb-entree .encre-barre{--de:357;--a:0;--dep:.70793;--dur:.29207;stroke-dasharray:357 2000}
+.lcb-entree .passage{--de:349;--a:0;--dep:.652;--dur:.28536;stroke-dasharray:349 2000}
+.lcb-entree .main-fil{--de:68;--a:-805;--dep:0;--dur:.71464;stroke-dasharray:68 2000}
+.lcb-entree .main-barre{--de:68;--a:-349;--dep:.65896;--dur:.34104;stroke-dasharray:68 2000}
+.lcb-entree .main{stroke:var(--vif,#BC0089);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:reduce){.lcb-entree .t,.lcb-attente .tour{animation:none}}
+</style>
+    <defs>
+      <mask id="m-fil" maskUnits="userSpaceOnUse" x="-20" y="-20" width="210" height="321"><path class="t encre-fil" stroke="#fff" stroke-width="22" d="M170 65.57L164.66 60.3C148.08 43.95 126.11 34 102 34C50.36 34 8.5 79.67 8.5 136C8.5 192.33 50.36 238 102 238C130.73 238 161.5 223.87 161.5 197.63C161.5 177.69 143.74 157.25 114.75 157.25H63.75C54.36 157.25 46.75 149.64 46.75 140.25C46.75 130.86 54.36 123.25 63.75 123.25H114.75C133.88 123.25 146.63 112.2 146.63 95.63C146.63 77.81 131.9 68 110.5 68H85"/></mask>
+      <mask id="m-barre" maskUnits="userSpaceOnUse" x="-20" y="-20" width="210" height="321"><path class="t encre-barre" stroke="#fff" stroke-width="22" d="M85 76.2V0V280.5"/></mask>
+      <mask id="m-passage" maskUnits="userSpaceOnUse" x="-20" y="-20" width="210" height="321"><path fill="#fff" d="M-20-20H190V301H-20Z"/><path class="t passage" stroke="#000" stroke-width="36" d="M85 68V0V280.5"/></mask>
+      <clipPath id="m-dessous"><path d="M70-9H100V106.55H70ZM70 139.95H100V218.8H70ZM70 253H100V290H70Z"/></clipPath>
+    </defs>
+    <path class="t main main-fil" d="M164.66 60.3C148.08 43.95 126.11 34 102 34C50.36 34 8.5 79.67 8.5 136C8.5 192.33 50.36 238 102 238C130.73 238 161.5 223.87 161.5 197.63C161.5 177.69 143.74 157.25 114.75 157.25H63.75C54.36 157.25 46.75 149.64 46.75 140.25C46.75 130.86 54.36 123.25 63.75 123.25H114.75C133.88 123.25 146.63 112.2 146.63 95.63C146.63 77.81 131.9 68 110.5 68H85"/>
+    <g clip-path="url(#m-dessous)"><path class="t main main-barre" d="M85 68V0V280.5"/></g>
+    <g mask="url(#m-fil)">
+      <path d="M102 25.8C128.13 25.8 151.96 36.41 170 53.85L159.32 66.76C144.2 51.51 124.08 42.2 102 42.2Z"/>
+      <path d="M68 32.07C28.37 47.19 0 88.01 0 136C0 196.86 45.63 246.2 102 246.2C136.1 246.2 170 228.48 170 197.63C170 173.17 148.41 149.05 114.75 149.05L102 149.05L102 165.45L114.75 165.45C138.99 165.45 153 182.18 153 197.63C153 218.83 125.64 229.8 102 229.8C55.09 229.8 17 187.77 17 136C17 97.57 37.99 64.5 68 50.02Z"/>
+      <path d="M68 149.05L63.75 149.05C59.06 149.05 55.25 145.13 55.25 140.25C55.25 135.37 59.06 131.45 63.75 131.45L114.75 131.45C138.91 131.45 155.13 116.44 155.13 95.63C155.13 74.39 138.19 59.8 110.5 59.8L102 59.8L102 76.2L110.5 76.2C118.16 76.2 138.13 77.75 138.13 95.63C138.13 108.81 127.66 115.05 114.75 115.05L63.75 115.05C49.67 115.05 38.25 126.33 38.25 140.25C38.25 154.17 49.67 165.45 63.75 165.45L68 165.45Z"/>
+      <g mask="url(#m-passage)"><path d="M102.5 25.8H102Q84.41 25.8 68 32.07L67.5 32.27V50.25L68 50.02Q84.24 42.2 102 42.2H102.5Z"/><path d="M67.5 149.05H102.5V165.45H67.5Z"/></g>
+    </g>
+    <g mask="url(#m-barre)">
+      <path d="M76.5 0L93.5 0L93.5 106.55L76.5 106.55Z"/>
+      <path d="M76.5 139.95L93.5 139.95L93.5 220.78C87.61 220.05 81.91 218.57 76.5 216.43Z"/>
+      <path d="M76.5 251.53C82.02 252.93 87.7 253.88 93.5 254.35L93.5 280.5L76.5 280.5Z"/>
+    </g>
+  </svg>

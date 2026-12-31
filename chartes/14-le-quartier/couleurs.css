@@ -1,0 +1,40 @@
+/* Plein jour */
+.jeu-plein-jour {
+  --ciel: #CFE3F2;
+  --encre: #10233D;
+  --couleur-1: #1F4E9C;
+  --couleur-2: #F2673A;
+  --lumiere: #F9CB52;
+  --blanc: #FFFFFF;
+  --arbres: #3E9B6E;
+}
+/* Soir */
+.jeu-soir {
+  --ciel: #2B2158;
+  --encre: #F4EEFF;
+  --couleur-1: #5B3FD6;
+  --couleur-2: #FF7A59;
+  --lumiere: #FFC857;
+  --blanc: #F1EBFF;
+  --arbres: #2F9C8F;
+}
+/* Béton */
+.jeu-beton {
+  --ciel: #E3E5E1;
+  --encre: #17211E;
+  --couleur-1: #2F5D50;
+  --couleur-2: #D9502E;
+  --lumiere: #C9D6A3;
+  --blanc: #F8F8F5;
+  --arbres: #6E9A6A;
+}
+/* Craie */
+.jeu-craie {
+  --ciel: #F6D9DF;
+  --encre: #3A1020;
+  --couleur-1: #8E1F3F;
+  --couleur-2: #2E5FC4;
+  --lumiere: #FFE3A3;
+  --blanc: #FFFAF7;
+  --arbres: #4F9A84;
+}

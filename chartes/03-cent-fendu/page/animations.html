@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : animations</title>
+<meta name="description" content="Entrer, passer, attendre, charger : quatre mouvements tirés de la fente de l’emblème.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2">
+<style>
+/* ---------- 1. Police et secours (voir police.md) ---------- */
+@font-face{font-family:"Geologica";font-weight:100 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Secours Titre";font-weight:900;src:local("Segoe UI Black");size-adjust:102.4%;ascent-override:95.2%;descent-override:26.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Titre 2";font-weight:900;src:local("Arial Black");size-adjust:88.9%;ascent-override:109.7%;descent-override:30.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:100 500;src:local("Segoe UI");size-adjust:107.7%;ascent-override:90.5%;descent-override:25.5%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:501 900;src:local("Segoe UI Semibold");size-adjust:108.2%;ascent-override:90.1%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte 2";src:local("Arial");size-adjust:106.5%;ascent-override:91.5%;descent-override:25.8%;line-gap-override:0%}
+
+/* ---------- 2. Jetons ---------- */
+:root{
+  --malachite:#1F6A57;--profonde:#0A2A23;--poudre:#E1ECE5;--joint:#C3D6CB;
+  --annonce:"Geologica","Secours Titre","Secours Titre 2",sans-serif;
+  --lecture:"Geologica","Secours Texte","Secours Texte 2",sans-serif;
+  --t2:clamp(2.5rem,1.757rem + 3.05vw,5.25rem);
+  --t3:clamp(1.75rem,1.471rem + 1.143vw,2.75rem);
+  --chapeau:clamp(1.3125rem,1.196rem + .476vw,1.625rem);
+  --texte:1.0625rem;--petit:.875rem;
+  --trancher:cubic-bezier(.86,0,.07,1);
+  --vide:6px;--commandes:96px;
+}
+
+/* ---------- 3. Textes ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--joint);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture);font-variation-settings:"SHRP" 0;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.t1,.t2,.t3,.nom{margin:0;font-family:var(--annonce);font-weight:900;font-variation-settings:"SHRP" 100;text-transform:uppercase;text-align:center}
+.t1{font-size:clamp(52px,min(1rem + 7.9vw,17cqh),168px);line-height:.92;letter-spacing:-.01em}
+.t2{font-size:var(--t2);line-height:1.08;letter-spacing:-.005em}
+.t3{font-size:var(--t3);line-height:1.12}
+.chapeau{margin:0;font-size:var(--chapeau);line-height:1.35;text-align:center;text-wrap:balance}
+.petit{margin:0;font-size:var(--petit);line-height:1.4;font-weight:560;letter-spacing:.01em;text-align:center}
+.chiffre{font-family:var(--annonce);font-weight:700;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums lining-nums}
+.pendant{position:absolute}
+
+/* Le nom. Deux portes s’écartent de l’axe ; le mot, à l’intérieur, ne bouge pas : aucune syllabe parasite. */
+.nom{position:relative;left:-.03em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.porte,.mot{display:block}
+.porte{overflow:hidden}
+
+/* ---------- 4. Composition : un axe, un vide de 6 px ---------- */
+main{display:grid;gap:var(--vide)}
+svg{display:block;fill:currentColor}
+.scene{position:relative;height:calc(100svh - var(--commandes) - var(--vide));min-height:460px;overflow:hidden;container-type:size;background:var(--malachite);color:var(--poudre)}
+.ecran{position:absolute;inset:0;display:grid;place-items:center;align-content:center;background:var(--malachite);color:var(--poudre)}
+.ecran.sombre{background:var(--profonde)}
+.ecran.clair{background:var(--poudre);color:var(--malachite)}
+.annonce{display:grid;justify-items:center;gap:20px;padding:96px 24px;background:var(--malachite);color:var(--poudre)}
+
+.commandes{display:grid;grid-template-columns:1fr 1fr;gap:var(--vide)}
+.commandes button{appearance:none;border:0;border-radius:0;margin:0;height:var(--commandes);padding:0 32px;background:var(--profonde);color:var(--poudre);font:560 var(--texte)/1.2 var(--lecture);cursor:pointer;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.commandes button:first-child{clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.commandes button:last-child{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.commandes:has([hidden]){grid-template-columns:1fr}
+.commandes button:hover,.commandes button:focus-visible{background:var(--poudre);color:var(--profonde);outline:0}
+
+/* Entrer */
+#scene-entree .embleme{width:min(40cqh,62cqw);height:min(40cqh,62cqw);overflow:visible}
+#scene-entree .nom{font-size:min(9cqw,20cqh);margin-top:calc(9cqh - .147em)}
+.recul{transform-origin:0 -470px}
+
+/* Passer */
+/* Styles posés sur des classes, jamais sur des id : les copies de l’écran sortant perdent leurs id */
+.signe .embleme{width:min(130cqh,100cqw);height:min(130cqh,100cqw)}
+.fond,.matiere{position:absolute;pointer-events:none}
+.fond{inset:-2px}.matiere{inset:0}
+.matiere>.ecran{background:none}
+
+/* Attendre */
+#signe-attente{width:min(50cqh,70cqw);height:min(50cqh,70cqw)}
+#texte-attente{margin-top:32px;color:var(--profonde)}
+
+/* Charger */
+.jauge{--h:min(56cqh,66cqw);position:relative;width:var(--h);height:var(--h)}
+.jauge .embleme{width:100%;height:100%}
+.compte{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px}
+.compte .chiffre{font-size:calc(var(--h)*.13);line-height:1}
+#scene-chargement .nom{font-size:calc(min(56cqh,66cqw)*.2223);margin-top:calc(min(56cqh,66cqw)*.16 - .147em)}
+.ouvert{gap:24px}
+
+/* Régler */
+.reglages{gap:44px}
+.reglages dl{margin:0;width:100%;display:grid;gap:14px}
+.rang{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:baseline}
+.rang dt{text-align:right}.rang dd{margin:0;font-size:var(--t3);line-height:1.12}
+
+.m-seul{display:none}
+@media (max-width:820px){
+  :root{--commandes:150px}
+  .m-seul{display:inline}
+  .commandes{grid-template-columns:1fr}
+  .commandes button{height:72px}
+  #scene-entree .nom{font-size:16.4cqw;line-height:.92;margin-top:44px}
+  #scene-chargement .nom{font-size:12.6cqw;line-height:.92;margin-top:36px}
+  .annonce{padding:72px 24px}
+  .rang{column-gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- Les trois tracés de logo.svg, sans aucune retouche -->
+<path id="dos" d="M-12 -640C-324 -532.6 -560 -355 -560 0C-560 355 -324 532.6 -12 640L-70 320C-174.7 312.7 -240 205 -240 0C-240 -205 -174.7 -312.7 -70 -320Z"/>
+<path id="lame-haute" d="M12 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320Z"/>
+<path id="lame-basse" d="M12 640L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 12 640Z"/>
+<!-- Chaque moitié reste de son côté de l’axe : la fente se ferme sans que rien ne se chevauche -->
+<clipPath id="cote-gauche"><path d="M-700 -700H2V700H-700Z"/></clipPath>
+<clipPath id="cote-droit"><path d="M700 -700H-2V700H700Z"/></clipPath>
+</defs>
+</svg>
+
+<main>
+
+<!-- 1. ENTRER -->
+<section class="scene" id="scene-entree" aria-label="Entrée du logo">
+  <div class="ecran">
+    <svg class="embleme" viewBox="-640 -640 1280 1280" aria-hidden="true"><g class="recul"><g class="dos"><use href="#dos"/></g><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+    <h1 class="nom" data-nom>Les cents<br class="m-seul"> billions</h1>
+  </div>
+</section>
+<div class="commandes"><button type="button" id="rejouer-entree">Rejouer l’entrée</button><button type="button" id="ralentir-entree">Ralentir l’entrée</button></div>
+
+<!-- 2. PASSER -->
+<section class="annonce"><h2 class="t2">Passer</h2><p class="chapeau">Ouvrir l’écran depuis l’axe.</p></section>
+<section class="scene" id="scene-transition" aria-label="Transition entre deux écrans">
+  <div class="ecran signe" id="ecran-signe">
+    <svg class="embleme" viewBox="-640 -640 1280 1280" role="img" aria-label="L’emblème, immense"><use href="#dos"/><use href="#lame-haute"/><use href="#lame-basse"/></svg>
+  </div>
+  <div class="ecran sombre" id="ecran-verbes" hidden>
+    <p class="t1">Trancher<span class="pendant">.</span><br>Livrer<span class="pendant">.</span><br>Tenir<span class="pendant">.</span></p>
+  </div>
+</section>
+<div class="commandes"><button type="button" id="rejouer-transition">Passer à l’autre écran</button><button type="button" id="ralentir-transition">Ralentir le passage</button></div>
+
+<!-- 3. ATTENDRE -->
+<section class="annonce"><h2 class="t2">Attendre</h2><p class="chapeau">Fermer la fente. La rouvrir.</p></section>
+<section class="scene" id="scene-attente" aria-label="Signe d’attente">
+  <div class="ecran clair">
+    <svg class="embleme" id="signe-attente" viewBox="-640 -640 1280 1280" role="img" aria-label="Attente en cours"><g clip-path="url(#cote-gauche)"><g class="dos"><use href="#dos"/></g></g><g clip-path="url(#cote-droit)"><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+    <p class="chapeau" id="texte-attente" hidden>Attendre la réponse.</p>
+  </div>
+</section>
+<div class="commandes"><button type="button" id="rejouer-attente">Arrêter l’attente</button><button type="button" id="ralentir-attente">Ralentir l’attente</button></div>
+
+<!-- 4. CHARGER -->
+<section class="annonce"><h2 class="t2">Charger</h2><p class="chapeau">Couper à mesure. Ouvrir à cent.</p></section>
+<section class="scene" id="scene-chargement" aria-label="Chargement avec progression">
+  <div class="ecran sombre" id="ecran-charge">
+    <div class="jauge" id="jauge" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <svg class="embleme" viewBox="-640 -640 1280 1280" aria-hidden="true"><g clip-path="url(#cote-gauche)"><g class="dos"><use href="#dos"/></g></g><g clip-path="url(#cote-droit)"><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+      <div class="compte" aria-hidden="true"><span class="chiffre" id="nombre">100</span><span class="petit">pour<br class="m-seul"> cent</span></div>
+    </div>
+    <p class="nom" data-nom>Les cents<br class="m-seul"> billions</p>
+  </div>
+  <div class="ecran ouvert" id="ecran-ouvert" hidden>
+    <p class="t1">Résoudre</p><p class="chapeau">Confier à l’expert. Répondre en équipe.</p>
+  </div>
+</section>
+<div class="commandes"><button type="button" id="rejouer-chargement">Relancer le chargement</button><button type="button" id="ralentir-chargement">Ralentir le chargement</button></div>
+
+<!-- 5. RÉGLER -->
+<section class="annonce reglages">
+  <h2 class="t2">Régler</h2>
+  <dl>
+    <div class="rang"><dt class="t3">Entrer</dt><dd class="chiffre">1&nbsp;600&nbsp;ms</dd></div>
+    <div class="rang"><dt class="t3">Passer</dt><dd class="chiffre">640&nbsp;ms</dd></div>
+    <div class="rang"><dt class="t3">Attendre</dt><dd class="chiffre">1&nbsp;920&nbsp;ms</dd></div>
+    <div class="rang"><dt class="t3">Charger</dt><dd class="chiffre">640&nbsp;ms</dd></div>
+  </dl>
+  <p class="petit">Une seule courbe : cubic-bezier(.86, 0, .07, 1)</p>
+</section>
+
+</main>
+
+<script>
+/* Un seul geste : deux moitiés s’écartent de l’axe, ensemble, de la même distance.
+   Unités de l’emblème : 1280 de côté, axe à x = 0. */
+const COURBE='cubic-bezier(.86,0,.07,1)', TEMPS=640;
+const FERME=70;      /* demi-largeur de la fente contre le blanc : à cet écart, le C est plein */
+const PERCE=12;      /* demi-largeur de la fente au sommet : à cet écart, la coupe traverse */
+const PENTE=58/320;  /* pente des bords de la fente */
+const calme=matchMedia('(prefers-reduced-motion:reduce)'), etroit=matchMedia('(max-width:820px)');
+const $=(s,r=document)=>r.querySelector(s);
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const glisser=(n,de,vers,delay=0,duration=TEMPS)=>n.animate({transform:[de,vers]},{delay,duration,easing:COURBE,fill:'both'});
+
+/* ---------- Le nom : crénage de police.md, puis deux portes pour l’entrée ---------- */
+const CRENAGE={ES:-7,CE:8,NT:4,TS:-6,BI:2,IL:-9,IO:4,ON:4,NS:-13};
+document.querySelectorAll('[data-nom]').forEach(nom=>{
+  nom.childNodes.forEach(n=>{
+    if(n.nodeType!==3)return;
+    const f=document.createDocumentFragment(),s=n.textContent;
+    [...s].forEach((l,i)=>{const k=CRENAGE[(l+(s[i+1]||'')).toUpperCase()];if(k){const e=document.createElement('i');e.style.cssText=`font-style:normal;letter-spacing:${(k-10)/1000}em`;e.textContent=l;f.append(e)}else f.append(l)});
+    n.replaceWith(f);
+  });
+  if(nom.matches('h1'))for(const c of ['mot','porte','porte']){const w=document.createElement('span');w.className=c;w.append(...nom.childNodes);nom.append(w)}
+  else nom.setAttribute('role','img');
+  nom.setAttribute('aria-label','Les cents billions');
+});
+
+/* ---------- 1. Entrer ---------- */
+const entree={
+  anims:[],
+  preparer(){
+    const r=$('#scene-entree');this.arreter();
+    this.anims=[
+      glisser($('.dos',r),`translateX(${FERME}px)`,'translateX(0px)'),
+      glisser($('.lames',r),`translateX(${-FERME}px)`,'translateX(0px)'),
+      glisser($('.recul',r),'scale(24)','scale(1)',480),
+      glisser($('.nom>.porte',r),'translateX(calc(-50% + .03em - 1px))','translateX(0px)',960), /* bord droit */
+      glisser($('.porte>.porte',r),'translateX(calc(100% + 2px))','translateX(0px)',960),       /* bord gauche */
+      glisser($('.mot',r),'translateX(calc(-50% - .03em - 1px))','translateX(0px)',960)         /* la somme des trois vaut zéro */
+    ];
+    this.anims.forEach(a=>a.pause());
+  },
+  arreter(){this.anims.forEach(a=>a.cancel());this.anims=[]},
+  jouer(v=1){
+    if(calme.matches){ /* deux images fixes : l’emblème, puis l’emblème et son nom */
+      const nom=$('#scene-entree .nom');this.arreter();nom.style.visibility='hidden';
+      return pause(TEMPS).then(()=>nom.style.visibility='');
+    }
+    this.preparer();
+    this.anims.forEach(a=>{a.playbackRate=v;a.play()});
+    Promise.all(this.anims.map(a=>a.finished)).then(()=>this.arreter(),()=>{}); /* au repos : le logo seul, sans transformation */
+  }
+};
+
+/* ---------- 2. Passer : l’écran sortant est coupé sur l’axe ---------- */
+function trancher(scene,sortant,entrant,v=1){
+  const couche=etroit.matches, L=scene.clientWidth, H=scene.clientHeight;
+  sortant.hidden=true;entrant.hidden=false;
+  if(calme.matches)return{fin:Promise.resolve(),finir(){},anims:[]};
+  /* L’ouverture reprend le vide de l’emblème : droite au cœur, en lame vers les bords */
+  const coude=H*.325, saillie=couche?0:(H/2-coude)*PENTE;
+  const bord=s=>couche?null:`polygon(${s<0?'0 0':'100% 0'},calc(50% - ${s*(saillie+1)}px) 0,calc(50% - ${s}px) calc(50% - ${coude}px),calc(50% - ${s}px) calc(50% + ${coude}px),calc(50% - ${s*(saillie+1)}px) 100%,${s<0?'0 100%':'100% 100%'})`;
+  const moitie=s=>{const r='calc(50% - 1px)';return couche?(s<0?`inset(0 0 ${r} 0)`:`inset(${r} 0 0 0)`):(s<0?`inset(0 ${r} 0 0)`:`inset(0 0 0 ${r})`)};
+  const course=couche?H/2+3:L/2+saillie+3, axe=couche?'Y':'X';
+  const couches=[], teinte=getComputedStyle(sortant).backgroundColor;
+  for(const type of ['fond','matiere'])for(const s of [-1,1]){
+    const n=document.createElement('div');n.className=type;n.setAttribute('aria-hidden','true');
+    if(type==='fond'){n.style.background=teinte;n.style.clipPath=bord(s)||moitie(s)}
+    else{const c=sortant.cloneNode(true);c.hidden=false;[c,...c.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));n.append(c);n.style.clipPath=moitie(s)}
+    n.dataset.sens=s;scene.append(n);couches.push(n);
+  }
+  const anims=couches.map(n=>glisser(n,`translate${axe}(0px)`,`translate${axe}(${n.dataset.sens*course}px)`));
+  anims.forEach(a=>a.playbackRate=v);
+  const nettoyer=()=>couches.forEach(n=>n.remove());
+  return{anims,fin:Promise.all(anims.map(a=>a.finished)).then(nettoyer,nettoyer),finir(){nettoyer()}};
+}
+const passage={
+  ouvert:false,cours:null,
+  jouer(v=1){
+    this.cours?.finir();
+    const a=$('#ecran-signe'),b=$('#ecran-verbes');
+    this.cours=trancher($('#scene-transition'),this.ouvert?b:a,this.ouvert?a:b,v);
+    this.ouvert=!this.ouvert;return this.cours;
+  }
+};
+
+/* ---------- 3. Attendre : la fente se ferme, puis se rouvre ---------- */
+const attente={
+  anims:[],vitesse:1,active:true,visible:false,
+  lancer(){
+    this.anims.forEach(a=>a.cancel());this.anims=[];
+    if(calme.matches)return;
+    const s=$('#signe-attente'),pas=x=>[
+      {transform:'translateX(0px)',offset:0},                         /* le logo, tenu 480 ms */
+      {transform:'translateX(0px)',offset:.25,easing:COURBE},         /* il se ferme en 640 ms */
+      {transform:`translateX(${x}px)`,offset:.58333},                 /* il reste plein 160 ms */
+      {transform:`translateX(${x}px)`,offset:.66667,easing:COURBE},   /* il se rouvre en 640 ms */
+      {transform:'translateX(0px)',offset:1}];
+    this.anims=[$('.dos',s).animate(pas(FERME),{duration:1920,iterations:Infinity}),$('.lames',s).animate(pas(-FERME),{duration:1920,iterations:Infinity})];
+    this.anims.forEach(a=>a.playbackRate=this.vitesse);
+  },
+  arreter(){ /* finir le tour : le signe s’arrête toujours sur le logo */
+    this.anims.forEach(a=>{const t=a.effect.getComputedTiming();a.effect.updateTiming({iterations:(t.currentIteration||0)+1})});
+  },
+  reprendre(){ /* le dernier tour n’est pas fini : on enchaîne, sans saut */
+    this.anims.some(a=>a.playState==='running')?this.anims.forEach(a=>a.effect.updateTiming({iterations:Infinity})):this.lancer();
+  },
+  accorder(){
+    const joue=this.active&&this.visible;
+    if(joue&&!this.anims.some(a=>a.playState==='running'))this.anims.some(a=>a.playState==='paused')?this.anims.forEach(a=>a.play()):this.lancer();
+    if(!this.visible&&this.active)this.anims.forEach(a=>a.playState==='running'&&a.pause()); /* rien ne tourne hors de l’écran */
+  }
+};
+
+/* ---------- 4. Charger : la coupe avance avec le chiffre ---------- */
+const chargement={
+  p:100,jeton:0,cours:null,coup:null,
+  ecart:p=>FERME-(FERME-PERCE)*p/100, /* 0 : bloc plein ; 100 : la coupe atteint les deux sommets */
+  poser(p){
+    this.p=p;const e=this.ecart(p),j=$('#jauge');
+    $('.dos',j).style.transform=`translateX(${e}px)`;$('.lames',j).style.transform=`translateX(${-e}px)`;
+    $('#nombre').textContent=Math.round(p);j.setAttribute('aria-valuenow',Math.round(p));
+  },
+  async vers(cible,v=1,jeton=this.jeton){ /* un coup à la fois : rappeler vers() quand le précédent est fini */
+    if(calme.matches){this.poser(cible);return pause(TEMPS)}
+    const de=this.p,j=$('#jauge'),t=x=>`translateX(${x}px)`,a=this.ecart(de),b=this.ecart(cible);
+    const anims=[glisser($('.dos',j),t(a),t(b)),glisser($('.lames',j),t(-a),t(-b))];
+    anims.forEach(x=>x.playbackRate=v);
+    const compter=()=>{if(jeton!==this.jeton||anims[0].playState!=='running')return;$('#nombre').textContent=Math.round(de+(cible-de)*(anims[0].effect.getComputedTiming().progress||0));requestAnimationFrame(compter)};
+    requestAnimationFrame(compter);
+    this.coup=anims;
+    try{await Promise.all(anims.map(x=>x.finished))}catch{return} /* coup interrompu par une relance */
+    if(jeton===this.jeton)this.poser(cible);
+    anims.forEach(x=>x.cancel());
+  },
+  async jouer(v=1){
+    const jeton=++this.jeton,scene=$('#scene-chargement'),a=$('#ecran-charge'),b=$('#ecran-ouvert');
+    this.coup?.forEach(x=>x.cancel());this.cours?.finir();this.poser(0);
+    if(!b.hidden){this.cours=trancher(scene,b,a,v);await this.cours.fin}
+    for(const c of [18,37,62,84,100]){ /* démonstration : ici arrivent les vraies valeurs */
+      await pause(160/v);if(jeton!==this.jeton)return;
+      await this.vers(c,v,jeton);if(jeton!==this.jeton)return;
+    }
+    await pause(160/v);if(jeton!==this.jeton)return;
+    this.cours=trancher(scene,a,b,v);
+  }
+};
+
+/* ---------- Commandes ---------- */
+const clic=(id,f)=>document.getElementById(id).addEventListener('click',f);
+clic('rejouer-entree',()=>entree.jouer());
+clic('ralentir-entree',()=>entree.jouer(.25));
+clic('rejouer-transition',()=>passage.jouer());
+clic('ralentir-transition',()=>passage.jouer(.25));
+clic('rejouer-attente',e=>{
+  attente.active=!attente.active;
+  e.currentTarget.textContent=attente.active?'Arrêter l’attente':'Relancer l’attente';
+  $('#signe-attente').setAttribute('aria-label',attente.active?'Attente en cours':'Attente terminée');
+  $('#texte-attente').textContent=attente.active?'Attendre la réponse.':'Lire la réponse.';
+  attente.active?attente.reprendre():attente.arreter();
+});
+clic('ralentir-attente',e=>{
+  attente.vitesse=attente.vitesse===1?.25:1;
+  e.currentTarget.textContent=attente.vitesse===1?'Ralentir l’attente':'Rétablir la vitesse';
+  attente.anims.forEach(a=>a.updatePlaybackRate(attente.vitesse));
+});
+clic('rejouer-chargement',()=>chargement.jouer());
+clic('ralentir-chargement',()=>chargement.jouer(.25));
+
+/* ---------- Départ ---------- */
+const pose=/pose=([a-z]+)-(\d+)/.exec(location.hash); /* animations.html#pose=entree-300 fige une pose */
+const figer=(anims,t)=>anims.forEach(a=>{a.pause();a.currentTime=t});
+if(pose){
+  const [,nom,n]=pose,t=+n;
+  if(nom==='entree'){entree.preparer();figer(entree.anims,t)}
+  if(nom==='passer')figer(passage.jouer().anims,t);
+  if(nom==='retour'){passage.jouer().finir();figer(passage.jouer().anims,t)}
+  if(nom==='attendre'){attente.lancer();figer(attente.anims,t)}
+  if(nom==='charger')chargement.poser(t);
+  if(nom==='ouvrir'){chargement.poser(100);figer(trancher($('#scene-chargement'),$('#ecran-charge'),$('#ecran-ouvert')).anims,t)}
+  const scenes={entree:'entree',passer:'transition',retour:'transition',attendre:'attente',charger:'chargement',ouvrir:'chargement'};
+  document.getElementById('scene-'+scenes[nom])?.scrollIntoView();
+}else{
+  /* Mouvement réduit : un mot remplace la boucle, et « Ralentir » n’a plus d’objet */
+  const accorderCalme=()=>{$('#texte-attente').hidden=!calme.matches;document.querySelectorAll('[id^="ralentir-"]').forEach(b=>b.hidden=calme.matches)};
+  calme.addEventListener('change',()=>{accorderCalme();attente.lancer();attente.accorder()});accorderCalme();
+  /* Le bloc plein tient l’écran jusqu’à l’arrivée de la police, 600 ms au plus */
+  if(!calme.matches){entree.preparer();Promise.race([document.fonts.load('900 100px Geologica'),pause(600)]).then(()=>entree.jouer(),()=>entree.jouer())}
+  if(!calme.matches)chargement.poser(0);
+  const vues=new Set();
+  const guet=new IntersectionObserver(l=>l.forEach(({target:{id},isIntersecting})=>{
+    if(id==='scene-attente'){attente.visible=isIntersecting;attente.accorder()}
+    if(!isIntersecting||vues.has(id))return;vues.add(id);
+    if(id==='scene-transition'&&!passage.cours)passage.jouer();
+    if(id==='scene-chargement'&&!chargement.jeton)chargement.jouer();
+  }),{threshold:.5});
+  ['scene-transition','scene-attente','scene-chargement'].forEach(id=>guet.observe(document.getElementById(id)));
+}</script>
+</body>
+</html>

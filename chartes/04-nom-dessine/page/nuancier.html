@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions, nuancier</title>
+<meta name="description" content="La palette de la piste 3 en situation : dosage, contrastes, version sombre, graphiques et impression.">
+<link rel="icon" href="petit.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/young-serif@6.0.1/files/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@6.0.1/files/eb-garamond-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Titre secours";font-weight:400;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:95.9%;ascent-override:109.1%;descent-override:38.2%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:400 800;src:local("Georgia");size-adjust:88.1%;ascent-override:114.3%;descent-override:33.8%;line-gap-override:0%}
+
+:root{
+  --or:#F7CB43;--aub:#2D1232;--papier:#F7F4F9;--lilas-gris:#E3DAE7;--moyenne:#6F5574;--lilas:#C09DC6;--pelure:#44254A;
+  --ecorce:#4E3C00;--pollen:#A28003;
+  --titre:"Young Serif","Titre secours",Georgia,serif;
+  --texte:"EB Garamond","Texte secours",Garamond,Georgia,serif;
+  --affiche:clamp(4rem,13vw,14.5rem);
+  --chapitre:clamp(2.75rem,7.2vw,7.25rem);
+  --intertitre:clamp(1.75rem,2.6vw,2.5rem);
+  --chiffre:clamp(3.5rem,6vw,6rem);
+  --chapo:clamp(1.5rem,2.2vw,2rem);
+  --courant:1.3125rem;
+  --petit:1rem;
+  --tour:cubic-bezier(.34,1.36,.5,1);
+  --marge:32px;--gouttiere:28px;--rayon:10px;--coin:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--aub);font:480 var(--courant)/1.42 var(--texte);font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0;padding:0}
+ol{list-style:none}
+canvas,svg{display:block}
+::selection{background:var(--aub);color:var(--or)}
+.nuit ::selection{background:var(--or);color:var(--aub)}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.affiche{font:400 var(--affiche)/.88 var(--titre);letter-spacing:-.035em}
+.chapitre{font:400 var(--chapitre)/1.04 var(--titre);letter-spacing:-.022em;text-wrap:balance}
+.intertitre{font:400 var(--intertitre)/1.15 var(--titre);letter-spacing:-.01em;text-wrap:balance}
+.chapo{font-size:var(--chapo);line-height:1.28;letter-spacing:-.005em}
+.courant{max-width:26em}
+.petit{font-size:var(--petit);font-weight:600;line-height:1.35;max-width:26em}
+.valeur{font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+
+.grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gouttiere)}
+.notes{grid-column:1/3}.corps{grid-column:3/6}
+section{padding:var(--marge) var(--marge) clamp(96px,11vw,160px)}
+.jaune{background:var(--or)}.gris{background:var(--lilas-gris)}
+.nuit{background:var(--aub);color:var(--papier)}
+.nuit .chapitre{color:var(--or)}
+.ouvre::before{content:"";display:block;height:4px;background:currentColor;margin-bottom:26px}
+.nuit.ouvre::before{background:var(--or)}
+.ouvre>.chapitre{margin-bottom:clamp(48px,6vw,84px)}
+
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border:0;cursor:pointer;font:600 var(--courant)/1 var(--texte);text-decoration:none;background:var(--aub);color:var(--papier);border-radius:var(--rayon) var(--rayon) var(--coin) var(--rayon);transition:border-radius .22s var(--tour)}
+.bouton:hover{border-radius:var(--coin) var(--rayon) var(--rayon) var(--rayon)}
+.nuit .bouton{background:var(--or);color:var(--aub)}
+
+/* 1. Ouverture */
+.ouverture{position:relative;min-height:100svh;padding:var(--marge);overflow:clip}
+.barre{display:flex;justify-content:space-between;align-items:flex-start;gap:28px}
+.nom{height:auto;width:clamp(210px,24vw,370px);aspect-ratio:7337/793;fill:currentColor;overflow:visible;flex:none}
+.ouverture .affiche{margin:clamp(56px,7vw,100px) 0 clamp(26px,3vw,44px) calc(-1*var(--marge))}
+.ligne{display:block;white-space:nowrap;margin-left:-.05em}
+.lettre{display:inline-block;transform-origin:.344em calc(50% + .086em);transform:rotate(180deg);animation:tourne .88s .9s var(--tour) backwards}
+/* Un tour complet : le n part déjà retourné (-180° et 180° sont la même pose), le mot se lit juste avant et après */
+@keyframes tourne{from{transform:rotate(-180deg)}}
+.ouverture .trame{position:absolute;left:0;right:0;bottom:0;width:100%;height:46svh;color:var(--aub)}
+.ouverture .chapo{position:relative;max-width:21em}
+
+/* 2. L'envers */
+.envers{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
+.envers .nom{width:100%;color:var(--or);margin-bottom:clamp(48px,6vw,88px)}
+
+/* 3. Dosage : la hauteur de la bande est la part de la couleur */
+.dosage{padding:0;--total:1800px}
+.bande{height:calc(var(--total)*var(--part)/100);padding:0 var(--marge);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gouttiere);align-content:center;align-items:baseline}
+.bande.haute{align-content:end;padding-bottom:26px;position:relative}
+.bande .intertitre,.bande .petit{max-width:none}
+.bande .nomme{grid-column:1;white-space:nowrap}
+.bande .role{grid-column:2}
+.part{grid-column:1/-1;font:600 var(--chiffre)/1 var(--texte);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;margin-bottom:6px}
+.role .part-petite{display:inline-block;min-width:2.6em}
+.entete{position:absolute;inset:var(--marge) var(--marge) auto}
+.entete .chapitre{margin-bottom:26px}
+.mince{line-height:1}
+.mince .nomme{font-size:var(--courant);font-weight:600}
+.hex{appearance:none;border:0;background:none;color:inherit;font:600 var(--courant)/1 var(--texte);font-variant-numeric:lining-nums tabular-nums;padding:7px 10px;margin:-7px -10px;cursor:pointer;border-radius:var(--rayon);text-align:left;width:6.4em;user-select:text;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.hex:hover,.hex.fait{text-decoration-color:transparent}
+
+/* 4. Paires */
+.paires{padding-bottom:0}
+.mosaique{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 calc(-1*var(--marge))}
+.case{padding:var(--marge);min-height:clamp(230px,23vw,340px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.case.large{grid-column:span 3}.case.etroite{grid-column:span 2}
+.case .nom{width:min(100%,clamp(230px,30vw,440px))}
+.case p{display:flex;justify-content:space-between;gap:20px;font-weight:600}
+.refus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 calc(-1*var(--marge));border-top:4px solid var(--aub)}
+.refus figure{position:relative;padding:26px var(--marge) 30px}
+.refus .essai{height:112px;display:grid;align-items:center;margin-bottom:18px;padding:0 18px;border-radius:var(--rayon);position:relative;overflow:hidden}
+.refus .essai .nom{width:100%}
+.refus .essai::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--aub);transform:rotate(-24deg) scaleX(1.2)}
+.refus .essai.sombre::after{background:var(--papier)}
+.refus .intro{align-self:center}
+
+/* 5. En situation */
+.affichette{background:var(--or);border-radius:var(--rayon) var(--coin) var(--rayon) var(--rayon);aspect-ratio:1/1.414;padding:7%;display:flex;flex-direction:column;justify-content:space-between;overflow:clip}
+.affichette .signe{width:78%;height:auto;overflow:visible;fill:currentColor}
+.affichette .bas{display:grid;gap:clamp(24px,3vw,44px)}
+.affichette .nom{width:46%;min-width:0}
+.c{transform-box:view-box;transform-origin:4199.5px 546px;transition:transform .44s var(--tour)}
+.c.avant{transform:rotate(-180deg);transition:none}
+.pile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gouttiere);align-content:space-between;row-gap:56px}
+.carte{aspect-ratio:85/55;padding:7.5%;display:flex;flex-direction:column;justify-content:space-between}
+.cartes{grid-column:1/4;display:grid;grid-template-columns:1fr 1fr;gap:var(--gouttiere);align-items:start}
+.recto{background:var(--or);border-radius:6px 30px 6px 6px;justify-content:flex-end}
+.recto .nom{width:78%}
+.verso{background:var(--aub);color:var(--papier);border-radius:30px 6px 6px 6px;margin-top:64px;flex-direction:row;align-items:flex-end}
+.verso{justify-content:space-between}
+.verso .signe{width:27%;height:auto;aspect-ratio:637/793;fill:var(--or);overflow:visible}
+.ecran{background:var(--papier);border-radius:var(--rayon) var(--rayon) var(--coin) var(--rayon);padding:clamp(26px,3.4vw,48px)}
+.pile .ecran{grid-column:1/4}
+.ecran .chapo{font-family:var(--titre);font-weight:400;font-size:var(--intertitre);line-height:1.15;letter-spacing:-.01em;margin-bottom:26px}
+.ecran label{display:block;font-weight:600;margin-bottom:10px}
+.champ{width:100%;min-height:56px;padding:0 18px;font:480 var(--courant)/1.2 var(--texte);color:inherit;background:var(--lilas-gris);border:0;border-bottom:4px solid var(--aub);border-radius:var(--rayon) var(--rayon) 0 0}
+.aide{color:var(--moyenne);margin:12px 0 26px}
+.nuit .ecran{background:var(--pelure);color:var(--papier)}
+.nuit .ecran .chapo{color:var(--or)}
+.nuit .champ{background:var(--aub);border-bottom-color:var(--or)}
+.nuit .aide{color:var(--lilas)}
+
+/* 6. Version retournée */
+.roles{width:100%;border-collapse:collapse;margin-top:44px}
+.roles th,.roles td{text-align:left;padding:13px 12px 13px 0;font-weight:480;border-bottom:1px solid var(--moyenne)}
+.roles thead th{font-size:var(--petit);font-weight:600;color:var(--lilas)}
+.puce{display:inline-block;width:24px;height:24px;border-radius:4px 4px 12px 4px;margin-right:11px;vertical-align:-5px;box-shadow:0 0 0 2px var(--lilas)}
+
+/* 7. Graphiques : polices de secours de Power BI, comme dans police.md */
+.ordre li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:11px 0}
+.ordre i{height:44px;border:2px solid var(--aub);border-radius:4px}
+.graphe{width:100%;height:auto;overflow:visible}
+.graphe text{font:400 16px Cambria,Georgia,serif;fill:var(--aub)}
+.graphe .t{font:700 21px Georgia,serif}
+.vues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gouttiere);margin-top:clamp(56px,6vw,88px)}
+.vues figcaption{margin-top:14px}
+.source{margin-top:20px;color:var(--moyenne)}
+
+/* 8. Impression */
+.plaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gouttiere)}
+/* La feuille blanche dépasse de l'encre, comme avant la coupe */
+.plaque{background:#fff;padding:18px;border-radius:4px}
+.plaque>div{position:relative;aspect-ratio:4/5}
+.plaque .encre-jaune{background:var(--or)}
+.plaque canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--aub)}
+.plaques figcaption{margin-top:14px}
+.une{margin-top:72px;align-items:center}
+.seule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gouttiere)}
+.seule div{padding:34px 26px;border-radius:var(--rayon)}
+.seule .nom{width:100%}
+
+footer{padding:64px var(--marge) 56px;row-gap:36px}
+footer .nom{color:var(--or)}
+#alerte{padding:14px var(--marge);background:var(--aub);color:var(--papier)}
+
+@media (max-width:760px){
+  :root{--marge:20px}
+  .grille{display:block}
+  .notes+.corps{margin-top:40px}
+  .barre .petit{display:none}
+  .ouverture{padding-top:26px}
+  .dosage{--total:1500px}
+  .bande{min-height:76px;grid-template-columns:1fr auto;row-gap:4px}
+  .bande.haute{min-height:200px}
+  .bande .part{order:0}.bande .nomme{order:1}.bande .hex{order:2;grid-column:2;padding-block:12px;margin-block:-12px}
+  .bande .role{order:3;grid-column:1/-1}
+  .bande .plus{display:none}
+  .coupe{display:block;margin-left:-.05em}
+  .roles td{white-space:nowrap;padding-right:8px}.puce{margin-right:8px}
+  [data-graphe=grand]{overflow-x:auto;margin-top:8px}[data-graphe=grand] .graphe{width:660px}
+  .refus{display:block}.refus .intro{padding:26px var(--marge) 0}
+  /* Un fond clair sépare toujours deux fonds Aubergine */
+  .mosaique{display:flex;flex-direction:column}
+  .case:nth-child(4){order:1}.case:nth-child(3){order:2}.case:nth-child(5){order:3}.case:nth-child(6){order:4}
+  .case{min-height:210px}
+  .affichette{margin-bottom:20px}
+  .cartes{display:block}.verso{margin-top:20px}
+  .vues{grid-template-columns:1fr 1fr}
+  .plaques,.seule{gap:14px}
+  .seule{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<p id="alerte" hidden>Les polices de la marque n’ont pas pu être chargées. Cette page s’affiche avec les polices de secours.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nom" viewBox="0 0 7337 793" overflow="visible">
+    <path d="M0 104H299V117C231 124 215 140 215 182V698C215 736 231 750 269 750H339C413 750 451 696 475 585H492L471 780H0V767C68 760 85 744 85 702V182C85 140 68 124 0 117Z"/>
+    <path d="M988 533H678C678 644 738 719 832 719C896 719 942 684 980 628V654C942 744 868 793 782 793C648 793 544 690 544 550C544 402 648 299 780 299C908 299 988 390 988 533ZM680 507H864C864 394 836 325 782 325C728 325 687 390 680 507Z"/>
+    <path d="M1366 323V458C1340 372 1298 325 1240 325C1200 325 1174 347 1174 382C1174 428 1208 458 1256 480C1338 518 1402 554 1402 638C1402 732 1328 793 1226 793C1174 793 1123 781 1084 757V619C1114 711 1164 767 1226 767C1276 767 1304 744 1304 708C1304 662 1270 634 1222 612C1140 574 1076 536 1076 448C1076 356 1144 299 1240 299C1288 299 1332 307 1366 323Z"/>
+    <path d="M2075 656.3C2033.2 740.1 1947.6 793 1854 793C1717.6 793 1607 682.4 1607 546C1607 409.6 1717.6 299 1854 299C1961.7 299 2049 348.5 2049 409.5C2049 445.4 2019.9 474.5 1984 474.5C1948.1 474.5 1919 445.4 1919 409.5C1919 361.5 1899 331.5 1857 331.5C1785 331.5 1737 420 1737 533C1737 646 1799 719 1893 719C1969 719 2021 682 2075 630.3Z"/>
+    <path d="M2577 533H2267C2267 644 2327 719 2421 719C2485 719 2531 684 2569 628V654C2531 744 2457 793 2371 793C2237 793 2133 690 2133 550C2133 402 2237 299 2369 299C2497 299 2577 390 2577 533ZM2269 507H2453C2453 394 2425 325 2371 325C2317 325 2276 390 2269 507Z"/>
+    <path d="M2693 715V434C2693 392 2678 373 2628 369V356L2810 286V380C2846 329 2890 299 2947 299C3035 299 3083 360 3083 462V715C3083 748 3096 762 3141 767V780H2908V767C2953 762 2966 748 2966 715V480C2966 410 2944 377 2900 377C2864 377 2839 393 2810 423V715C2810 748 2823 762 2868 767V780H2635V767C2680 762 2693 748 2693 715Z"/>
+    <path d="M3247 338H3165V325C3213 321 3241 294 3247 241L3364 196V312H3495V338H3364V646C3364 694 3387 719 3425 719C3459 719 3489 700 3511 668V694C3483 760 3437 793 3377 793C3295 793 3247 748 3247 664Z"/>
+    <path d="M3855 323V458C3829 372 3787 325 3729 325C3689 325 3663 347 3663 382C3663 428 3697 458 3745 480C3827 518 3891 554 3891 638C3891 732 3817 793 3715 793C3663 793 3612 781 3573 757V619C3603 711 3653 767 3715 767C3765 767 3793 744 3793 708C3793 662 3759 634 3711 612C3629 574 3565 536 3565 448C3565 356 3633 299 3729 299C3777 299 3821 307 3855 323Z"/>
+    <path d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+    <path d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+    <path d="M4832 715V434C4832 392 4817 373 4767 369V356L4949 286V715C4949 748 4962 762 5007 767V780H4774V767C4819 762 4832 748 4832 715ZM4888.5 65C4924.4 65 4953.5 94.1 4953.5 130C4953.5 165.9 4924.4 195 4888.5 195C4852.6 195 4823.5 165.9 4823.5 130C4823.5 94.1 4852.6 65 4888.5 65Z"/>
+    <path d="M5105 715V148C5105 106 5090 87 5040 83V70L5222 0V715C5222 748 5235 762 5280 767V780H5047V767C5092 762 5105 748 5105 715Z"/>
+    <path d="M5379 715V148C5379 106 5364 87 5314 83V70L5496 0V715C5496 748 5509 762 5554 767V780H5321V767C5366 762 5379 748 5379 715Z"/>
+    <path d="M5660 715V434C5660 392 5645 373 5595 369V356L5777 286V715C5777 748 5790 762 5835 767V780H5602V767C5647 762 5660 748 5660 715ZM5716.5 65C5752.4 65 5781.5 94.1 5781.5 130C5781.5 165.9 5752.4 195 5716.5 195C5680.6 195 5651.5 165.9 5651.5 130C5651.5 94.1 5680.6 65 5716.5 65Z"/>
+    <path d="M6140 299C6276.4 299 6387 409.6 6387 546C6387 682.4 6276.4 793 6140 793C6003.6 793 5893 682.4 5893 546C5893 409.6 6003.6 299 6140 299ZM6109.2 327.2C6045.3 336.1 6007.2 441.4 6024.1 562.3C6041.1 683.2 6106.8 773.8 6170.8 764.9C6234.8 755.9 6272.9 650.6 6255.9 529.7C6238.9 408.9 6173.2 318.2 6109.2 327.2Z"/>
+    <path d="M6504 715V434C6504 392 6489 373 6439 369V356L6621 286V380C6657 329 6701 299 6758 299C6846 299 6894 360 6894 462V715C6894 748 6907 762 6952 767V780H6719V767C6764 762 6777 748 6777 715V480C6777 410 6755 377 6711 377C6675 377 6650 393 6621 423V715C6621 748 6634 762 6679 767V780H6446V767C6491 762 6504 748 6504 715Z"/>
+    <path d="M7301 323V458C7275 372 7233 325 7175 325C7135 325 7109 347 7109 382C7109 428 7143 458 7191 480C7273 518 7337 554 7337 638C7337 732 7263 793 7161 793C7109 793 7058 781 7019 757V619C7049 711 7099 767 7161 767C7211 767 7239 744 7239 708C7239 662 7205 634 7157 612C7075 574 7011 536 7011 448C7011 356 7079 299 7175 299C7223 299 7267 307 7301 323Z"/>
+  </symbol>
+  <symbol id="signe" viewBox="4076 0 637 793" overflow="visible">
+    <path d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+    <path d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+  </symbol>
+  <!-- Simulations de daltonisme : Machado, Oliveira et Fernandes, 2009 -->
+  <filter id="protanopie"><feColorMatrix values=".152286 1.052583 -.204868 0 0 .114503 .786281 .099216 0 0 -.003882 -.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+  <filter id="deuteranopie"><feColorMatrix values=".367322 .860646 -.227968 0 0 .280085 .672501 .047413 0 0 -.01182 .04294 .968881 0 0 0 0 0 1 0"/></filter>
+  <filter id="tritanopie"><feColorMatrix values="1.255528 -.076749 -.178779 0 0 -.078411 .930809 .147602 0 0 .004733 .691367 .3039 0 0 0 0 0 1 0"/></filter>
+  <filter id="gris"><feColorMatrix values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/></filter>
+</svg>
+
+<header class="ouverture jaune">
+  <div class="barre">
+    <svg class="nom" role="img" aria-label="Les cents billions"><use href="#nom"/></svg>
+    <p class="petit">Nuancier</p>
+  </div>
+  <h1 class="affiche">
+    <span class="vh">Le jaune et son envers.</span>
+    <span aria-hidden="true"><span class="ligne">Le ja<span class="lettre">n</span>ne</span><span class="ligne">et son <span class="coupe">envers.</span></span></span>
+  </h1>
+  <canvas class="trame" data-trame="ouverture" aria-hidden="true"></canvas>
+  <p class="chapo">Le bouton-d’or ouvre, l’aubergine écrit. Toute la marque tient dans ce couple.</p>
+</header>
+
+<main>
+<section class="nuit envers">
+  <h2 class="vh">Les deux couleurs échangent leur place</h2>
+  <svg class="nom" role="img" aria-label="Le logo en Bouton-d’or sur Aubergine"><use href="#nom"/></svg>
+  <div class="grille">
+    <p class="corps chapo">On n’ajoute rien. Les deux couleurs échangent leur place, et la lecture reste aussi nette : <span class="valeur">10,91</span> de contraste dans les deux sens.</p>
+  </div>
+</section>
+
+<section class="dosage" aria-labelledby="t-dosage">
+  <div class="bande haute jaune" style="--part:50">
+    <div class="entete ouvre">
+      <h2 class="chapitre" id="t-dosage">Une moitié de jaune.</h2>
+      <p class="courant">La hauteur de chaque bande est la part de la couleur dans la marque. C’est un repère, pas une règle à calculer.</p>
+    </div>
+    <p class="part">50 %</p>
+    <p class="nomme intertitre">Bouton-d’or</p>
+    <p class="role petit">Le fond qui ouvre, le bouton sur Papier</p>
+    <button class="hex" type="button">#F7CB43</button>
+    <p class="petit valeur plus">RVB 247 203 67</p><p class="petit valeur plus">OKLCH 0,858 0,154 90</p>
+  </div>
+  <div class="bande haute nuit" style="--part:30">
+    <p class="part">30 %</p>
+    <p class="nomme intertitre">Aubergine</p>
+    <p class="role petit">Titres, textes, logo, filets, et le fond qui répond</p>
+    <button class="hex" type="button">#2D1232</button>
+    <p class="petit valeur plus">RVB 45 18 50</p><p class="petit valeur plus">OKLCH 0,239 0,068 321</p>
+  </div>
+  <div class="bande haute" style="--part:10;background:var(--papier)">
+    <p class="part">10 %</p>
+    <p class="nomme intertitre">Papier</p>
+    <p class="role petit">Le fond des pages qu’on lit longtemps</p>
+    <button class="hex" type="button">#F7F4F9</button>
+    <p class="petit valeur plus">RVB 247 244 249</p><p class="petit valeur plus">OKLCH 0,971 0,007 312</p>
+  </div>
+  <div class="bande gris" style="--part:4">
+    <p class="nomme intertitre">Lilas gris</p>
+    <p class="role petit"><span class="valeur part-petite">4 %</span>Encadrés et champs</p>
+    <button class="hex" type="button">#E3DAE7</button>
+    <p class="petit valeur plus">RVB 227 218 231</p><p class="petit valeur plus">OKLCH 0,899 0,020 316</p>
+  </div>
+  <div class="bande mince" style="--part:2;background:var(--moyenne);color:var(--papier)">
+    <p class="nomme">Aubergine moyenne</p>
+    <p class="role petit"><span class="valeur part-petite">2 %</span>Texte second, le jour</p>
+    <button class="hex" type="button">#6F5574</button>
+    <p class="petit valeur plus">RVB 111 85 116</p><p class="petit valeur plus">OKLCH 0,488 0,058 321</p>
+  </div>
+  <div class="bande mince" style="--part:2;background:var(--lilas)">
+    <p class="nomme">Lilas</p>
+    <p class="role petit"><span class="valeur part-petite">2 %</span>Texte second, le soir</p>
+    <button class="hex" type="button">#C09DC6</button>
+    <p class="petit valeur plus">RVB 192 157 198</p><p class="petit valeur plus">OKLCH 0,741 0,070 321</p>
+  </div>
+  <div class="bande mince" style="--part:2;background:var(--pelure);color:var(--papier)">
+    <p class="nomme">Pelure</p>
+    <p class="role petit"><span class="valeur part-petite">2 %</span>Panneaux, le soir</p>
+    <button class="hex" type="button">#44254A</button>
+    <p class="petit valeur plus">RVB 68 37 74</p><p class="petit valeur plus">OKLCH 0,321 0,075 321</p>
+  </div>
+</section>
+
+<section class="ouvre paires">
+  <h2 class="chapitre">Six façons de poser le nom.</h2>
+  <div class="mosaique">
+    <div class="case large jaune"><svg class="nom" role="img" aria-label="Logo Aubergine sur Bouton-d’or"><use href="#nom"/></svg><p><span>Aubergine sur Bouton-d’or, la première</span><span class="valeur">10,91</span></p></div>
+    <div class="case etroite nuit"><svg class="nom" role="img" aria-label="Logo Bouton-d’or sur Aubergine" style="color:var(--or)"><use href="#nom"/></svg><p><span>Bouton-d’or sur Aubergine</span><span class="valeur">10,91</span></p></div>
+    <div class="case etroite nuit"><svg class="nom" role="img" aria-label="Logo Papier sur Aubergine"><use href="#nom"/></svg><p><span>Papier sur Aubergine</span><span class="valeur">15,48</span></p></div>
+    <div class="case large"><svg class="nom" role="img" aria-label="Logo Aubergine sur Papier"><use href="#nom"/></svg><p><span>Aubergine sur Papier</span><span class="valeur">15,48</span></p></div>
+    <div class="case large gris"><svg class="nom" role="img" aria-label="Logo Aubergine sur Lilas gris"><use href="#nom"/></svg><p><span>Aubergine sur Lilas gris</span><span class="valeur">12,41</span></p></div>
+    <div class="case etroite" style="background:var(--pelure);color:var(--papier)"><svg class="nom" role="img" aria-label="Logo Bouton-d’or sur Pelure" style="color:var(--or)"><use href="#nom"/></svg><p><span>Bouton-d’or sur Pelure</span><span class="valeur">8,43</span></p></div>
+  </div>
+  <div class="refus">
+    <p class="intro" style="padding-left:var(--marge)">Et quatre à ne jamais faire. En dessous de 3, le nom se perd.</p>
+    <figure><div class="essai" style="box-shadow:inset 0 0 0 1px var(--lilas-gris);color:var(--or)"><svg class="nom" aria-hidden="true"><use href="#nom"/></svg></div><figcaption class="petit">Jaune sur Papier, <span class="valeur">1,41</span></figcaption></figure>
+    <figure><div class="essai jaune" style="color:var(--papier)"><svg class="nom" aria-hidden="true"><use href="#nom"/></svg></div><figcaption class="petit">Papier sur jaune, <span class="valeur">1,41</span></figcaption></figure>
+    <figure><div class="essai" style="box-shadow:inset 0 0 0 1px var(--lilas-gris);color:var(--lilas)"><svg class="nom" aria-hidden="true"><use href="#nom"/></svg></div><figcaption class="petit">Lilas sur Papier, <span class="valeur">2,16</span></figcaption></figure>
+    <figure><div class="essai sombre" style="background:var(--aub);color:var(--moyenne)"><svg class="nom" aria-hidden="true"><use href="#nom"/></svg></div><figcaption class="petit">Moyenne sur Aubergine, <span class="valeur">2,59</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="ouvre gris">
+  <h2 class="chapitre">La même paire partout.</h2>
+  <div class="grille">
+    <div class="notes affichette">
+      <svg class="signe" viewBox="4076 0 637 793" role="img" aria-label="Le c se retourne et devient le b du logo">
+        <path d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+        <path class="c" id="c" d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+      </svg>
+      <div class="bas"><p class="chapo" style="font-weight:600">Un cent retourné fait billions.</p><svg class="nom" role="img" aria-label="Les cents billions"><use href="#nom"/></svg></div>
+    </div>
+    <div class="corps pile">
+      <div class="cartes">
+        <div class="carte recto"><svg class="nom" role="img" aria-label="Carte, recto jaune : le logo"><use href="#nom"/></svg></div>
+        <div class="carte verso"><p class="petit">Prénom Nom<br>Son domaine</p><svg class="signe" role="img" aria-label="Carte, verso aubergine : le signe b"><use href="#signe"/></svg></div>
+      </div>
+      <form class="ecran">
+        <h3 class="chapo">On part de la question.</h3>
+        <label for="clair">Le problème, en une phrase</label>
+        <input class="champ" id="clair" type="text" autocomplete="off" value="Le tableau est trop lent">
+        <p class="aide petit">Une phrase suffit. On creuse ensuite.</p>
+        <button class="bouton" type="button">Envoyer la phrase</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="ouvre nuit">
+  <h2 class="chapitre">Le soir, on retourne la palette.</h2>
+  <div class="grille">
+    <div class="notes">
+      <p class="courant">Aucune couleur nouvelle pour les grands rôles : le jaune quitte le fond et devient la lettre. Cette version sert au confort, jamais à la première image de la marque.</p>
+      <table class="roles">
+        <caption class="vh">Chaque rôle dans les deux versions</caption>
+        <thead><tr><th scope="col">Rôle</th><th scope="col">Le jour</th><th scope="col">Le soir</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fond</th><td><i class="puce" style="background:var(--papier)"></i>Papier</td><td><i class="puce" style="background:var(--aub)"></i>Aubergine</td></tr>
+          <tr><th scope="row">Panneau</th><td><i class="puce" style="background:var(--lilas-gris)"></i>Lilas gris</td><td><i class="puce" style="background:var(--pelure)"></i>Pelure</td></tr>
+          <tr><th scope="row">Titre, bouton</th><td><i class="puce" style="background:var(--aub)"></i>Aubergine</td><td><i class="puce" style="background:var(--or)"></i>Bouton-d’or</td></tr>
+          <tr><th scope="row">Texte</th><td><i class="puce" style="background:var(--aub)"></i>Aubergine</td><td><i class="puce" style="background:var(--papier)"></i>Papier</td></tr>
+          <tr><th scope="row">Texte second</th><td><i class="puce" style="background:var(--moyenne)"></i>Moyenne</td><td><i class="puce" style="background:var(--lilas)"></i>Lilas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <form class="corps ecran" style="align-self:end">
+      <h3 class="chapo">On part de la question.</h3>
+      <label for="sombre">Le problème, en une phrase</label>
+      <input class="champ" id="sombre" type="text" autocomplete="off" value="Le tableau est trop lent">
+      <p class="aide petit">Une phrase suffit. On creuse ensuite.</p>
+      <button class="bouton" type="button">Envoyer la phrase</button>
+    </form>
+  </div>
+</section>
+
+<section class="ouvre">
+  <h2 class="chapitre">Six séries qu’on ne confond pas.</h2>
+  <div class="grille">
+    <div class="notes">
+      <p class="courant">Pour Power BI, on prend les couleurs dans cet ordre. Chacune a sa propre clarté : le graphique tient même en gris.</p>
+      <ol class="ordre" style="margin-top:30px;max-width:26em">
+        <li><i style="background:var(--aub)"></i>Aubergine<span class="valeur">#2D1232</span></li>
+        <li><i style="background:var(--or)"></i>Bouton-d’or<span class="valeur">#F7CB43</span></li>
+        <li><i style="background:var(--moyenne)"></i>Aubergine moyenne<span class="valeur">#6F5574</span></li>
+        <li><i style="background:var(--lilas)"></i>Lilas<span class="valeur">#C09DC6</span></li>
+        <li><i style="background:var(--ecorce)"></i>Écorce, graphiques seulement<span class="valeur">#4E3C00</span></li>
+        <li><i style="background:var(--pollen)"></i>Pollen, graphiques seulement<span class="valeur">#A28003</span></li>
+      </ol>
+    </div>
+    <div class="corps" data-graphe="grand"></div>
+  </div>
+  <div class="vues">
+    <figure><div data-graphe style="filter:url(#deuteranopie)"></div><figcaption class="petit">Vu sans le vert (deutéranopie)</figcaption></figure>
+    <figure><div data-graphe style="filter:url(#protanopie)"></div><figcaption class="petit">Vu sans le rouge (protanopie)</figcaption></figure>
+    <figure><div data-graphe style="filter:url(#tritanopie)"></div><figcaption class="petit">Vu sans le bleu (tritanopie)</figcaption></figure>
+    <figure><div data-graphe style="filter:url(#gris)"></div><figcaption class="petit">Imprimé en gris</figcaption></figure>
+  </div>
+</section>
+
+<section class="ouvre jaune">
+  <h2 class="chapitre">Deux encres suffisent.</h2>
+  <div class="grille">
+    <div class="notes">
+      <p class="courant">Un jaune en aplat, une aubergine par-dessus. Les tons clairs se font en points, comme sur cette page.</p>
+      <p class="courant" style="margin-top:1.1em">Les deux encres se choisissent sur un nuancier réel, à la lumière du jour. Un écran ne suffit pas.</p>
+    </div>
+    <div class="corps">
+      <div class="plaques">
+        <figure><div class="plaque"><div class="encre-jaune"></div></div><figcaption class="petit">Première encre, le jaune</figcaption></figure>
+        <figure><div class="plaque"><div><canvas data-trame="plaque" aria-hidden="true"></canvas></div></div><figcaption class="petit">Seconde encre, l’aubergine</figcaption></figure>
+        <figure><div class="plaque"><div class="encre-jaune"><canvas data-trame="plaque" aria-hidden="true"></canvas></div></div><figcaption class="petit">Les deux ensemble</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="grille une">
+    <p class="notes courant">Avec une seule encre : aubergine, noir, ou blanc réservé dans le noir. Jamais jaune.</p>
+    <div class="corps seule">
+      <div style="background:#fff"><svg class="nom" role="img" aria-label="Logo en aubergine seule"><use href="#nom"/></svg></div>
+      <div style="background:#fff;color:#111"><svg class="nom" role="img" aria-label="Logo en noir seul"><use href="#nom"/></svg></div>
+      <div style="background:#111;color:#fff"><svg class="nom" role="img" aria-label="Logo en réserve blanche sur noir"><use href="#nom"/></svg></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="nuit grille">
+  <div class="notes"><svg class="nom" role="img" aria-label="Les cents billions"><use href="#nom"/></svg></div>
+  <div class="corps"><p class="courant">Toutes les valeurs, les contrastes calculés, le thème Power BI et les consignes pour l’imprimeur sont dans couleurs.md.</p></div>
+</footer>
+<p class="vh" id="annonce" aria-live="polite"></p>
+
+<script>
+const REDUIT = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+/* Contrôle : les deux fichiers de la marque sont-ils vraiment chargés ? */
+Promise.allSettled(['400 40px "Young Serif"', '480 40px "EB Garamond"'].map(f => document.fonts.load(f, 'é'))).then(r => {
+  const ok = r.every(x => x.status === 'fulfilled' && x.value.length > 0);
+  $('#alerte').hidden = ok;
+  console.info('Polices de la marque :', ok ? 'les deux fichiers sont chargés' : 'ABSENTES, secours affiché');
+});
+
+/* Un clic sur un code le copie */
+$$('.hex').forEach(b => {
+  const code = b.textContent;
+  b.setAttribute('aria-label', 'Copier ' + code);
+  b.addEventListener('click', async () => {
+    if (b.classList.contains('fait')) return;
+    try { await navigator.clipboard.writeText(code); }
+    catch {
+      /* Copie refusée par le navigateur : le code reste visible et sélectionné, prêt pour Ctrl+C */
+      getSelection().selectAllChildren(b); $('#annonce').textContent = `${code} sélectionné`; return;
+    }
+    b.textContent = 'Copié'; b.classList.add('fait'); $('#annonce').textContent = `${code} copié`;
+    setTimeout(() => { b.textContent = code; b.classList.remove('fait'); }, 1200);
+  });
+});
+
+/* Le c devient b, une fois, quand l'affiche arrive à l'écran */
+if (!REDUIT) {
+  const c = $('#c'); c.classList.add('avant');
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); setTimeout(() => c.classList.remove('avant'), 420); } }, { threshold: .6 }).observe(c);
+}
+
+/* La trame : l'aubergine grossit en points jusqu'à devenir le fond, et le jaune devient les points.
+   La phase est calée pour que l'image, tournée de 180° autour de son centre, échange exactement ses deux couleurs. */
+const lisse = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const TONS = {
+  ouverture: (x, y) => { const d = .5 - .38 * x; return (y - d) / (1 - d) * 1.12 - .06; },
+  plaque: (x, y) => -.06 + 1.12 * lisse(0, 1, y * .8 + x * .2)
+};
+function tramer(cv) {
+  const px = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * px), H = Math.round(cv.clientHeight * px);
+  if (!W || (cv.width === W && cv.height === H && cv.dataset.fait)) return;
+  cv.width = W; cv.height = H; cv.dataset.fait = 1;
+  const g = cv.getContext('2d'), im = g.createImageData(W, H), ton = TONS[cv.dataset.trame];
+  const p = (cv.dataset.trame === 'plaque' ? Math.max(11, cv.clientWidth / 14) : Math.max(20, cv.clientWidth / 48)) * px, w = 2 * Math.PI / p / Math.SQRT2, q = Math.PI / 2;
+  const [r, v, b] = getComputedStyle(cv).color.match(/\d+/g).map(Number);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const X = x - W / 2, Y = y - H / 2, s = .5 + .25 * (Math.cos((X + Y) * w + q) + Math.cos((X - Y) * w + q));
+    const k = (y * W + x) * 4; im.data[k] = r; im.data[k + 1] = v; im.data[k + 2] = b;
+    im.data[k + 3] = 255 * Math.min(1, Math.max(0, (s - 1 + ton(x / W, y / H)) * p * .6 + .5));
+  }
+  g.putImageData(im, 0, 0);
+}
+
+/* Le graphique d'essai, comme un visuel Power BI : Georgia et Cambria, contour aubergine sur les tons clairs */
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const SERIES = [['Sites', '--aub', '--papier'], ['Plans 3D', '--or', '--aub'], ['Automatisation', '--moyenne', '--papier'], ['Power BI', '--lilas', '--aub'], ['Visuels', '--ecorce', '--papier'], ['Suivi', '--pollen', '--aub']];
+const DONNEES = [['Trim. 1', 42, 30, 24, 18, 16, 12], ['Trim. 2', 36, 38, 20, 24, 18, 14], ['Trim. 3', 28, 34, 30, 26, 12, 20], ['Trim. 4', 40, 26, 28, 22, 20, 16]];
+function graphe(grand) {
+  const g = grand ? 78 : 0, haut = grand ? 74 : 0, pas = 92, h = 72, ech = (812 - g) / 153;
+  let s = `<svg class="graphe" viewBox="0 0 812 ${haut + pas * 4 + (grand ? 96 : 0)}" ${grand ? 'role="img" aria-label="Graphique d’essai : quatre barres empilées de six séries"' : 'aria-hidden="true"'}>`;
+  if (grand) s += '<text class="t" x="0" y="26">Heures par domaine, données d’essai</text>';
+  DONNEES.forEach(([nom, ...v], j) => {
+    let x = g; const y = haut + j * pas;
+    if (grand) s += `<text x="0" y="${y + h / 2 + 5}">${nom}</text>`;
+    v.forEach((n, i) => {
+      const l = n * ech;
+      s += `<rect x="${x + 1}" y="${y + 1}" width="${l - 4}" height="${h}" fill="${C(SERIES[i][1])}" stroke="${C('--aub')}" stroke-width="${grand ? 2 : 4}"/>`;
+      if (grand) s += `<text x="${x + 12}" y="${y + h / 2 + 6}" style="fill:${C(SERIES[i][2])}">${n}</text>`;
+      x += l;
+    });
+  });
+  if (grand) { let x = g; SERIES.forEach(([n, c]) => { const y = haut + pas * 4 + 14; s += `<rect x="${x + 1}" y="${y}" width="18" height="18" fill="${C(c)}" stroke="${C('--aub')}" stroke-width="2"/><text x="${x + 27}" y="${y + 15}">${n}</text>`; x += 52 + n.length * 7.8; }); }
+  return s + '</svg>';
+}
+$$('[data-graphe]').forEach(e => { e.innerHTML = graphe(e.dataset.graphe === 'grand'); });
+
+const trames = $$('[data-trame]');
+let attente; new ResizeObserver(() => { clearTimeout(attente); attente = setTimeout(() => trames.forEach(tramer), 60); }).observe(document.documentElement);
+trames.forEach(tramer);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.38 256" fill="currentColor" role="img" aria-labelledby="titre-petit">
+<title id="titre-petit">Les cents billions</title>
+<g id="petit-fil">
+<path id="petit-bras-du-c" d="M175.38 52.36A104 104 0 0 0 104 24L104 48A80 80 0 0 1 175.38 91.87Z"/>
+<path id="petit-c-et-panses" d="M150.27 134.32A41.78 41.78 0 0 0 146.26 81.09A54 54 0 0 0 125.89 67.86A64 64 0 0 0 104 64L104 88A40 40 0 0 1 117.68 90.41A30 30 0 0 1 129 97.76A17.78 17.78 0 0 1 121.71 127.02A20 20 0 0 1 115.53 128L104 128L104 152L123.59 152A38 38 0 0 1 134.06 153.47A23.9 23.9 0 0 1 145.24 192.44A40 40 0 0 1 134.29 201A58 58 0 0 1 115.13 207.22A80 80 0 0 1 64 58.72L64 32A104 104 0 0 0 118.47 230.99A82 82 0 0 0 145.56 222.19A64 64 0 0 0 163.07 208.5A47.9 47.9 0 0 0 150.27 134.32Z"/>
+</g>
+<g id="petite-barre">
+<path id="petite-barre-haut" d="M72 0L96 0L96 199.55A72 72 0 0 1 72 192.5Z"/>
+<path id="petite-barre-bas" d="M72 235.33A112 112 0 0 0 96 239.71L96 256L72 256Z"/>
+</g>
+</svg>

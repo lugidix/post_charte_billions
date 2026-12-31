@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Place libre : les polices des cents billions</title>
+<meta name="description" content="Familjen Grotesk et Afacad Flux, réglées pour Les cents billions.">
+<meta name="theme-color" content="#E26C94">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/familjen-grotesk@6.0.1/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Afacad Flux";font-weight:100 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/afacad-flux@6.0.1/files/afacad-flux-latin-wght-normal.woff2) format("woff2-variations")}
+/* secours ramenés à la largeur de nos polices */
+@font-face{font-family:"Titre secours";font-weight:400 700;src:local("Franklin Gothic Medium");size-adjust:100%;ascent-override:102.5%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Titre secours 2";font-weight:400 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:90.4%;ascent-override:113.4%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:100 1000;src:local("Tw Cen MT");size-adjust:99%;ascent-override:101%;descent-override:33.6%;line-gap-override:0%}
+@font-face{font-family:"Texte secours 2";font-weight:100 1000;src:local("Arial"),local("ArialMT");size-adjust:87.8%;ascent-override:113.9%;descent-override:37.9%;line-gap-override:0%}
+
+:root{
+  --rose:#E26C94;--encre:#1C1819;--blanc:#FFFFFF;--banquise:#BBD8E3;--pale:#FBE3EA;
+  --titres:"Familjen Grotesk","Titre secours","Titre secours 2",sans-serif;
+  --textes:"Afacad Flux","Texte secours","Texte secours 2",sans-serif;
+  --t-titre:clamp(3rem,7.5vw,7.75rem);
+  --t-chapitre:clamp(2.25rem,1.5rem + 3vw,4.5rem);
+  --t-inter:clamp(1.625rem,1.4rem + .9vw,2.25rem);
+  --t-chiffre:clamp(4.5rem,10vw,9rem);
+  --t-chapo:clamp(1.5rem,1.35rem + .6vw,2rem);
+  --t-texte:1.25rem;
+  --t-petit:1rem;
+  --pose:cubic-bezier(.16,.84,.28,1);
+  --bord:clamp(20px,2.22vw,36px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;color:var(--encre);background:var(--blanc);font:400 var(--t-texte)/1.45 var(--textes);font-synthesis:none;text-wrap:pretty}
+main{container-type:inline-size}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}
+a:hover{text-decoration-thickness:.18em}
+:focus-visible{outline:4px solid currentColor;outline-offset:-8px}
+a:focus-visible{outline-offset:2px}.bouton:focus-visible{outline-offset:-8px}
+svg{display:block;fill:currentColor}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.titre{font:600 var(--t-titre)/.95 var(--titres);letter-spacing:-.03em;text-wrap:balance}
+.chapitre{font:600 var(--t-chapitre)/1 var(--titres);letter-spacing:-.025em;text-wrap:balance}
+.inter{font:600 var(--t-inter)/1.08 var(--titres);letter-spacing:-.015em;text-wrap:balance}
+.chiffre{font:500 var(--t-chiffre)/.8 var(--titres);letter-spacing:-.03em;font-variant-numeric:proportional-nums}
+.chapo{font-size:var(--t-chapo);line-height:1.3;text-wrap:balance}
+.petit{font-size:var(--t-petit);font-weight:500;line-height:1.35}
+strong{font-weight:600}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;font:600 1.25rem/1 var(--titres);letter-spacing:-.01em;text-decoration:none;color:var(--blanc);background:var(--encre);
+  --n:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,0 100%);transition:clip-path .2s var(--pose)}
+.bouton:hover,.bouton:focus-visible{clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,0 100%)}
+
+/* mosaïque : quatre cases de large, sans filet ni gouttière */
+.rang{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(25cqw,auto)}
+.case{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:var(--bord);overflow:hidden}
+/* le haut des capitales touche la marge, quelle que soit la taille */
+.case:not(.compare,.loupe,.r8)>:first-child{text-box:trim-start cap alphabetic}
+.l2{grid-column:span 2}.h2{grid-row:span 2}
+.rose{background:var(--rose)}.encre{background:var(--encre);color:var(--blanc)}.blanc{background:var(--blanc)}.banquise{background:var(--banquise)}.pale{background:var(--pale)}
+
+/* ouverture : deux mots, et une case vide posée devant */
+.ouverture{position:relative;height:63.8cqw;overflow:hidden}
+.ouverture h1{--f:43.2cqw;font:600 var(--f)/.72 var(--titres);letter-spacing:-.035em}
+.ouverture h1 span{position:absolute;left:calc(2.22cqw - .0645*var(--f));white-space:nowrap}
+.ouverture h1 .deux{margin-left:.005em}
+.ouverture .un{top:-1.95cqw;animation:gauche .9s var(--pose) backwards}
+.ouverture .deux{top:calc(-1.95cqw + .72*var(--f));animation:droite .9s .09s var(--pose) backwards}
+.vide{position:absolute;left:38.8cqw;top:16.25cqw;width:25cqw;height:25cqw;background:var(--rose)}
+.ouverture .mot{position:absolute;right:2.22cqw;bottom:1.25cqw;width:17.6cqw;animation:bas .9s .36s var(--pose) backwards}
+.mot svg{width:104px;height:104px;margin:0 0 20px -7px}
+@keyframes gauche{from{transform:translateX(-105cqw)}}
+@keyframes droite{from{transform:translateX(105cqw)}}
+@keyframes bas{from{transform:translateY(calc(100% + 40px))}}
+
+/* l'entaille, vue de très près */
+.loupe{padding:0;color:var(--rose)}
+.loupe b{position:absolute;font:600 150cqw/1 var(--titres);left:-6.5cqw;top:-50cqw}
+.signes{font-size:1.75rem;line-height:1.3;letter-spacing:.02em}
+.signes.f{font-family:var(--titres);font-weight:600;font-size:1.5rem}
+
+/* huit rôles autour d'une place */
+.ronde .centre{grid-area:2/2/4/4}
+.r1{grid-area:1/1/2/3}.r2{grid-area:1/3}.r3{grid-area:1/4/3/5}.r4{grid-area:3/4}.r5{grid-area:4/3/5/5}.r6{grid-area:4/2}.r7{grid-area:3/1/5/2}.r8{grid-area:2/1}
+
+/* quinze lignes de texte, un carré */
+.page{align-items:center;justify-content:center}
+.colonne{width:21.75em;max-width:100%}
+
+/* cent nombres */
+.cent{display:grid;grid-template-columns:repeat(10,1fr);flex:1;align-items:center;justify-items:center;font:500 clamp(1rem,1.95vw,1.9rem)/1 var(--titres);letter-spacing:-.01em}
+.cent>*{display:flex;justify-content:flex-end;width:2ch;font-style:normal;font-weight:500}
+.cent b{color:var(--rose)}
+table{width:100%;border-spacing:0;font-size:var(--t-texte);font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:500;text-align:left}td:last-child,th:last-child{text-align:right}
+th,td{padding:9px 14px}
+tbody tr:nth-child(odd){background:var(--blanc)}
+tfoot td{font-weight:600;color:var(--blanc);background:var(--encre)}
+
+/* l'espace insécable, rendue visible */
+.francais{grid-column:1/-1;min-height:37.5cqw}
+.francais .titre{text-wrap:wrap}
+.sp{display:inline-block;width:.2em;height:.5em;margin:0;background:var(--blanc);font-size:1em}
+.lig{white-space:nowrap}
+.bas{display:grid;grid-template-columns:repeat(4,1fr);gap:0 var(--bord)}
+
+/* la fenêtre qui montre la police de secours */
+.compare{grid-column:1/-1;min-height:37.5cqw;touch-action:pan-y;cursor:default}
+.m{display:none}
+.compare .titre{position:absolute;left:var(--bord);top:6.5cqw;white-space:nowrap}
+.fenetre{--x:37.5cqw;--y:1.6cqw;position:absolute;left:0;top:0;width:25cqw;height:25cqw;overflow:hidden;background:var(--banquise);transform:translate(var(--x),var(--y));cursor:grab}
+.fenetre:active{cursor:grabbing}
+.fenetre>div{transform:translate(calc(-1*var(--x)),calc(-1*var(--y)))}
+.fenetre .titre{font-family:"Titre secours","Titre secours 2",sans-serif}
+.compare .bas{position:absolute;left:var(--bord);right:var(--bord);bottom:var(--bord)}
+
+/* le nom et l'emblème : une seule mesure, la hauteur --h de l'emblème */
+.marque{--h:200px;position:relative;height:var(--h);font:600 calc(.1634*var(--h))/.95 var(--titres);letter-spacing:-.03em;white-space:nowrap}
+.marque svg{position:absolute;left:calc(-.0667*var(--h));top:0;width:var(--h);height:var(--h)}
+.marque span{position:absolute;left:calc(1.017*var(--h));top:calc(.2917*var(--h) - .183em)}
+.marque.ligne{font-size:calc(.3205*var(--h));line-height:1}
+.marque.ligne span{left:calc(.97*var(--h));top:calc(.7083*var(--h) - .9em)}
+.nom3 .marque{--h:29cqw;margin:auto 0}
+
+/* la place à remplir */
+.fin{position:relative;height:68cqw;overflow:hidden}
+.fin svg{position:absolute;left:50%;top:50%;width:72cqw;height:72cqw;transform:translate(-50%,-50%)}
+.ecrire{position:absolute;left:50%;top:50%;width:30cqw;height:30cqw;transform:translate(-50%,-50%);padding:1.6cqw;overflow:hidden;font:600 11cqw/.95 var(--titres);letter-spacing:-.03em;overflow-wrap:normal;caret-color:var(--blanc);cursor:text}
+.ecrire:focus{outline:none;background:var(--blanc);caret-color:var(--rose)}
+.fin .g{position:absolute;left:var(--bord);top:var(--bord);width:16cqw}
+.fin .d{position:absolute;right:var(--bord);bottom:var(--bord);width:14.5cqw}
+
+footer{padding:var(--bord);color:var(--blanc);background:var(--encre)}
+footer .bas{align-items:start}
+footer a{display:inline-block;padding:10px 0}
+
+@container (max-width:1079px){
+  .rang{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(50cqw,auto)}
+  .ouverture{height:auto}
+  .ouverture h1{height:69cqw}
+  .ouverture .mot{position:static;width:auto;max-width:24em;padding:0 var(--bord) 32px}
+  .mot svg{width:88px;height:88px}
+  .loupe{min-height:100cqw}
+  .loupe b{font-size:300cqw;left:-13cqw;top:-100cqw}
+  .ronde>.case{grid-area:auto}
+  .ronde{grid-auto-rows:auto}
+  .ronde>.centre,.ronde>.r1,.ronde>.r3,.ronde>.r5,.ronde>.r7{grid-column:span 2}
+  .centre{order:1}.r1{order:2}.r2{order:3}.r8{order:4}.r3{order:5}.r5{order:6}.r4{order:7}.r6{order:8}.r7{order:9}
+  .r2,.r8,.r4,.r6{min-height:50cqw}
+  .rang>.l2.h2:not(.loupe){grid-row:auto}
+  .bas{grid-template-columns:1fr;gap:16px}
+  .bas>*{grid-column:auto!important}
+  .francais{gap:40px}
+  .m{display:inline}
+  .compare{height:142cqw}
+  .fenetre{--x:28cqw;--y:14cqw;width:50cqw;height:50cqw}
+  .compare .titre{top:24cqw;font-size:min(var(--t-titre),12.1cqw)}
+  .cent{aspect-ratio:1;font-size:clamp(.875rem,4.1vw,1.5rem)}
+  .nom3 .marque{--h:56cqw}
+  .fin{height:185cqw}
+  .fin svg{width:172cqw;height:172cqw}
+  .ecrire{width:71.6cqw;height:71.6cqw;padding:4cqw;font-size:27cqw}
+  .fin .g{width:auto;right:var(--bord)}
+  .fin .d{width:auto;left:var(--bord)}
+}
+@container (min-width:600px) and (max-width:1079px){
+  .compare{height:78cqw}
+  .fenetre{--x:33cqw;--y:4cqw;width:40cqw;height:40cqw}
+  .compare .titre{top:12cqw}
+}
+@media (max-width:1079px){footer .bas{grid-template-columns:1fr;gap:16px}footer .bas>*{grid-column:auto!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="embleme" viewBox="0 0 240 240"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></symbol></svg>
+<main>
+
+<header class="ouverture rose">
+  <h1><span class="vh" style="position:absolute">Place libre</span><span class="un" aria-hidden="true">Place</span><span class="deux" aria-hidden="true">libre</span></h1>
+  <div class="vide" aria-hidden="true"></div>
+  <div class="mot">
+    <svg role="img" aria-label="Emblème des cents billions"><use href="#embleme"/></svg>
+    <p>Dix lettres et, devant elles, un carré que personne n’a tracé.</p>
+  </div>
+</header>
+
+<section class="rang" aria-labelledby="entaille">
+  <div class="case l2 h2 encre loupe" role="img" aria-label="Le haut d’un n de Familjen Grotesk, vu de très près : une entaille à angle droit sépare la jambe de l’arche"><b aria-hidden="true">n</b></div>
+  <div class="case l2 banquise">
+    <h2 class="chapitre" id="entaille">La lettre porte la&nbsp;même entaille que le&nbsp;signe</h2>
+    <p style="max-width:31em">Là où l’arche rejoint la jambe, Familjen Grotesk est entaillée à angle droit. Son nom suédois veut dire «&nbsp;la famille&nbsp;».</p>
+  </div>
+  <div class="case blanc">
+    <h3 class="inter">Je fais les titres</h3>
+    <div><p class="signes f">é è à ç œ Œ É Ç « » ’ € ¢</p><p class="petit" style="margin-top:12px">Familjen Grotesk, graisses 500 et&nbsp;600</p></div>
+  </div>
+  <div class="case pale">
+    <h3 style="font:600 var(--t-chapo)/1.1 var(--textes)">Je fais les phrases</h3>
+    <div><p class="signes">é è à ç œ Œ É Ç « » ’ € ¢</p><p class="petit" style="margin-top:12px">Afacad Flux, graisses 400, 500 et&nbsp;600</p></div>
+  </div>
+</section>
+
+<section class="rang ronde" aria-labelledby="roles">
+  <div class="case centre rose"><h2 class="titre" id="roles">Huit rôles autour d’une place</h2><p style="max-width:26em">Chacun dit ce qu’il fait. Aucun ne prend la taille d’un autre.</p></div>
+  <div class="case r1 blanc"><p class="titre">J’ouvre la&nbsp;page</p><p class="petit">Titre, 48 à 124&nbsp;px</p></div>
+  <div class="case r2 encre"><p class="chiffre">8</p><p class="petit">Je compte.<br>Chiffre, 72 à 144&nbsp;px</p></div>
+  <div class="case r3 banquise"><p class="chapitre">Je change de&nbsp;sujet</p><p class="petit">Chapitre, 36 à 72&nbsp;px</p></div>
+  <div class="case r4 pale"><p class="inter">Je nomme une&nbsp;partie</p><p class="petit">Intertitre, 26 à 36&nbsp;px</p></div>
+  <div class="case r5 encre"><p class="chapo">Je dis l’essentiel en deux phrases. Celui qui s’arrête ici a déjà compris de quoi on parle.</p><p class="petit">Chapô, 24 à 32&nbsp;px</p></div>
+  <div class="case r6 blanc"><p class="petit">Je précise&nbsp;: une date, une source, une légende, une unité. On me lit de près, jamais sous cette taille.</p><p class="petit">Petit texte, 16&nbsp;px</p></div>
+  <div class="case r7 banquise"><p>J’explique. Je garde la même taille sur un téléphone et sur un grand écran, parce que l’œil, lui, ne change pas. Je préfère deux phrases courtes à une longue. Quand un mot compte, je l’écris <strong>plus gras</strong>, sans le pencher ni le crier en capitales.</p><p class="petit">Texte, 20&nbsp;px</p></div>
+  <div class="case r8 pale"><p><a class="bouton" href="#a-vous">J’avance<span class="vh"> jusqu’au carré à remplir</span></a></p><p class="petit">Bouton, 20&nbsp;px.<br>Son entaille se remplit au survol.</p></div>
+</section>
+
+<section class="rang" aria-labelledby="carre">
+  <div class="case l2 h2 pale">
+    <h2 class="chapitre" id="carre">Quinze lignes font un&nbsp;carré</h2>
+    <div style="max-width:24em"><p>La colonne est aussi large que quinze lignes sont hautes. Une ligne y compte une cinquantaine de signes, et l’œil retrouve la suivante sans la chercher. Sur un téléphone, la colonne prend la largeur de l’écran.</p></div>
+  </div>
+  <div class="case l2 h2 blanc page">
+    <p class="colonne"><strong>Je publie.</strong> Un site doit s’ouvrir vite, se lire partout et se corriger sans m’appeler. <strong>Je&nbsp;calcule.</strong> Quand un chiffre est recopié trois fois, je cherche le tableau qui devrait le garder seul. <strong>Je&nbsp;construis.</strong> Avant le chantier, on tourne déjà autour du bâtiment. <strong>Je&nbsp;montre.</strong> Une image juste évite souvent une page d’explications. Nous travaillons à distance, chacun dans son métier, et le même dossier passe de main en main. Celui qui le reprend relit d’abord ce que l’autre a laissé. Il garde ce qui tient, et dit ce qui ne tient pas. Chaque choix a sa raison, écrite là où tout le monde peut la lire. Personne ne travaille dans son coin, même si chacun a le sien. Les questions se posent tôt, jamais la veille. Vous parlez à une équipe, pas à quatre prestataires. À la fin, le site, le plan, le rapport et les images se répondent. C’est livré.</p>
+  </div>
+</section>
+
+<section class="rang" aria-labelledby="cent">
+  <div class="case l2 h2 encre"><div class="cent" role="img" aria-label="Les nombres de 1 à 100 en dix lignes de dix. Les nombres carrés, de 1 à 100, sont en rose.">
+<b>1</b><i>2</i><i>3</i><b>4</b><i>5</i><i>6</i><i>7</i><i>8</i><b>9</b><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><b>16</b><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><b>25</b><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i><i>32</i><i>33</i><i>34</i><i>35</i><b>36</b><i>37</i><i>38</i><i>39</i><i>40</i><i>41</i><i>42</i><i>43</i><i>44</i><i>45</i><i>46</i><i>47</i><i>48</i><b>49</b><i>50</i><i>51</i><i>52</i><i>53</i><i>54</i><i>55</i><i>56</i><i>57</i><i>58</i><i>59</i><i>60</i><i>61</i><i>62</i><i>63</i><b>64</b><i>65</i><i>66</i><i>67</i><i>68</i><i>69</i><i>70</i><i>71</i><i>72</i><i>73</i><i>74</i><i>75</i><i>76</i><i>77</i><i>78</i><i>79</i><i>80</i><b>81</b><i>82</i><i>83</i><i>84</i><i>85</i><i>86</i><i>87</i><i>88</i><i>89</i><i>90</i><i>91</i><i>92</i><i>93</i><i>94</i><i>95</i><i>96</i><i>97</i><i>98</i><i>99</i><b>100</b></div></div>
+  <div class="case l2 h2 banquise">
+    <h2 class="chapitre" id="cent">Cent est un carré, comme quatre ou neuf</h2>
+    <div>
+      <p style="max-width:27em;margin-bottom:24px">Dix lignes de dix. Tous les chiffres ont la même largeur, sans rien régler&nbsp;: une colonne de prix tombe juste.</p>
+      <table>
+        <caption class="vh">Montants d’essai</caption>
+        <thead><tr><th scope="col">Montants d’essai</th><th scope="col">Euros</th></tr></thead>
+        <tbody><tr><td>Site web</td><td>1&nbsp;111,11</td></tr><tr><td>Plan 3D</td><td>808,08</td></tr><tr><td>Rapport Power&nbsp;BI</td><td>2&nbsp;740,50</td></tr><tr><td>Visuels</td><td>96,31</td></tr></tbody>
+        <tfoot><tr><td>Total</td><td>4&nbsp;756,00</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="rang" aria-labelledby="francais">
+  <div class="case francais rose">
+    <p class="titre" aria-label="« Où est l’œuvre ? » Çà et là : 1 234,50 €, et déjà 100 % française !"><span aria-hidden="true"><span class="lig">«<i class="sp"></i>Où</span> est <span class="lig">l’œuvre<i class="sp"></i>?<i class="sp"></i>»</span> Çà et <span class="lig">là<i class="sp"></i>:</span> <span class="lig">1<i class="sp"></i>234,50<i class="sp"></i>€,</span> et déjà <span class="lig">100<i class="sp"></i>%</span> <span class="lig">française<i class="sp"></i>!</span></span></p>
+    <div class="bas"><h2 class="inter" id="francais" style="grid-column:span 2">Un petit vide tient les signes ensemble</h2><p style="grid-column:span 2;max-width:32em">En blanc, l’espace insécable. Elle garde le point d’interrogation près de son mot et l’euro près de son montant, même en bout de ligne.</p></div>
+  </div>
+</section>
+
+<section class="rang" aria-labelledby="secours">
+  <div class="case compare blanc">
+    <h2 class="titre" id="secours">La même voix, <br class="m">chez vous <br>comme chez nous</h2>
+    <div class="fenetre" tabindex="0" role="slider" aria-label="Déplacer la fenêtre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31"><div aria-hidden="true"><p class="titre">La même voix, <br class="m">chez vous <br>comme chez nous</p></div></div>
+    <div class="bas"><p class="petit" style="grid-column:span 2;max-width:26em">Déplacez la fenêtre&nbsp;: dedans, la police de secours. Dehors, Familjen Grotesk.</p><p class="petit"><strong>Word et PowerPoint</strong><br>Franklin Gothic Medium, puis Tw&nbsp;Cen&nbsp;MT</p><p class="petit"><strong>Power&nbsp;BI</strong><br>Franklin Gothic Medium, puis Calibri</p></div>
+  </div>
+</section>
+
+<section class="rang" aria-labelledby="nom">
+  <div class="case l2 h2 banquise nom3">
+    <h2 class="chapitre" id="nom">Le nom a la hauteur du&nbsp;carré</h2>
+    <div class="marque"><svg role="img" aria-label="Emblème"><use href="#embleme"/></svg><span>Les<br>cents<br>billions</span></div>
+    <p>Le L part du haut du vide, le dernier mot se pose en bas.</p>
+  </div>
+  <div class="case l2 encre">
+    <p class="chapo">Les&nbsp;cents&nbsp;billions tiennent dans une phrase, sans capitales ni guillemets, avec la même graisse que leurs voisins.</p>
+    <p class="petit">Dans le texte, un seul L majuscule</p>
+  </div>
+  <div class="case l2 blanc">
+    <div class="marque ligne" style="--h:clamp(min(104px,27.5cqw),14vw,196px)"><svg role="img" aria-label="Emblème"><use href="#embleme"/></svg><span>Les cents billions</span></div>
+    <p class="petit">Sur une ligne, la capitale mesure la moitié du carré</p>
+  </div>
+</section>
+
+<section class="fin rose" id="a-vous" aria-labelledby="titre-fin">
+  <svg aria-hidden="true"><use href="#embleme"/></svg>
+  <div class="g"><h2 class="inter" id="titre-fin">La place est à vous</h2></div>
+  <div class="ecrire" id="ecrire" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Votre texte, dans le carré" spellcheck="false">Écrivez votre idée</div>
+  <p class="d">Touchez le carré et tapez. La lettre change de taille pour le remplir.</p>
+</section>
+</main>
+
+<footer>
+  <div class="bas">
+    <p style="grid-column:span 2" class="chapo">Les cents billions</p>
+    <p class="petit"><a href="https://github.com/googlefonts/Familjen-Grotesk">Familjen Grotesk</a><br>Familjen STHLM AB, Stockholm</p>
+    <p class="petit"><a href="https://github.com/Dicotype/Afacad">Afacad Flux</a><br>Kristian Möller, Dicotype.<br>Les deux sont libres, sous <a href="https://openfontlicense.org/" style="padding:0">licence OFL&nbsp;1.1</a>.</p>
+  </div>
+</footer>
+
+<script>
+// La fenêtre : elle suit la souris ou le doigt, et les flèches du clavier.
+const zone=document.querySelector('.compare'),fen=zone.querySelector('.fenetre');
+const poser=(x,y)=>{
+  const w=zone.clientWidth-fen.offsetWidth,h=zone.clientHeight-fen.offsetHeight;
+  x=Math.max(0,Math.min(w,x));y=Math.max(0,Math.min(h,y));
+  fen.style.setProperty('--x',x+'px');fen.style.setProperty('--y',y+'px');
+  fen.setAttribute('aria-valuenow',Math.round(100*x/w));
+};
+const lire=()=>{const a=zone.getBoundingClientRect(),b=fen.getBoundingClientRect();return[b.left-a.left,b.top-a.top]};
+let prise=null;
+fen.addEventListener('pointerdown',e=>{const[x,y]=lire();prise=[e.clientX-x,e.clientY-y];fen.setPointerCapture(e.pointerId)});
+fen.addEventListener('pointermove',e=>{if(prise)poser(e.clientX-prise[0],e.clientY-prise[1])});
+for(const n of['pointerup','pointercancel'])fen.addEventListener(n,()=>prise=null);
+fen.addEventListener('keydown',e=>{
+  const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];
+  if(d){e.preventDefault();const[x,y]=lire();poser(x+d[0],y+d[1])}
+});
+addEventListener('resize',()=>{fen.style.removeProperty('--x');fen.style.removeProperty('--y')});
+
+// Le carré à remplir : la plus grande taille qui tient.
+const place=document.querySelector('.ecrire');
+const remplir=()=>{
+  let bas=16,haut=place.clientHeight;
+  while(haut-bas>1){const m=(bas+haut)/2;place.style.fontSize=m+'px';
+    place.scrollHeight>place.clientHeight||place.scrollWidth>place.clientWidth?haut=m:bas=m}
+  place.style.fontSize=bas+'px';
+};
+place.addEventListener('input',remplir);
+addEventListener('resize',remplir);
+document.fonts.ready.then(remplir);
+</script>
+</body>
+</html>

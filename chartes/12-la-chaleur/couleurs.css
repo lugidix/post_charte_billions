@@ -1,0 +1,40 @@
+/* Fusion */
+.jeu-fusion {
+  --palier-1: #160A3D;
+  --palier-2: #2E1168;
+  --palier-3: #5E1487;
+  --palier-4: #A81C74;
+  --palier-5: #E8413F;
+  --palier-6: #FF8A2B;
+  --palier-7: #FFE59A;
+}
+/* Lagon */
+.jeu-lagon {
+  --palier-1: #042A3A;
+  --palier-2: #064A5C;
+  --palier-3: #0B7480;
+  --palier-4: #1FA892;
+  --palier-5: #74D183;
+  --palier-6: #CDEB72;
+  --palier-7: #FFFBD0;
+}
+/* Métal */
+.jeu-metal {
+  --palier-1: #ECEDEF;
+  --palier-2: #D3D6DB;
+  --palier-3: #AEB3BB;
+  --palier-4: #7B828D;
+  --palier-5: #4A505B;
+  --palier-6: #1D2027;
+  --palier-7: #FF4B1F;
+}
+/* Aurore */
+.jeu-aurore {
+  --palier-1: #F3E9FF;
+  --palier-2: #DCC8FF;
+  --palier-3: #B9A0FF;
+  --palier-4: #8C78F5;
+  --palier-5: #5B55E0;
+  --palier-6: #2B2FA8;
+  --palier-7: #0C0F52;
+}

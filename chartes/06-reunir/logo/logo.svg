@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="currentColor" role="img" aria-labelledby="t">
+<title id="t">Les cents billions</title>
+<path id="web" d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/>
+<g id="donnees">
+<path id="barre-1" d="M125 57H142.5V70H125Z"/>
+<path id="barre-2" d="M147.5 48H165V70H147.5Z"/>
+<path id="barre-3" d="M170 39H187.5V115H170Z"/>
+<path id="barre-4" d="M192.5 30H210V115H192.5Z"/>
+</g>
+<g id="volume">
+<path id="volume-cote" d="M170 125L210 165V206.4L170 166.4Z"/>
+<path id="volume-dessous" d="M166.4 170H125L165 210H206.4Z"/>
+</g>
+<path id="visuel" d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/>
+</svg>

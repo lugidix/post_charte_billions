@@ -1,0 +1,80 @@
+{
+ "name": "Les cents billions, Le bloc",
+ "dataColors": [
+  "#0B3B2C",
+  "#F5DC45",
+  "#6FAE8C",
+  "#3E7A62",
+  "#A9CDB6",
+  "#B89F14"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#0B3B2C",
+ "tableAccent": "#0B3B2C",
+ "good": "#1E7B4F",
+ "neutral": "#8A8A8A",
+ "bad": "#B3261E",
+ "textClasses": {
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 14,
+   "color": "#0B3B2C"
+  },
+  "label": {
+   "fontFace": "Segoe UI",
+   "fontSize": 11,
+   "color": "#0B3B2C"
+  },
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 36,
+   "color": "#0B3B2C"
+  },
+  "header": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 12,
+   "color": "#0B3B2C"
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": true,
+      "color": {
+       "solid": {
+        "color": "#FFFFFF"
+       }
+      },
+      "transparency": 0
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ]
+   }
+  },
+  "page": {
+   "*": {
+    "background": [
+     {
+      "color": {
+       "solid": {
+        "color": "#DDEFE2"
+       }
+      },
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

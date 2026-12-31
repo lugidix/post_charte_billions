@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cent cases, sept couleurs : la palette des cents billions</title>
+<meta name="description" content="Pivoine, Encre, Blanc, Banquise, Buvard, Fjord et Fusain : la palette des cents billions en situation.">
+<meta name="theme-color" content="#E26C94">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/familjen-grotesk@6.0.1/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Afacad Flux";font-weight:100 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/afacad-flux@6.0.1/files/afacad-flux-latin-wght-normal.woff2) format("woff2-variations")}
+/* secours ramenés à la largeur de nos polices */
+@font-face{font-family:"Titre secours";font-weight:400 700;src:local("Franklin Gothic Medium");size-adjust:100%;ascent-override:102.5%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Titre secours 2";font-weight:400 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:90.4%;ascent-override:113.4%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:100 1000;src:local("Tw Cen MT");size-adjust:99%;ascent-override:101%;descent-override:33.6%;line-gap-override:0%}
+@font-face{font-family:"Texte secours 2";font-weight:100 1000;src:local("Arial"),local("ArialMT");size-adjust:87.8%;ascent-override:113.9%;descent-override:37.9%;line-gap-override:0%}
+
+:root{
+  --pivoine:#E26C94;--encre:#1C1819;--blanc:#FFFFFF;--banquise:#BBD8E3;--buvard:#FBE3EA;--fjord:#0C4F66;--fusain:#362E30;
+  --galet:#685F62;--degel:#74B8DB; /* graphiques seulement */
+  --titres:"Familjen Grotesk","Titre secours","Titre secours 2",sans-serif;
+  --textes:"Afacad Flux","Texte secours","Texte secours 2",sans-serif;
+  --t-titre:clamp(3rem,7.5vw,7.75rem);
+  --t-chapitre:clamp(2.25rem,1.5rem + 3vw,4.5rem);
+  --t-inter:clamp(1.625rem,1.4rem + .9vw,2.25rem);
+  --t-chapo:clamp(1.5rem,1.35rem + .6vw,2rem);
+  --pose:cubic-bezier(.16,.84,.28,1);
+  --bord:clamp(20px,2.22vw,36px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;color:var(--encre);background:var(--blanc);font:400 1.25rem/1.45 var(--textes);font-synthesis:none;text-wrap:pretty}
+main{container-type:inline-size}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+svg{display:block}
+:focus-visible{outline:4px solid currentColor;outline-offset:-8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.titre{font:600 var(--t-titre)/.95 var(--titres);letter-spacing:-.03em;text-wrap:balance}
+.chapitre{font:600 var(--t-chapitre)/1 var(--titres);letter-spacing:-.025em;text-wrap:balance}
+.inter{font:600 var(--t-inter)/1.08 var(--titres);letter-spacing:-.015em;text-wrap:balance}
+.chapo{font-size:var(--t-chapo);line-height:1.3;text-wrap:balance}
+.petit{font-size:1rem;font-weight:500;line-height:1.35}
+strong{font-weight:600}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border:0;cursor:pointer;font:600 1.25rem/1 var(--titres);letter-spacing:-.01em;color:var(--blanc);background:var(--encre);--n:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,0 100%);transition:clip-path .2s var(--pose),background .2s,color .2s}
+button.bouton:hover,.bouton:focus-visible{clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,0 100%)}
+
+/* mosaïque : quatre cases de large, sans filet ni gouttière */
+.rang{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(25cqw,auto)}
+.case{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:var(--bord);overflow:hidden}
+.case>:first-child{text-box:trim-start cap alphabetic}
+.l2{grid-column:span 2}.h2{grid-row:span 2}
+.pivoine{background:var(--pivoine)}.encre{background:var(--encre);color:var(--blanc)}.blanc{background:var(--blanc)}.banquise{background:var(--banquise)}.buvard{background:var(--buvard)}.fjord{background:var(--fjord);color:var(--blanc)}.fusain{background:var(--fusain);color:var(--blanc)}
+
+/* ouverture : la palette posée dans le vide de l'emblème, une case pour un centième */
+.ouverture{--v:50cqw;position:relative;height:66cqw;overflow:hidden}
+.ouverture>svg{position:absolute;left:50%;top:50%;width:calc(2.4*var(--v));height:calc(2.4*var(--v));transform:translate(-50%,-50%)}
+.plan{position:absolute;left:50%;top:50%;width:var(--v);height:var(--v);transform:translate(-50%,-50%);overflow:hidden}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.plan path{animation:.9s var(--pose) backwards}
+.plan .g{animation-name:gauche}.plan .h{animation-name:haut;animation-delay:.09s}.plan .d{animation-name:droite;animation-delay:.18s}.plan .b{animation-name:bas;animation-delay:.27s}
+@keyframes gauche{from{transform:translateX(-10px)}}@keyframes droite{from{transform:translateX(10px)}}@keyframes haut{from{transform:translateY(-10px)}}@keyframes bas{from{transform:translateY(10px)}}
+.mots{position:absolute;inset:0;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr)}
+.mots>*{padding:calc(.016*var(--v)) calc(.018*var(--v))}
+.mots h1{grid-area:1/1/5/9;font:600 calc(.119*var(--v))/.95 var(--titres);letter-spacing:-.03em;padding-top:calc(.02*var(--v))}
+.mots .dit{grid-area:4/1/7/5;font-size:clamp(1rem,1.39cqw,1.5rem);line-height:1.4;align-self:end}
+.mots b{font:600 clamp(1rem,1.5cqw,1.6rem)/1 var(--titres);letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:flex-start}
+
+/* le même rose contre quatre voisins, en moulinet */
+.voisins{display:grid;grid-template:15cqw 30cqw 15cqw/35cqw 30cqw 35cqw}
+.voisins .v1{grid-area:1/1/2/3}.voisins .v2{grid-area:1/3/3/4}.voisins .v3{grid-area:3/2/4/4}.voisins .v4{grid-area:2/1/4/2}
+.voisins .coeur{grid-area:2/2}
+.voisins .v3{justify-content:flex-end}
+
+/* les échantillons */
+.nuance dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:1.125rem;font-weight:500;line-height:1.35}
+.nuance dd{font-variant-numeric:tabular-nums}
+.code{margin:-10px;padding:10px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.code:hover{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
+.code:focus-visible{outline-offset:-4px}
+
+/* le carré de cent */
+.cent{position:relative;width:100%;aspect-ratio:1;align-self:center}
+.cent svg{width:100%;height:100%}
+.cent ol{position:absolute;inset:0;margin:0;padding:0;list-style:none;font:600 clamp(1rem,1.67cqw,1.9rem)/1 var(--titres);letter-spacing:-.01em}
+.cent li{position:absolute;display:flex;align-items:center;height:10%;padding:0 1.2cqw;gap:.5em}
+.colonnes{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;height:16.6cqw;margin:0 calc(-1*var(--bord)) calc(-1*var(--bord));padding:0;list-style:none}
+.colonnes li{position:relative;height:calc(var(--h)*2.75%)}
+.colonnes span{position:absolute;left:0;bottom:100%;padding:0 0 8px 12px;font:600 1.25rem/1 var(--titres)}
+.vue{gap:16px;justify-content:flex-start}
+.vue svg{width:100%;aspect-ratio:1;height:auto}
+
+/* l'emblème, et la note écrite dans son vide */
+.emb{position:relative;aspect-ratio:1;fill:currentColor}
+.emb svg{width:100%;height:100%}
+.emb b{position:absolute;inset:29.17%;display:grid;place-items:center;font:500 var(--n,2.75cqw)/1 var(--titres);letter-spacing:-.03em;font-variant-numeric:proportional-nums}
+.pose{align-items:center;justify-content:center;gap:0}
+.pose .emb{width:17.4cqw;margin-top:-2.4cqw}
+.pose p{position:absolute;left:var(--bord);right:var(--bord);bottom:calc(var(--bord) - 6px)}
+.grande .emb{width:42cqw;--n:7cqw;margin-top:-1cqw}
+.marque{--h:200px;position:relative;height:var(--h);font:600 calc(.3205*var(--h))/1 var(--titres);letter-spacing:-.03em;white-space:nowrap}
+.marque svg{position:absolute;left:calc(-.0667*var(--h));top:0;width:var(--h);height:var(--h)}
+.marque span{position:absolute;left:calc(.97*var(--h));top:calc(.7083*var(--h) - .9em)}
+
+/* la nuit, vue par la place */
+.interface{position:relative;--c:50cqw}
+.page{display:grid;grid-template-columns:1fr 1fr;min-height:66cqw;color:var(--t);background:var(--f);
+  --f:var(--blanc);--t:var(--encre);--l:var(--fjord);--pan:var(--buvard);--df:var(--pivoine);--ch:var(--blanc);--b:var(--encre);--bt:var(--blanc)}
+.nuit{position:absolute;inset:0;clip-path:inset(8cqw calc(50% - var(--c)/2) calc(100% - 8cqw - var(--c)));transition:clip-path .9s var(--pose);
+  --f:var(--encre);--t:var(--blanc);--l:var(--banquise);--pan:var(--fusain);--df:var(--fusain);--ch:var(--banquise);--b:var(--pivoine);--bt:var(--encre)}
+.interface.tout .nuit{clip-path:inset(0)}
+.page>div{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:11cqw 2.5cqw 11cqw 13cqw}
+.page>.droite{padding:11cqw 13cqw 11cqw 2.5cqw}
+.page>div>:first-child{text-box:trim-start cap alphabetic}
+.droite{background:var(--df)}
+.lien{color:var(--l);font-weight:600;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em}
+.encadre{padding:28px;background:var(--pan)}
+.champ{display:block;margin:8px 0 24px;padding:15px 18px;color:var(--encre);background:var(--ch)}
+.champ.haut{min-height:9cqw}
+.page .bouton{color:var(--bt);background:var(--b)}
+.bascule{position:absolute;right:var(--bord);bottom:var(--bord)}
+.tout .bascule{color:var(--encre);background:var(--pivoine)}
+
+/* quatre objets posés sur une table */
+.table{--u:1cqw;position:relative;height:calc(72*var(--u));overflow:hidden}
+.objet{position:absolute;overflow:hidden}
+.affiche{left:calc(12*var(--u));top:calc(4*var(--u));width:calc(28*var(--u));height:calc(42*var(--u));padding:calc(1.6*var(--u));font:600 calc(4.55*var(--u))/.98 var(--titres);letter-spacing:-.03em}
+.affiche svg{position:absolute;right:calc(1.5*var(--u));bottom:calc(1.2*var(--u));width:calc(9*var(--u));height:calc(9*var(--u))}
+.rapport{left:calc(42*var(--u));top:calc(4*var(--u));width:calc(37*var(--u));height:calc(22*var(--u));display:grid;grid-template-columns:1fr calc(16*var(--u))}
+.rapport div{padding:calc(1.5*var(--u));display:flex;flex-direction:column;justify-content:space-between}
+.rapport svg{width:calc(100% + 1px);height:calc(100% + 1px)}
+.rapport .dit{font:600 max(14px,calc(1.7*var(--u)))/1.1 var(--titres)}
+.gros{font:500 calc(6.4*var(--u))/.8 var(--titres);letter-spacing:-.03em}
+.tel{left:calc(62*var(--u));top:calc(28*var(--u));width:calc(17*var(--u));height:calc(36*var(--u));padding:calc(1.4*var(--u));display:flex;flex-direction:column;justify-content:space-between;font:600 calc(3*var(--u))/1 var(--titres);letter-spacing:-.025em}
+.tel svg{width:calc(10*var(--u));height:calc(10*var(--u))}
+.tel i{display:block;margin:calc(1.4*var(--u)) calc(-1.4*var(--u)) calc(-1.4*var(--u));padding:calc(1.5*var(--u)) calc(1.4*var(--u));font-style:normal;font-size:max(14px,calc(1.7*var(--u)));color:var(--encre);background:var(--pivoine)}
+.carte{left:calc(30*var(--u));top:calc(48*var(--u));width:calc(30*var(--u));height:calc(19.4*var(--u))}
+.carte svg{width:100%;height:100%}
+.table h2{position:absolute;left:var(--bord);bottom:var(--bord);width:23cqw}
+.table>p{position:absolute;right:var(--bord);bottom:var(--bord);width:15.5cqw}
+
+/* impression */
+.decoupe{padding:0;background:linear-gradient(var(--buvard) 50%,var(--fjord) 50%)}
+.decoupe svg{width:100%;height:100%}
+.bandes{padding:0;gap:0}.bandes p{flex:1;padding:18px var(--bord);text-box:none!important}
+table{width:100%;border-spacing:0;font-size:1.125rem;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:600;text-align:left}td,th{padding:7px 0}
+td{text-align:right}thead th:not(:first-child){width:2.8em;text-align:right}
+
+/* la couleur du client */
+.client{position:relative;height:75cqw;overflow:hidden;--c:#F28C28}
+.client>svg{position:absolute;left:50%;top:50%;width:115.2cqw;height:115.2cqw;transform:translate(-50%,-50%)}
+.choix{position:absolute;left:50%;top:50%;width:48cqw;height:48cqw;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:space-between;padding:2cqw;color:var(--encre);background:var(--c);cursor:crosshair;touch-action:pan-y;user-select:none}
+.choix .titre{font-size:min(var(--t-titre),7.6cqw)}
+
+@container (min-width:1080px) and (max-width:1439px){
+  .page>div{gap:24px}
+  .page .titre{font-size:6cqw}
+  .page .encadre{padding:20px}
+}
+@container (max-width:1079px){
+  .rang{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(50cqw,auto)}
+  .ouverture{--v:88cqw;height:128cqw}
+  .mots h1{font-size:calc(.122*var(--v))}
+  .mots .dit{display:none}
+  .mots b{font-size:clamp(.875rem,2.6cqw,1.5rem)}
+  .rang{grid-auto-flow:dense}
+  .voisins{position:relative;grid-template:repeat(2,minmax(80cqw,auto))/1fr 1fr}
+  .voisins .v1{grid-area:1/1}.voisins .v2{grid-area:1/2}.voisins .v3{grid-area:2/2}.voisins .v4{grid-area:2/1}
+  .voisins .case{gap:12px;justify-content:flex-start}.voisins .v3,.voisins .v4{justify-content:flex-end}
+  .voisins .case>p:not(.inter){font-size:max(1rem,2.6cqw);line-height:1.35}
+  .voisins .v1,.voisins .v2{padding-bottom:28cqw}.voisins .v3,.voisins .v4{padding-top:28cqw}
+  .voisins .coeur{position:absolute;z-index:1;grid-area:1/1/3/3;left:50%;top:50%;width:46cqw;height:46cqw;translate:-50% -50%;padding:4cqw}
+  .voisins .coeur p{display:none}
+  .voisins .chapitre{font-size:clamp(1.5rem,7cqw,4.5rem)}
+  .nuance:not(.l2) dl{display:block}
+  .nuance:not(.l2) dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nuance:not(.l2) dd{white-space:nowrap}
+  .nuit{clip-path:inset(calc(60% - var(--c)/2) calc(50% - var(--c)/2) calc(40% - var(--c)/2))}
+  .cent ol{font-size:clamp(.9375rem,3.6cqw,2rem)}
+  .cent li{padding:0 2.4cqw}
+  .colonnes{height:44cqw}
+  .colonnes span{padding-left:8px;font-size:clamp(.9375rem,3vw,1.25rem)}
+  .pose .emb{width:34cqw;margin-top:-7cqw}.emb b{font-size:5.4cqw}
+  .grande .emb{width:84cqw;margin-top:-3cqw}.grande .emb b{font-size:14cqw}
+  .interface{--c:72cqw}
+  .page{grid-template-columns:1fr}
+  .page>div,.page>.droite{gap:28px;padding:var(--bord)}
+  .page>.droite{padding-bottom:120px}
+  .table{--u:1.42cqw;height:auto;padding:0 0 32px;display:grid;gap:20px}
+  .scene{position:relative;height:calc(69*var(--u));margin-left:calc(50cqw - 45.5*var(--u))}
+  .table h2,.table>p{position:static;width:auto;padding:0 var(--bord)}
+  .client{height:190cqw}.client>svg{width:180cqw;height:180cqw}.choix{width:75cqw;height:75cqw;padding:4cqw}
+  .choix .titre{font-size:13cqw}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="e" viewBox="0 0 240 240"><path style="fill:var(--e1,currentColor)" d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path style="fill:var(--e2,currentColor)" d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path style="fill:var(--e3,currentColor)" d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path style="fill:var(--e4,currentColor)" d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></symbol>
+  <symbol id="c" viewBox="0 0 10 10" preserveAspectRatio="none"><g shape-rendering="crispEdges"><path style="fill:var(--s1)" d="M0 0H10V2H8V3H0Z"/><path style="fill:var(--s2)" d="M8 2H10V5H0V3H8Z"/><path style="fill:var(--s3)" d="M0 5H10V6H8V7H0Z"/><path style="fill:var(--s4)" d="M8 6H10V8H2V9H0V7H8Z"/><path style="fill:var(--s5)" d="M2 8H10V9H2V10H0V9H2Z"/><path style="fill:var(--s6)" d="M2 9H10V10H2Z"/></g></symbol>
+</svg>
+<main>
+
+<header class="ouverture pivoine">
+  <svg fill="#1C1819" role="img" aria-label="Emblème des cents billions, agrandi jusqu’aux bords"><use href="#e"/></svg>
+  <div class="plan">
+    <svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+      <path class="g" fill="#E26C94" d="M0 0H8V4H4V6H0Z"/>
+      <path class="h" fill="#FBE3EA" d="M8 0H10V4H8Z"/>
+      <path class="d" fill="#BBD8E3" d="M4 4H10V6H4Z"/>
+      <path class="d" fill="#0C4F66" d="M8 6H10V8H8Z"/>
+      <path class="b" fill="#FFFFFF" d="M0 6H2V9H8V8H10V10H0Z"/>
+      <path class="b" fill="#1C1819" d="M2 6H8V9H4V8H2Z"/>
+      <path class="b" fill="#362E30" d="M2 8H4V9H2Z"/>
+    </svg>
+    <div class="mots">
+      <h1>Cent cases,<br>sept couleurs</h1>
+      <p class="dit">Une case vaut un centième de la surface. C’est un repère, pas un calcul.</p>
+      <b style="grid-area:4/1/5/5;align-self:end">Pivoine <span>40</span></b>
+      <b style="grid-area:1/9/5/11">Buvard <span>8</span></b>
+      <b style="grid-area:5/5/7/11">Banquise <span>12</span></b>
+      <b style="grid-area:7/3/9/9;color:#fff">Encre <span>16</span></b>
+      <b style="grid-area:7/9/9/11;color:#fff">Fjord <span>4</span></b>
+      <b style="grid-area:9/3/10/5;color:#fff">Fusain <span>2</span></b>
+      <b style="grid-area:9/9/11/11">Blanc <span>18</span></b>
+    </div>
+  </div>
+</header>
+
+<section class="voisins" aria-labelledby="voisins">
+  <div class="case coeur pivoine"><h2 class="chapitre" id="voisins">Un seul rose, quatre voisins</h2><p>Ce carré n’a qu’un code. Regardez chacun de ses bords.</p></div>
+  <div class="case v1 encre"><p class="inter">L’encre l’allume</p><p class="petit">Le couple de tous les jours</p></div>
+  <div class="case v2 banquise"><p class="inter">La banquise le tient au froid</p><p style="max-width:17em">Sans elle, un rose vire vite au bonbon. Elle est grise et froide exprès.</p></div>
+  <div class="case v3 blanc"><p class="inter">Le blanc le découpe</p><p class="petit">Net, sans ombre ni contour</p></div>
+  <div class="case v4 buvard"><p class="inter">Le buvard l’attendrit</p><p style="max-width:17em">Jamais ces deux roses seuls. Il faut toujours l’encre, ou le froid, dans la même page.</p></div>
+</section>
+
+<section class="rang" aria-labelledby="sept">
+  <h2 class="vh" id="sept">Les sept couleurs et leurs valeurs</h2>
+  <div class="case nuance l2 h2 pivoine"><div><h3 class="titre">Pivoine</h3><p class="chapo" style="margin-top:20px">Je prends la place. Fonds, couvertures, premier écran.</p></div><dl><dt>HEX</dt><dd><button class="code">#E26C94</button></dd><dt>RVB</dt><dd>226 108 148</dd><dt>OKLCH</dt><dd>68,2&nbsp;% / 0,152 / 1°</dd></dl></div>
+  <div class="case nuance l2 encre"><div><h3 class="chapitre">Encre</h3><p class="chapo" style="margin-top:12px">J’écris. Emblème, titres et textes.</p></div><dl><dt>HEX</dt><dd><button class="code">#1C1819</button></dd><dt>RVB</dt><dd>28 24 25</dd><dt>OKLCH</dt><dd>21,4&nbsp;% / 0,007 / 1°</dd></dl></div>
+  <div class="case nuance blanc"><div><h3 class="inter">Blanc</h3><p style="margin-top:10px">Je laisse la place. Lecture, champs, tableaux.</p></div><dl><dt>HEX</dt><dd><button class="code">#FFFFFF</button></dd><dt>RVB</dt><dd>255 255 255</dd><dt>OKLCH</dt><dd>100&nbsp;% / 0 / 0°</dd></dl></div>
+  <div class="case nuance fjord"><div><h3 class="inter">Fjord</h3><p style="margin-top:10px">Je précise. Liens, notes et second texte, sur fond clair.</p></div><dl><dt>HEX</dt><dd><button class="code">#0C4F66</button></dd><dt>RVB</dt><dd>12 79 102</dd><dt>OKLCH</dt><dd>40&nbsp;% / 0,073 / 227°</dd></dl></div>
+  <div class="case nuance buvard"><div><h3 class="inter">Buvard</h3><p style="margin-top:10px">J’absorbe. Encadrés et citations.</p></div><dl><dt>HEX</dt><dd><button class="code">#FBE3EA</button></dd><dt>RVB</dt><dd>251 227 234</dd><dt>OKLCH</dt><dd>93,7&nbsp;% / 0,028 / 358°</dd></dl></div>
+  <div class="case nuance l2 banquise"><div><h3 class="chapitre">Banquise</h3><p class="chapo" style="margin-top:12px">Je refroidis. Le second fond, à côté du rose.</p></div><dl><dt>HEX</dt><dd><button class="code">#BBD8E3</button></dd><dt>RVB</dt><dd>187 216 227</dd><dt>OKLCH</dt><dd>86,4&nbsp;% / 0,034 / 223°</dd></dl></div>
+  <div class="case nuance fusain"><div><h3 class="inter">Fusain</h3><p style="margin-top:10px">Je veille. Panneaux, la nuit seulement.</p></div><dl><dt>HEX</dt><dd><button class="code">#362E30</button></dd><dt>RVB</dt><dd>54 46 48</dd><dt>OKLCH</dt><dd>31,1&nbsp;% / 0,012 / 1°</dd></dl></div>
+</section>
+<p class="vh" role="status" id="copie"></p>
+
+<section class="rang" aria-labelledby="chiffres" style="--s1:#1C1819;--s2:#E26C94;--s3:#0C4F66;--s4:#BBD8E3;--s5:#685F62;--s6:#74B8DB">
+  <figure class="case l2 h2 blanc" style="justify-content:center">
+    <div class="cent">
+      <svg aria-hidden="true"><use href="#c"/></svg>
+      <ol>
+        <li style="left:0;top:0;color:#fff">Sites web <span>28</span></li>
+        <li style="left:0;top:30%">Visuels <span>22</span></li>
+        <li style="left:0;top:50%;color:#fff">Automatisation <span>18</span></li>
+        <li style="left:0;top:70%">Plans 3D <span>14</span></li>
+        <li style="left:20%;top:80%;color:#fff">Suivi <span>10</span></li>
+        <li style="left:20%;top:90%">Autres <span>8</span></li>
+      </ol>
+    </div>
+    <figcaption class="vh">Données d’essai : répartition de cent heures entre six activités</figcaption>
+  </figure>
+  <div class="case l2 pivoine"><h2 class="chapitre" id="chiffres">Nos pourcentages se comptent en cases</h2><p style="max-width:31em">Cent heures d’essai, réparties en six séries. Le nom et le nombre sont écrits dans la couleur&nbsp;: la légende devient inutile.</p></div>
+  <div class="case l2 encre"><p class="inter">La nuit, l’encre devient blanche. Les cinq autres restent</p>
+    <ol class="colonnes" aria-label="Les mêmes données en colonnes, sur fond sombre">
+      <li style="--h:28;background:var(--blanc)"><span>28</span></li><li style="--h:22;background:var(--s2)"><span>22</span></li><li style="--h:18;background:var(--s3)"><span>18</span></li><li style="--h:14;background:var(--s4)"><span>14</span></li><li style="--h:10;background:var(--s5)"><span>10</span></li><li style="--h:8;background:var(--s6)"><span>8</span></li>
+    </ol>
+  </div>
+  <div class="case vue blanc" style="--s1:#191919;--s2:#9E9B91;--s3:#374566;--s4:#CBD1E3;--s5:#626262;--s6:#98ABDB"><svg role="img" aria-label="Les six séries vues sans le vert"><use href="#c"/></svg><p class="petit">Vu sans le vert, écart 13,7</p></div>
+  <div class="case vue blanc" style="--s1:#181919;--s2:#7F8595;--s3:#434D67;--s4:#D2D6E4;--s5:#606062;--s6:#A7B6DD"><svg role="img" aria-label="Les six séries vues sans le rouge"><use href="#c"/></svg><p class="petit">Vu sans le rouge, écart 11,9</p></div>
+  <div class="case vue blanc" style="--s1:#1D1818;--s2:#F2637B;--s3:#005657;--s4:#B0DCDB;--s5:#6A5F60;--s6:#43C2C3"><svg role="img" aria-label="Les six séries vues sans le bleu"><use href="#c"/></svg><p class="petit">Vu sans le bleu, écart 13,7</p></div>
+  <div class="case vue blanc" style="--s1:#191919;--s2:#939393;--s3:#494949;--s4:#D3D3D3;--s5:#616161;--s6:#AFAFAF"><svg role="img" aria-label="Les six séries photocopiées en gris"><use href="#c"/></svg><p class="petit">Photocopié en gris, écart 8,4</p></div>
+</section>
+
+<section class="rang" aria-labelledby="note">
+  <div class="case l2 blanc"><h2 class="chapitre" id="note">Le carré donne la note</h2><p style="max-width:31em">Le nombre mesure le contraste entre l’emblème et son fond. Dès 4,5, l’emblème, le nom et les textes se lisent tous.</p></div>
+  <div class="case pose buvard"><div class="emb"><svg><use href="#e"/></svg><b>14,46</b></div><p class="petit">Encre sur Buvard</p></div>
+  <div class="case pose encre"><div class="emb"><svg><use href="#e"/></svg><b>17,58</b></div><p class="petit">Blanc sur Encre</p></div>
+  <div class="case pose grande l2 h2 pivoine"><div class="emb"><svg><use href="#e"/></svg><b>5,70</b></div><p class="petit">Encre sur Pivoine, la version première</p></div>
+  <div class="case l2 blanc" style="justify-content:center"><div class="marque" style="--h:clamp(min(104px,27.5cqw),13.4vw,190px)"><svg role="img" aria-label="Emblème" fill="currentColor"><use href="#e"/></svg><span>Les cents billions</span></div><p class="petit" style="position:absolute;bottom:calc(var(--bord) - 6px)">Encre sur Blanc, 17,58, avec le nom</p></div>
+  <div class="case pose encre" style="color:var(--pivoine)"><div class="emb"><svg><use href="#e"/></svg><b>5,70</b></div><p class="petit">Pivoine sur Encre</p></div>
+  <div class="case pose banquise"><div class="emb"><svg><use href="#e"/></svg><b>11,76</b></div><p class="petit">Encre sur Banquise</p></div>
+  <div class="case pose pivoine"><div class="emb" style="color:var(--fjord)"><svg><use href="#e"/></svg><b>2,92</b></div><p class="petit">Non&nbsp;: Fjord sur Pivoine</p></div>
+  <div class="case pose banquise"><div class="emb" style="color:var(--pivoine)"><svg><use href="#e"/></svg><b>2,06</b></div><p class="petit">Non&nbsp;: Pivoine sur Banquise</p></div>
+  <div class="case pose grande l2 h2 encre" style="--e1:var(--pivoine);--e2:var(--blanc);--e3:var(--banquise);--e4:var(--buvard)"><div class="emb"><svg role="img" aria-label="Emblème en quatre couleurs"><use href="#e"/></svg></div><p class="petit">Quatre couleurs&nbsp;: grandes images, sur Encre seulement</p></div>
+  <div class="case pose blanc"><div class="emb" style="color:var(--banquise)"><svg><use href="#e"/></svg><b>1,49</b></div><p class="petit">Non&nbsp;: Banquise sur Blanc</p></div>
+  <div class="case pivoine"><p class="inter">Sous 3, la place s’efface</p><p>De loin ou en petit, l’œil ne relie plus les quatre signes.</p></div>
+</section>
+
+<section class="interface" aria-labelledby="nuit">
+  <div class="page">
+    <div><h2 class="titre" id="nuit">La nuit, l’encre prend la place</h2><p>Le blanc devient encre, le buvard devient fusain. <span class="lien">Le lien passe du fjord à la banquise</span>, et la pivoine se pose sur le bouton.</p><p class="encadre">Un encadré se détache par sa surface. Il n’a ni contour, ni ombre.</p></div>
+    <div class="droite"><p class="inter">Un champ est une place claire</p><div aria-hidden="true"><span>Votre adresse</span><span class="champ">prenom@exemple.fr</span><span>Votre problème, en une phrase</span><span class="champ haut">Le tableau met trop de temps à s’ouvrir</span><span class="bouton">Envoyer</span></div></div>
+  </div>
+  <div class="page nuit" aria-hidden="true">
+    <div><p class="titre">La nuit, l’encre prend la place</p><p>Le blanc devient encre, le buvard devient fusain. <span class="lien">Le lien passe du fjord à la banquise</span>, et la pivoine se pose sur le bouton.</p><p class="encadre">Un encadré se détache par sa surface. Il n’a ni contour, ni ombre.</p></div>
+    <div class="droite"><p class="inter">Un champ est une place claire</p><div><span>Votre adresse</span><span class="champ">prenom@exemple.fr</span><span>Votre problème, en une phrase</span><span class="champ haut">Le tableau met trop de temps à s’ouvrir</span><span class="bouton">Envoyer</span></div></div>
+  </div>
+  <button class="bouton bascule" id="bascule" aria-pressed="false">Agrandir la nuit</button>
+</section>
+
+<section class="table banquise" aria-labelledby="objets">
+  <div class="scene" role="img" aria-label="Une affiche, un rapport, un téléphone et une carte posés sur une table. Leurs bords dessinent un carré vide.">
+    <div class="objet affiche pivoine">Je publie<br>Je calcule<br>Je construis<br>Je montre<br>C’est livré<svg><use href="#e"/></svg></div>
+    <div class="objet rapport blanc" style="--s1:#1C1819;--s2:#E26C94;--s3:#0C4F66;--s4:#BBD8E3;--s5:#685F62;--s6:#74B8DB"><div class="buvard"><span class="gros">28</span><span class="dit">heures sur cent pour les sites web</span></div><svg><use href="#c"/></svg></div>
+    <div class="objet tel encre"><svg><use href="#e"/></svg><div>Quatre métiers, une place<i>Écrire</i></div></div>
+    <div class="objet carte"><svg viewBox="0 0 340 220"><path shape-rendering="crispEdges" fill="#1C1819" fill-rule="evenodd" d="M0 0H340V220H0ZM109 75V145H179V75Z"/><g fill="#E26C94" transform="translate(60 26) scale(.7)"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></g><path fill="#BBD8E3" d="M108.6 74.6H179.4V145.4H108.6Z"/></svg></div>
+  </div>
+  <h2 class="chapitre" id="objets">Quatre objets, et la place apparaît</h2>
+  <p>Chaque objet a son fond dominant. Ensemble, ils portent la palette.</p>
+</section>
+
+<section class="rang" aria-labelledby="encres">
+  <div class="case l2 h2 decoupe"><svg viewBox="0 0 400 400" role="img" aria-label="Une carte rose dont le carré est découpé : on voit la table à travers"><path fill="#E26C94" fill-rule="evenodd" d="M30 90H370V310H30ZM165 165V235H235V165Z"/><g fill="#1C1819" transform="translate(116 116) scale(.7)"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></g></svg></div>
+  <div class="case l2 blanc"><h2 class="chapitre" id="encres">Deux encres et un trou</h2><p style="max-width:31em">Un rose en ton direct, un noir. Le carré n’est pas imprimé&nbsp;: il est découpé, et prend la couleur de ce qu’on pose dessous.</p></div>
+  <div class="case bandes"><p class="petit pivoine"><strong>À l’écran</strong><br>#E26C94</p><p class="petit" style="background:#ED6996"><strong>Papier couché</strong><br>0 / 73 / 13 / 0, écart 1,8</p><p class="petit" style="background:#ED6896"><strong>Papier non couché</strong><br>0 / 84 / 3 / 0, écart 1,9</p></div>
+  <div class="case pose" style="background:#fff;color:#000"><div class="emb"><svg><use href="#e"/></svg></div><p class="petit">Une seule encre&nbsp;: noir, sans gris</p></div>
+  <div class="case l2 buvard">
+    <table><caption class="vh">Mélanges d’encre de départ, théoriques, papier couché</caption>
+      <thead><tr><th scope="col">Papier couché, théorique</th><th scope="col">C</th><th scope="col">M</th><th scope="col">J</th><th scope="col">N</th></tr></thead>
+      <tbody><tr><th scope="row">Pivoine</th><td>0</td><td>73</td><td>13</td><td>0</td></tr><tr><th scope="row">Encre, textes</th><td>0</td><td>0</td><td>0</td><td>100</td></tr><tr><th scope="row">Banquise</th><td>31</td><td>6</td><td>10</td><td>0</td></tr><tr><th scope="row">Buvard</th><td>0</td><td>16</td><td>3</td><td>0</td></tr><tr><th scope="row">Fjord</th><td>90</td><td>35</td><td>20</td><td>55</td></tr></tbody>
+    </table>
+    <p class="petit">À corriger avec l’imprimeur, sur épreuve</p>
+  </div>
+  <div class="case l2 fjord"><p class="inter">Mat, plein, sans dorure</p><p style="max-width:31em">Papier blanc neutre et mat. Le rose se choisit sur un nuancier réel, à la lumière du jour. Un gaufrage à sec peut remplacer l’encre.</p></div>
+</section>
+
+<section class="client blanc" aria-labelledby="votre">
+  <svg fill="#1C1819" aria-hidden="true"><use href="#e"/></svg>
+  <div class="choix" id="choix" tabindex="0" role="slider" aria-label="Votre couleur : flèches gauche et droite pour la teinte, haut et bas pour la clarté" aria-valuemin="0" aria-valuemax="359" aria-valuenow="60" aria-valuetext="#F28C28">
+    <h2 class="titre" id="votre">Et votre couleur&nbsp;?</h2>
+    <p><strong id="code">#F28C28</strong><br>Elle vient dans le carré, jamais sur les signes. Glissez pour en changer.</p>
+  </div>
+</section>
+</main>
+
+<script>
+// Copier un code : la couleur répond « Copié », puis reprend son code.
+const dire=document.getElementById('copie');
+document.querySelectorAll('.code').forEach(b=>b.addEventListener('click',async()=>{
+  const v=b.dataset.v??=b.textContent;
+  try{await navigator.clipboard.writeText(v);b.textContent='Copié';dire.textContent=v+' copié';setTimeout(()=>b.textContent=v,1400)}
+  catch{getSelection().selectAllChildren(b)}
+}));
+
+// La place s'agrandit jusqu'à couvrir la page, ou revient à son carré.
+const ui=document.querySelector('.interface'),bascule=document.getElementById('bascule');
+bascule.addEventListener('click',()=>{const n=ui.classList.toggle('tout');bascule.setAttribute('aria-pressed',n);bascule.textContent=n?'Revenir au jour':'Agrandir la nuit'});
+
+// La couleur du client : teinte de gauche à droite, clarté de haut en bas.
+const choix=document.getElementById('choix'),code=document.getElementById('code');
+let teinte=60,clarte=.74;
+const lum=c=>{const[r,g,b]=c.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const rvb=(L,C,H)=>{ // OKLCH vers RVB, en réduisant la vivacité tant que l'écran ne suit pas
+  for(;;C-=.005){const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3,
+    v=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+    if(C<=0||v.every(x=>x>=0&&x<=1))return v.map(x=>Math.round(255*Math.min(1,Math.max(0,x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055))))}
+};
+const peindre=()=>{
+  const c=rvb(clarte,.17,teinte),h='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase(),y=lum(c);
+  choix.style.setProperty('--c',h);
+  choix.style.color=(y+.05)/(lum([28,24,25])+.05)>=1.05/(y+.05)?'var(--encre)':'var(--blanc)';
+  code.textContent=h;choix.setAttribute('aria-valuenow',Math.round(teinte));choix.setAttribute('aria-valuetext',h);
+};
+const lire=e=>{const r=choix.getBoundingClientRect();teinte=359*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));clarte=.92-.6*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));peindre()};
+choix.addEventListener('pointerdown',e=>{choix.setPointerCapture(e.pointerId);lire(e)});
+choix.addEventListener('pointermove',e=>{if(choix.hasPointerCapture(e.pointerId))lire(e)});
+choix.addEventListener('keydown',e=>{
+  const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,.03],ArrowDown:[0,-.03]}[e.key];
+  if(d){e.preventDefault();teinte=(teinte+d[0]+360)%360;clarte=Math.min(.95,Math.max(.25,clarte+d[1]));peindre()}
+});
+</script>
+</body>
+</html>

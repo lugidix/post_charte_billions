@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" role="img" aria-labelledby="titre-rond-petit">
+<title id="titre-rond-petit">Les cents billions</title>
+<path id="cent" d="M15.42 5A8 8 0 1 0 15.42 11H13.4A5.8 6.3 0 1 1 13.4 5Z"/>
+<path id="mille-1" d="M6 3H11V4H6Z"/>
+<path id="mille-2" d="M4 6H13V7H4Z"/>
+<path id="mille-3" d="M4 9H13V10H4Z"/>
+<path id="mille-4" d="M6 12H11V13H6Z"/>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "nom": "Le fil",
+  "couleurs": [
+    {
+      "nom": "feuille",
+      "hex": "#FFFFFF",
+      "rvb": [
+        255,
+        255,
+        255
+      ],
+      "role": "Le fond, 90 % de la surface ou plus"
+    },
+    {
+      "nom": "mine",
+      "hex": "#0B0B0B",
+      "rvb": [
+        11,
+        11,
+        11
+      ],
+      "role": "Le trait, le texte et le logo",
+      "encre_papier_couche_calculee": "N 100"
+    },
+    {
+      "nom": "cote",
+      "hex": "#5E5E5E",
+      "rvb": [
+        94,
+        94,
+        94
+      ],
+      "role": "Les légendes et les mesures",
+      "encre_papier_couche_calculee": "N 76"
+    },
+    {
+      "nom": "carreau",
+      "hex": "#D4D4D4",
+      "rvb": [
+        212,
+        212,
+        212
+      ],
+      "role": "Le quadrillage, jamais un texte",
+      "encre_papier_couche_calculee": "N 17"
+    },
+    {
+      "nom": "fuchsine",
+      "hex": "#BC0089",
+      "rvb": [
+        188,
+        0,
+        137
+      ],
+      "role": "Le bout de fil en cours, un seul par écran",
+      "encre_papier_couche_calculee": "C 27 M 100"
+    },
+    {
+      "nom": "cote-nuit",
+      "hex": "#9E9E9E",
+      "rvb": [
+        158,
+        158,
+        158
+      ],
+      "role": "Les légendes sur fond noir"
+    },
+    {
+      "nom": "carreau-nuit",
+      "hex": "#2E2E2E",
+      "rvb": [
+        46,
+        46,
+        46
+      ],
+      "role": "Le quadrillage sur fond noir"
+    },
+    {
+      "nom": "fuchsine-nuit",
+      "hex": "#FF53C2",
+      "rvb": [
+        255,
+        83,
+        194
+      ],
+      "role": "Le bout de fil sur fond noir"
+    }
+  ]
+}

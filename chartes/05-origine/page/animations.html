@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les cents billions : le sceau en mouvement</title>
+<meta name="description" content="Entrée, attente, chargement et passage d’un écran à l’autre : quatre mouvements tirés du sceau des cents billions.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@6.0.1/files/stix-two-text-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Libre Franklin";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@6.0.1/files/libre-franklin-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Nombre secours";font-weight:400 700;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:105%;ascent-override:72.6%;descent-override:22.7%;line-gap-override:23.8%}
+@font-face{font-family:"Lettre secours";font-weight:100 900;src:local("Arial"),local("ArialMT");size-adjust:101.3%;ascent-override:95.4%;descent-override:24.3%;line-gap-override:0%}
+
+:root{
+  --noir:#000000;--filet:#434343;--gris:#B1B1B1;--blanc:#FFFFFF;--tole:#1F1F1F;
+  --nombres:"STIX Two Text","Nombre secours","Times New Roman",serif;
+  --lettres:"Libre Franklin","Lettre secours",Arial,sans-serif;
+  --t-titre:clamp(1.75rem,2.5vw,2.5rem);--t-nombre:1.375rem;--t-texte:1.0625rem;--t-etiquette:.9375rem;
+  --p:clamp(24px,3.2vw,60px);
+  --courbe:cubic-bezier(.45,0,.15,1);--temps:400ms;--court:280ms;
+}
+*{box-sizing:border-box}
+html{background:var(--noir);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--gris);font:400 var(--t-texte)/1.55 var(--lettres);font-synthesis:none;text-wrap:pretty}
+h1,h2,p,ol,dl,dd,figure{margin:0;padding:0;list-style:none}
+h1,h2,.titre{font:400 var(--t-titre)/1.15 var(--nombres);text-wrap:balance}
+svg{display:block;fill:currentColor;fill-rule:evenodd}
+img{display:block}
+.n{font:400 var(--t-nombre)/1.2 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.e{font-size:var(--t-etiquette);line-height:1.45}
+.txt{max-width:27em}
+h2+.txt{margin-top:18px}
+.blanc{color:var(--blanc)}
+
+/* Le filet partagé : le fond de la page est le filet, les cases sont posées dessus */
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--filet)}
+.rang{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:var(--filet)}
+.c{position:relative;min-width:0;padding:var(--p);background:var(--fond,var(--noir));color:var(--texte,var(--gris))}
+.pile2{display:grid;gap:2px}
+.s3{grid-column:span 3}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s10{grid-column:span 10}.s15{grid-column:1/-1}
+.bas{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.panneau{--fond:var(--tole)}
+.dossier{--fond:var(--gris);--texte:var(--noir)}
+.pose{display:grid;place-items:center}
+
+button{appearance:none;white-space:nowrap;min-height:52px;padding:0 20px;margin:0;font:inherit;color:var(--blanc);background:var(--noir);border:2px solid #A9A9A9;border-radius:0;cursor:pointer;opacity:.694;transition:opacity var(--court) var(--courbe)} /* au repos, le blanc à 0,694 donne le gris #B1B1B1 */
+button:focus-visible{outline:2px solid var(--blanc);outline-offset:4px;opacity:1}
+@media (hover:hover){button:hover{opacity:1}}
+
+/* Le sceau et le nom */
+.marque{--h:88px;display:flex;align-items:flex-start;gap:calc(var(--h)*.15);font:400 calc(var(--h)*.27)/calc(var(--h)*.331) var(--nombres);white-space:nowrap}
+.marque svg{flex:none;width:var(--h);height:var(--h)}
+.marque span{margin-top:calc(var(--h)*.173)}
+.marque b{font-weight:400;color:var(--blanc)}
+
+/* 1. L’entrée */
+.ouverture{min-height:max(100svh,680px);grid-template-rows:1fr auto}
+.ouverture .grand{display:flex;align-items:center;padding-block:44px}
+.ouverture .marque{--h:min(41vw,68svh,800px)}
+.ouverture .repere,.ouverture .geste{padding-block:22px 24px}
+.repere .n{margin-top:4px}
+.geste{display:flex;align-items:center}
+.geste button{width:100%}
+
+/* Au repos, il ne reste que les tracés de logo.svg. Le rond brut et le vide qui l’ouvre n’existent que pendant le mouvement. */
+.brut{visibility:var(--brut,hidden)}
+.tourne,.taille-en-cours,.paliers{--brut:visible}
+@media (prefers-reduced-motion:no-preference){
+  .joue .t1{--d:0ms}.joue .t2{--d:400ms}.joue .t3{--d:800ms}.joue .t4{--d:1200ms}
+  .joue .piece{animation:lumiere 200ms var(--courbe) var(--d) backwards}
+  .joue .brut{animation:present 500ms var(--d)}
+  .joue .vide{animation:entre 400ms var(--courbe) calc(var(--d) + 100ms) backwards}
+  .joue .brut.t4{animation-duration:400ms}
+  .joue .serre{animation:serre 400ms var(--courbe) 1200ms backwards}
+  .joue .cadre{animation:absent 1600ms}
+  .joue b{animation:lueur var(--temps) var(--courbe) var(--d) backwards}
+  .joue .repere>*{animation:retrait var(--temps) var(--courbe) var(--d) backwards}
+}
+.vide{--v:translate(230px,0)}.vide.l{--v:translate(195px,-292px)}.vide.b{--v:translate(170px,0)}
+@keyframes lumiere{from{opacity:0}}
+@keyframes lueur{from{opacity:.12}}
+@keyframes retrait{from{opacity:.45}}
+@keyframes entre{from{transform:var(--v)}}
+@keyframes present{from,to{visibility:visible}}
+@keyframes absent{from,to{visibility:hidden}}
+.serre{transform-origin:500px 500px}
+@keyframes serre{from{transform:scale(1.3)}}
+
+/* 2. L’idée, sur le métal */
+.idee .image{padding:0;overflow:hidden;min-height:clamp(420px,46vw,860px)}
+.idee .image img{position:absolute;height:106%;width:auto;top:-3.5%;left:-3%}
+
+/* 3. L’attente */
+.attente .pose{min-height:clamp(420px,44vw,760px)}
+.grand-sceau{width:min(58%,420px);aspect-ratio:1}
+.usage{display:grid;grid-template-columns:auto 1fr;gap:18px 20px;align-items:center;padding-block:28px}
+.usage svg{justify-self:center}
+.commande{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:24px}
+.commande button{flex:none}
+.tourne .vide{animation:tour-l 2000ms infinite}
+.tourne .vide.c1{animation-name:tour-c}.tourne .vide.b{animation-name:tour-b}
+.dort .vide{animation-play-state:paused}
+@keyframes tour-l{0%{transform:none;animation-timing-function:var(--courbe)}20%{transform:var(--v);animation-timing-function:var(--courbe)}40%,100%{transform:none}}
+@keyframes tour-c{0%,20%{transform:none;animation-timing-function:var(--courbe)}40%{transform:var(--v);animation-timing-function:var(--courbe)}60%,100%{transform:none}}
+@keyframes tour-b{0%,40%{transform:none;animation-timing-function:var(--courbe)}60%{transform:var(--v);animation-timing-function:var(--courbe)}80%,100%{transform:none}}
+
+/* 4. Le chargement */
+.charge .pose{min-height:clamp(440px,48vw,820px)}
+.charge .pose svg{width:min(74%,600px);aspect-ratio:1}
+.coupe{transform-origin:0 0}
+.etat{display:grid;gap:24px}
+.etat .titre{font-variant-numeric:lining-nums tabular-nums;color:var(--blanc);margin-top:2px}
+.paliers .c{padding:clamp(14px,2.4vw,44px);display:grid;gap:clamp(10px,1.4vw,24px)}
+.paliers svg{width:100%;height:auto;aspect-ratio:1}
+
+/* 5. Le passage */
+.scene{position:relative;display:grid;overflow:hidden;background:var(--noir)}
+.ecran{grid-area:1/1;position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:clamp(300px,min(45vw,100svh - 372px),860px) auto;background:var(--fond)} /* la scène et son bouton tiennent dans un écran */
+.ecran[inert]{visibility:hidden}
+.ecran figure{grid-column:1/-1;position:relative;overflow:hidden;background:var(--tole)}
+.ecran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ecran-insigne img{object-position:50% 58%;transform:scale(1.3);transform-origin:50.6% 58%}
+.ecran .c{padding-block:22px 26px;border-top:2px solid var(--trait)}
+.ecran .titre{margin-top:2px}
+.fil{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--trait)}
+.dossier{--trait:var(--noir)}.panneau{--trait:var(--filet)}
+.joint{grid-area:1/1;position:relative;z-index:2;background:var(--noir);visibility:hidden}
+.arrive{z-index:3}
+
+/* 6. Livré */
+.fin .pose{color:var(--tole)}
+.fin .pose svg{width:min(70%,320px);aspect-ratio:1}
+.fin .pile2 .c{display:grid;grid-template-columns:10em 1fr;gap:24px;align-items:baseline;align-content:center;min-height:112px;padding-block:20px}
+
+@media (min-width:1001px) and (max-width:1240px){
+  .ouverture .geste{padding-inline:12px}.geste button{padding:0 8px}
+}
+@media (max-width:1000px){
+  .rang>.c,.rang>.pile2{grid-column:1/-1}
+  /* Le bouton suit de près ce qu’il anime ; l’explication vient après */
+  .charge .etat{order:-1}#passage>.s7{order:1}#passage>.s8{order:2}
+  .ouverture{min-height:0}
+  .ouverture .grand{padding-block:56px}
+  .ouverture .marque{--h:min((100vw - 2*var(--p))/2.21,46svh,360px)}
+  .rang.ouverture>.repere{grid-column:span 4}.rang.ouverture>.t4{grid-column:span 3}
+  .geste button{width:auto}
+  .idee .image{min-height:0;aspect-ratio:5/4}
+  .idee .image img{height:auto;width:152%;top:-2.8%;left:-4.1%}
+  .attente .pose{min-height:0;padding-block:56px}
+  .grand-sceau{width:min(64%,320px)}
+  .commande{flex-wrap:wrap}
+  .charge .pose{min-height:0;padding-block:48px;order:-1}
+  .charge .pose svg{width:min(80%,440px)}
+  .rang.paliers>.c{grid-column:span 3;padding:12px 8px 12px}
+  .paliers .n{font-size:1.0625rem}
+  .ecran .s10{grid-column:span 8}.ecran .s5{grid-column:span 7}
+  .ecran{grid-template-rows:clamp(240px,62vw,560px) auto}
+  .fin .pose{padding-block:56px}.fin .pose svg{width:190px}
+  .fin .pile2 .c{min-height:0;grid-template-columns:8.6em 1fr;gap:16px}
+}
+@media (max-width:640px){
+  .rang.ouverture>.repere{grid-column:span 7}.rang.ouverture>.t2,.rang.ouverture>.t4{grid-column:span 8}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- Les quatre tracés de logo.svg -->
+  <path id="cadre" d="M0 500A500 500 0 1 1 1000 500A500 500 0 1 1 0 500ZM104 500A396 396 0 1 1 896 500A396 396 0 1 1 104 500Z"/>
+  <path id="rond-L" d="M437 141.4A180 180 0 1 0 670.2 251.4C650.9 338.8 618.5 409 534.2 409L437 409Z"/>
+  <path id="rond-C" d="M487 515.6A206 206 0 0 1 330.7 427.4A180 180 0 1 0 487 715L487 682.6C451.4 716.1 418.1 736.6 368.2 736.6C324.5 736.6 289 686.6 289 625C289 566.3 324.5 518.8 368.2 518.8C418.1 518.8 451.4 537.6 487 568.3Z"/>
+  <path id="rond-B" d="M513 515.6A206 206 0 0 0 669.3 427.4A180 180 0 0 1 836.6 594.4L774 607L836.6 619.6A180 180 0 0 1 513 715ZM604.8 517L667.8 517C705.6 517 730.8 534 730.8 555.7C730.8 577.4 705.6 594.5 667.8 594.5L604.8 594.5ZM604.8 619.5L677.7 619.5C721.4 619.5 750.6 646.1 750.6 679.8C750.6 713.6 721.4 740.2 677.7 740.2L604.8 740.2Z"/>
+  <symbol id="sceau" viewBox="0 0 1000 1000"><use href="#rond-L"/><use href="#rond-C"/><use href="#rond-B"/><use href="#cadre"/></symbol>
+  <!-- Les ronds avant la taille, déjà ajustés au joint -->
+  <path id="brut-L" d="M437 141.4A180 180 0 1 0 670.2 251.4A180 180 0 0 0 437 141.4Z"/>
+  <path id="brut-C" d="M487 515.6A206 206 0 0 1 330.7 427.4A180 180 0 1 0 487 715Z"/>
+  <path id="brut-B" d="M513 515.6A206 206 0 0 0 669.3 427.4A180 180 0 1 1 513 715Z"/>
+  <!-- Ce que la taille enlève -->
+  <path id="vide-L" d="M437 409L534.2 409C618.5 409 650.9 338.8 670.2 251.4L720 -200L437 -200Z"/>
+  <path id="vide-C" d="M900 568.3L487 568.3C451.4 537.6 418.1 518.8 368.2 518.8C324.5 518.8 289 566.3 289 625C289 686.6 324.5 736.6 368.2 736.6C418.1 736.6 451.4 716.1 487 682.6L900 682.6Z"/>
+  <path id="vide-B" d="M604.8 517L667.8 517C705.6 517 730.8 534 730.8 555.7C730.8 577.4 705.6 594.5 667.8 594.5L604.8 594.5ZM604.8 619.5L677.7 619.5C721.4 619.5 750.6 646.1 750.6 679.8C750.6 713.6 721.4 740.2 677.7 740.2L604.8 740.2ZM774 607L1100 541.4L1100 672.6Z"/>
+  <rect id="plein" x="-10" y="-10" width="1020" height="1020" fill="#fff"/>
+  <clipPath id="dedans"><circle cx="500" cy="500" r="396"/></clipPath>
+</defs></svg>
+
+<main>
+
+<section class="rang ouverture joue" id="entree" aria-label="Entrée du sceau">
+  <div class="c s15 grand"><h1 class="marque">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true">
+      <mask id="taille-L" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide l t1"><use href="#vide-L" fill="#000"/></g></mask>
+      <mask id="taille-C" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide t2"><use href="#vide-C" fill="#000"/></g></mask>
+      <mask id="taille-B" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide b t3"><use href="#vide-B" fill="#000"/></g></mask>
+      <mask id="taille-cadre" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><circle class="serre" cx="500" cy="500" r="396" fill="#000"/></mask>
+      <g class="piece t1"><g class="brut t1" mask="url(#taille-L)"><use href="#brut-L"/></g><use href="#rond-L"/></g>
+      <g class="piece t2"><g class="brut t2" mask="url(#taille-C)"><use href="#brut-C"/></g><use href="#rond-C"/></g>
+      <g class="piece t3"><g class="brut t3" mask="url(#taille-B)"><use href="#brut-B"/></g><use href="#rond-B"/></g>
+      <g class="brut t4" mask="url(#taille-cadre)"><circle cx="500" cy="500" r="500"/></g>
+      <g class="cadre t4"><use href="#cadre"/></g>
+    </svg>
+    <span><b class="t1">Les</b> <b class="t2">cents</b><br><b class="t3">billions</b></span></h1></div>
+  <div class="c s3 repere t1"><p class="e">Le L</p><p class="n">0 ms</p></div>
+  <div class="c s3 repere t2"><p class="e">Le C</p><p class="n">400 ms</p></div>
+  <div class="c s3 repere t3"><p class="e">Le B</p><p class="n">800 ms</p></div>
+  <div class="c s3 repere t4"><p class="e">Le cadre</p><p class="n">1&nbsp;200 ms</p></div>
+  <div class="c s3 geste"><button type="button" id="rejouer-entree">Rejouer l’entrée</button></div>
+</section>
+
+<section class="rang idee" id="idee">
+  <figure class="c s9 image"><img src="nuancier-metal.png" width="2400" height="1300" alt="Insigne en métal gris poli, vu de près : trois ronds taillés en L, C et B, un seul joint, dans un cadre rond"></figure>
+  <div class="pile2 s6">
+    <div class="c"><h2>La coupe avance, les&nbsp;pièces restent en place</h2><div class="txt"><p>Chaque rond s’allume brut, puis une ouverture en fait une lettre. Le cadre se resserre en dernier. Il s’arrête à un joint des trois autres.</p></div></div>
+    <div class="c"><p class="e">Les ouvertures font</p><p class="n">l’entrée et l’attente</p></div>
+    <div class="c"><p class="e">Le joint fait</p><p class="n">le chargement et le passage</p></div>
+  </div>
+</section>
+
+<section class="rang attente tourne" id="attente" aria-labelledby="t-attente">
+  <div class="c s8 pose dossier"><svg class="grand-sceau" viewBox="0 0 1000 1000" aria-hidden="true">
+    <mask id="tour-L" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide l"><use href="#vide-L" fill="#000"/></g></mask>
+    <mask id="tour-C" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide c1"><use href="#vide-C" fill="#000"/></g></mask>
+    <mask id="tour-B" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g class="vide b" id="fin-de-tour"><use href="#vide-B" fill="#000"/></g></mask>
+    <g id="en-attente"><g class="brut"><g mask="url(#tour-L)"><use href="#brut-L"/></g><g mask="url(#tour-C)"><use href="#brut-C"/></g><g mask="url(#tour-B)"><use href="#brut-B"/></g></g><use href="#rond-L"/><use href="#rond-C"/><use href="#rond-B"/><use href="#cadre"/></g>
+  </svg></div>
+  <div class="pile2 s7">
+    <div class="c"><h2 id="t-attente">Attente&nbsp;: un rond se&nbsp;referme, puis se&nbsp;retaille</h2><div class="txt"><p>Le L, le C, le B, puis un temps de repos. Le cadre ne bouge pas. L’attente finit toujours sur le sceau entier.</p></div></div>
+    <div class="c usage" id="usages">
+      <svg width="48" height="48" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#en-attente"/></svg><p>Contrôle du plan&nbsp;: <span data-etat role="status">en cours</span></p>
+      <svg width="24" height="24" viewBox="0 0 1000 1000" aria-hidden="true">
+        <mask id="petit-L" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><path class="vide l" fill="#000" d="M437 396.5L535 396.5C615.3 396.5 645.8 330.3 664.4 247.4L714 -200L437 -200Z"/></mask>
+        <mask id="petit-C" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><path class="vide c1" fill="#000" d="M900 574.7L478 574.7C444.4 549.8 413 534.5 366 534.5C317.7 534.5 278.5 576 278.5 627.2C278.5 683.3 317.7 728.7 366 728.7C413 728.7 444.4 710.1 478 679.7L900 679.7Z"/></mask>
+        <mask id="petit-B" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><path class="vide b" fill="#000" d="M597.3 529.2L681.3 529.2C714.9 529.2 737.3 542.5 737.3 559.4C737.3 576.3 714.9 589.6 681.3 589.6L597.3 589.6ZM597.3 629.8L690.7 629.8C728.1 629.8 753 653.1 753 682.8C753 712.4 728.1 735.7 690.7 735.7L597.3 735.7ZM782.8 609.7L1100 498.2L1100 721.2Z"/></mask>
+        <g class="brut"><path mask="url(#petit-L)" d="M437 144A175 175 0 1 0 664.4 247.4A175 175 0 0 0 437 144Z"/><path mask="url(#petit-C)" d="M478 525.1A219 219 0 0 1 322.7 435.7A175 175 0 1 0 478 719.2Z"/><path mask="url(#petit-B)" d="M522 525.1A219 219 0 0 0 677.3 435.7A175 175 0 1 1 522 719.2Z"/></g>
+        <path d="M0 500A500 500 0 1 1 1000 500A500 500 0 1 1 0 500ZM94.2 500A405.8 405.8 0 1 1 905.8 500A405.8 405.8 0 1 1 94.2 500Z"/>
+        <path d="M437 144A175 175 0 1 0 664.4 247.4C645.8 330.3 615.3 396.5 535 396.5L437 396.5Z"/>
+        <path d="M478 525.1A219 219 0 0 1 322.7 435.7A175 175 0 1 0 478 719.2L478 679.7C444.4 710.1 413 728.7 366 728.7C317.7 728.7 278.5 683.3 278.5 627.2C278.5 576 317.7 534.5 366 534.5C413 534.5 444.4 549.8 478 574.7Z"/>
+        <path d="M522 525.1A219 219 0 0 0 677.3 435.7A175 175 0 0 1 832.6 592.2L782.8 609.7L832.6 627.2A175 175 0 0 1 522 719.2ZM597.3 529.2L681.3 529.2C714.9 529.2 737.3 542.5 737.3 559.4C737.3 576.3 714.9 589.6 681.3 589.6L597.3 589.6ZM597.3 629.8L690.7 629.8C728.1 629.8 753 653.1 753 682.8C753 712.4 728.1 735.7 690.7 735.7L597.3 735.7Z"/>
+      </svg><p class="e">Envoi du fichier&nbsp;: <span data-etat>en cours</span></p>
+    </div>
+    <div class="c commande"><div><p class="e">Un tour</p><p class="n">2&nbsp;000 ms</p></div><button type="button" id="rejouer-attente">Terminer l’attente</button></div>
+  </div>
+</section>
+
+<section class="rang charge" id="chargement" aria-labelledby="t-chargement">
+  <div class="c s6 bas">
+    <div><h2 id="t-chargement">Chargement&nbsp;: un&nbsp;bloc, taillé à&nbsp;mesure</h2><div class="txt"><p>La coupe part du L et descend. Son bord garde la courbe du joint. La matière enlevée suit la valeur reçue&nbsp;: à&nbsp;50&nbsp;%, la moitié du vide est faite.</p></div></div>
+    <div class="etat"><div><p class="e">Plan 3D d’un atelier</p><p class="titre" id="jauge" role="progressbar" aria-label="Chargement du plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="valeur">Livré</span></p></div><div><button type="button" id="rejouer-chargement">Rejouer le chargement</button></div></div>
+  </div>
+  <div class="c s9 pose"><svg id="bloc" viewBox="0 0 1000 1000" aria-hidden="true">
+    <mask id="taille-bloc" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g clip-path="url(#dedans)"><circle class="coupe" id="coupe" r="588" fill="#000"/></g></mask>
+    <g class="brut" mask="url(#taille-bloc)"><circle cx="500" cy="500" r="500"/></g><use href="#rond-L"/><use href="#rond-C"/><use href="#rond-B"/><use href="#cadre"/>
+  </svg></div>
+</section>
+<div class="rang paliers" id="paliers" aria-hidden="true"></div>
+
+<section class="rang" id="passage" aria-labelledby="t-passage">
+  <div class="s15 scene" id="scene">
+    <div class="ecran dossier" id="ecran-insigne"><figure><img src="specimen-revers.png" width="1600" height="1000" loading="lazy" alt="Insigne rond en métal gris porté sur une étoffe gris foncé"></figure>
+      <div class="c s10"><p class="e">Objet</p><p class="titre">Insigne, 18 mm</p></div><div class="c s5"><i class="fil"></i><p class="e">Reçu</p><p class="titre">Le lundi</p></div></div>
+    <div class="joint" id="joint"></div>
+    <div class="ecran panneau" id="ecran-plaque" inert><figure><img src="specimen-plaque.png" width="2560" height="1440" loading="lazy" alt="Plaque d’entrée en métal gris brossé : le nom gravé à gauche, le sceau en relief à droite"></figure>
+      <div class="c s10"><p class="e">Objet</p><p class="titre">Plaque, 640&nbsp;×&nbsp;320&nbsp;mm</p></div><div class="c s5"><i class="fil"></i><p class="e">Livré</p><p class="titre">Le vendredi</p></div></div>
+  </div>
+  <div class="c s8"><h2 id="t-passage">Passage&nbsp;: le joint traverse l’écran</h2><div class="txt"><p>L’écran suivant arrive par le haut, rond comme le L. Les deux cases du bas se creusent pour l’épouser, comme le C et le B. Rien ne glisse&nbsp;: seul le joint avance.</p></div></div>
+  <div class="c s7 bas"><div><p class="e">Une fois, au clic</p><p class="n">800 ms</p></div><div><button type="button" id="rejouer-passage">Passer à la plaque</button></div></div>
+</section>
+
+<section class="rang fin" id="livre">
+  <div class="c s6 pose"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sceau"/></svg></div>
+  <div class="pile2 s9">
+    <div class="c"><p class="e">Mouvement réduit</p><p class="txt">Le sceau est entier dès l’arrivée. L’écran suivant s’affiche d’un coup, et les mots disent le reste.</p></div>
+    <div class="c"><p class="e">Exemples</p><p>Objets, jours et valeurs</p></div>
+    <div class="c"><p class="e">Livré</p><p class="blanc">Le 30 décembre 2026</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)'),attendre=ms=>new Promise(r=>setTimeout(r,ms));
+  const COURBE='cubic-bezier(.45,0,.15,1)';
+
+  /* 1. L’entrée. En mouvement réduit, le cadre et le L restent là ; le C puis le B apparaissent, déjà taillés. */
+  const entree=$('entree');let essai=0;
+  $('rejouer-entree').onclick=async()=>{
+    if(!calme.matches){entree.classList.remove('joue');entree.getBoundingClientRect();entree.classList.add('joue');return}
+    const n=++essai,p=[2,3].map(k=>entree.querySelectorAll('svg>.t'+k+':not(.brut),b.t'+k));
+    p.forEach(l=>l.forEach(e=>e.style.visibility='hidden'));
+    for(const l of p){await attendre(400);if(n!==essai)return;l.forEach(e=>e.style.visibility='')}
+  };
+
+  /* 2. L’attente. On demande la fin : elle vient quand le tour est complet. */
+  const attente=$('attente'),bAttente=$('rejouer-attente'),dire=m=>attente.querySelectorAll('[data-etat]').forEach(e=>e.textContent=m);
+  let enAttente=true;
+  function finir(){enAttente=false;attente.classList.remove('tourne');dire('fait');bAttente.textContent='Relancer l’attente'}
+  function tourner(){enAttente=true;dire('en cours');bAttente.textContent='Terminer l’attente';if(!calme.matches)attente.classList.add('tourne')}
+  if(calme.matches)attente.classList.remove('tourne');
+  bAttente.onclick=()=>{
+    if(!enAttente)tourner();
+    else if(attente.classList.contains('tourne'))$('fin-de-tour').onanimationiteration=()=>{$('fin-de-tour').onanimationiteration=null;finir()};
+    else finir();
+  };
+
+  /* 3. Le chargement. RAYONS : de 5 en 5 %, le rayon de la coupe qui enlève cette part du vide.
+     Jusqu’à 180, la coupe grandit depuis le coin intérieur du L (437, 409) ; ensuite, elle reste centrée sur son rond (500, 310).
+     Elle passe d’un coup le bord du L (168 à 188) : un joint de moins d’un pixel se verrait en trait brisé. */
+  const RAYONS=[0,94,134,169,190,203,222,244,265,285,305,326,348,372,397,423,452,493,522,546,588];
+  const tailler=v=>{const i=Math.min(19,Math.floor(v/5));let r=RAYONS[i]+(RAYONS[i+1]-RAYONS[i])*(v/5-i);if(r>168&&r<188)r=r<180?168:188;const s=Math.min(1,r/180);return 'translate('+(437+63*s)+'px,'+(409-99*s)+'px) scale('+r/588+')'};
+  const bloc=$('bloc'),coupe=$('coupe'),jauge=$('jauge'),mot=$('valeur');
+  let ici=100,cible=100,vitesse=0,avant=0,boucle=0;
+  function montrer(v){
+    coupe.style.transform=tailler(v);
+    bloc.classList.toggle('taille-en-cours',v<100);
+    mot.textContent=v<100?Math.round(v)+'\u00a0%':'Livré';
+  }
+  function suivre(t){
+    const dt=Math.min(.032,(t-avant)/1000||.016);avant=t;
+    vitesse+=(100*(cible-ici)-20*vitesse)*dt;ici+=vitesse*dt;
+    if(Math.abs(cible-ici)<.05&&Math.abs(vitesse)<.5){ici=cible;vitesse=0;boucle=0;montrer(ici);return}
+    montrer(ici);boucle=requestAnimationFrame(suivre);
+  }
+  function placer(v){
+    cible=v;jauge.setAttribute('aria-valuenow',v);
+    if(calme.matches||v<ici){cancelAnimationFrame(boucle);boucle=0;ici=v;vitesse=0;montrer(v);return}
+    if(!boucle){avant=performance.now();boucle=requestAnimationFrame(suivre)}
+  }
+  let envoi=0;
+  async function charger(valeurs){
+    const n=++envoi;
+    for(const v of valeurs){if(n!==envoi)return;placer(v);await attendre(v?460:600)}
+  }
+  $('rejouer-chargement').onclick=()=>charger([0,7,18,26,41,50,63,72,88,100]);
+
+  $('paliers').innerHTML=[0,25,50,75,100].map(v=>'<div class="c s3"><svg viewBox="0 0 1000 1000">'+(v<100?'<mask id="palier-'+v+'" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1020" height="1020"><use href="#plein"/><g clip-path="url(#dedans)"><circle class="coupe" r="588" fill="#000" style="transform:'+tailler(v)+'"/></g></mask><g class="brut" mask="url(#palier-'+v+')"><circle cx="500" cy="500" r="500"/></g>':'')+'<use href="#rond-L"/><use href="#rond-C"/><use href="#rond-B"/><use href="#cadre"/></svg><p class="n">'+v+'&nbsp;%</p></div>').join('');
+
+  /* 4. Le passage. Un disque arrive par le haut ; un joint noir, toujours de même largeur, le sépare de l’ancien écran. */
+  const scene=$('scene'),joint=$('joint'),bPassage=$('rejouer-passage');let de=$('ecran-insigne'),vers=$('ecran-plaque'),enRoute=false;
+  bPassage.onclick=async()=>{
+    if(enRoute)return;enRoute=true;
+    const L=scene.clientWidth,H=scene.clientHeight,fil=de.querySelector('.fil'),x=fil.getBoundingClientRect().left-scene.getBoundingClientRect().left+1;
+    vers.inert=false;
+    if(!calme.matches){
+      const j=Math.max(12,H*.026),y=-.35*H,r0=.35*H-j,r1=Math.hypot(Math.max(x,L-x),H-y)+2,o={duration:800,easing:COURBE,fill:'both'};
+      const rond=(r)=>'circle('+r+'px at '+x+'px '+y+'px)';
+      vers.classList.add('arrive');joint.style.visibility='visible';fil.style.background='var(--noir)';
+      const a=[vers.animate({clipPath:[rond(r0),rond(r1)]},o),joint.animate({clipPath:[rond(r0+j),rond(r1+j)]},o),fil.animate({transform:['none','scaleX('+j/2+')']},{duration:280,easing:COURBE,fill:'both'})];
+      await a[0].finished;a.forEach(k=>k.cancel());
+      vers.classList.remove('arrive');joint.style.visibility=fil.style.background='';
+    }
+    de.inert=true;[de,vers]=[vers,de];enRoute=false;
+    bPassage.textContent=de.id==='ecran-plaque'?'Revenir à l’insigne':'Passer à la plaque';
+  };
+
+  /* L’attente dort hors de l’écran ; le chargement se joue une fois, quand on y arrive. */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(l=>attente.classList.toggle('dort',!l[0].isIntersecting)).observe(attente);
+    if(!calme.matches){placer(50);const o=new IntersectionObserver(l=>{if(l[0].isIntersecting){o.disconnect();attendre(700).then(()=>envoi||charger([63,72,88,100]))}},{threshold:.6});o.observe(bloc)}
+  }
+})();
+</script>
+</body>
+</html>

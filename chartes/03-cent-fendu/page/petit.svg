@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-680 -640 1280 1280" fill="currentColor" role="img" aria-labelledby="titre-petit">
+<title id="titre-petit">Les cents billions</title>
+<path id="petit-dos" d="M-40 -640C-365.1 -540.6 -600 -370 -600 0C-600 370 -365.1 540.6 -40 640L-46 320C-176 320 -280 215 -280 0C-280 -215 -176 -320 -46 -320Z"/>
+<path id="petit-lame-haute" d="M40 -640C336.5 -549.4 465 -456.5 590 -240C429.9 -279.9 256 -320 46 -320Z"/>
+<path id="petit-lame-basse" d="M40 640L46 320C256 320 429.9 279.9 590 240C465 456.5 336.5 549.4 40 640Z"/>
+</svg>

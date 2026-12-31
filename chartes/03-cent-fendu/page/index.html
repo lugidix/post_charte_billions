@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : charte d’identité</title>
+<meta name="description" content="Charte d’identité des cents billions : logo, police, couleurs, images, animations, ton et supports. Un axe, deux moitiés, un vide de 6 px.">
+<meta name="theme-color" content="#1F6A57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-680 -640 1280 1280' fill='%231F6A57'%3E%3Cpath d='M-40 -640C-365.1 -540.6 -600 -370 -600 0C-600 370 -365.1 540.6 -40 640L-46 320C-176 320 -280 215 -280 0C-280 -215 -176 -320 -46 -320ZM40 -640C336.5 -549.4 465 -456.5 590 -240C429.9 -279.9 256 -320 46 -320ZM40 640L46 320C256 320 429.9 279.9 590 240C465 456.5 336.5 549.4 40 640Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2">
+<style>
+/* ---------- 1. Police : un fichier, deux axes. Secours calés sur sa largeur ---------- */
+@font-face{font-family:"Geologica";font-weight:100 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Secours Titre";font-weight:900;src:local("Segoe UI Black");size-adjust:102.4%;ascent-override:95.2%;descent-override:26.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Titre 2";font-weight:900;src:local("Arial Black");size-adjust:88.9%;ascent-override:109.7%;descent-override:30.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:100 500;src:local("Segoe UI");size-adjust:107.7%;ascent-override:90.5%;descent-override:25.5%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";font-weight:501 900;src:local("Segoe UI Semibold");size-adjust:108.2%;ascent-override:90.1%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte 2";src:local("Arial");size-adjust:106.5%;ascent-override:91.5%;descent-override:25.8%;line-gap-override:0%}
+
+/* ---------- 2. Jetons ---------- */
+@property --u{syntax:"<length>";inherits:true;initial-value:1px}
+:root{
+  --malachite:#1F6A57;--profonde:#0A2A23;--poudre:#E1ECE5;--joint:#C3D6CB;
+  --veine:#9CC7B3;--eclat:#2E896E;--socle:#144B3E;--strate:#65A68D;
+  --papier:#FFFFFF;--encre-noire:#000000; /* supports d’impression, hors palette */
+  --annonce:"Geologica","Secours Titre","Secours Titre 2",sans-serif;
+  --lecture:"Geologica","Secours Texte","Secours Texte 2",sans-serif;
+  --rapport:"Segoe UI",system-ui,sans-serif;
+  --t1:clamp(min(3.25rem,12.4vw),1rem + 7.9vw,10.5rem);
+  --t2:clamp(min(2.5rem,10.2vw),1.757rem + 3.05vw,5.25rem);
+  --t3:clamp(1.75rem,1.471rem + 1.143vw,2.75rem);
+  --chapeau:clamp(1.3125rem,1.196rem + .476vw,1.625rem);
+  --texte:1.0625rem;--petit:.875rem;
+  --trancher:cubic-bezier(.86,0,.07,1);
+  --vide:6px;--rang:96px;--axe:48px;
+  --pile-l:19vw;--cote-l:7.6vw;--pile-v:15.8vw;--cote-v:7vw; /* le logo tient toujours dans sa demi-page */
+  --biseau:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+}
+
+/* ---------- 3. Textes ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--axe) + var(--vide))}
+body{margin:0;background:var(--joint);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture);font-variation-settings:"SHRP" 0;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.t1,.t2,.t3,.nom,.gros{margin:0;font-family:var(--annonce);font-weight:900;font-variation-settings:"SHRP" 100;text-transform:uppercase;text-align:center;text-wrap:balance}
+.t1{font-size:var(--t1);line-height:.92;letter-spacing:-.01em}
+.t1.accents{line-height:1.08}
+.t2{font-size:var(--t2);line-height:1.08;letter-spacing:-.005em}
+.t3{font-size:var(--t3);line-height:1.12}
+.chapeau{margin:0;font-weight:350;font-size:var(--chapeau);line-height:1.35;text-align:center;text-wrap:balance}
+.texte{margin:0;max-width:20.5em;text-wrap:pretty}
+.court{margin:0;max-width:24em;text-align:center;text-wrap:balance}
+.petit{margin:0;font-size:var(--petit);line-height:1.4;font-weight:560;letter-spacing:.01em}
+.chiffre{font-family:var(--annonce);font-weight:700;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums lining-nums}
+.nom{position:relative;left:-.03em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.pendant{position:absolute}
+b,strong{font-weight:560}
+ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0;min-width:0}
+ul,ol{list-style:none}
+
+/* ---------- 4. Composition : un axe, deux moitiés, un vide de 6 px, des rangs de 96 px ---------- */
+svg{display:block;fill:currentColor}
+main,.chapitre,.pile{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--vide)}
+.clair{background:var(--malachite)} /* entre deux blocs clairs, le vide passe en Malachite */
+.deux,.quatre{display:grid;gap:var(--vide)}
+.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bloc{--n:3;--nm:initial;position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:14px;margin:0;padding:24px;min-height:calc(var(--n)*var(--rang));overflow:hidden}
+.m{background:var(--malachite);color:var(--poudre)}
+.p{background:var(--profonde);color:var(--poudre)}
+.c{background:var(--poudre);color:var(--profonde)}
+.j{background:var(--joint);color:var(--profonde)}
+.v{background:var(--veine);color:var(--profonde)}
+.fp{fill:var(--profonde)}.fm{fill:var(--malachite)}.fv{fill:var(--veine)}.fj{fill:var(--joint)}.fc{fill:var(--poudre)}
+.image{width:100%;height:auto;background:var(--joint)}
+.picto{width:72px;height:72px;flex:none}
+.picto.mini{width:26px;height:26px}
+.haut{align-content:start;padding-block:72px}
+.entier{white-space:nowrap}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:6px solid transparent} /* le bloc s’inverse au clavier ; ce contour ne paraît qu’en contraste forcé */
+
+/* L’emblème et le nom, accord de police.md */
+.dessous{--h:240px;display:grid;justify-items:center}
+.dessous svg{width:var(--h);height:var(--h)}
+.dessous .nom{font-size:calc(var(--h)*.2223);margin-top:calc(var(--h)*.1875 - .147em)}
+.cote{--h:96px;display:flex;align-items:center;justify-content:center;gap:calc(var(--h)*.1906)}
+.cote svg{width:var(--h);height:var(--h);flex:none}
+.cote .nom{left:0;font-size:calc(var(--h)*.4445)}
+.immense{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+/* Trois volumes : le titre crie, le bloc parle, la note murmure */
+.note{--n:1.25;gap:4px}
+.note .t3{font-family:var(--lecture);font-weight:560;font-size:var(--chapeau);line-height:1.35;font-variation-settings:"SHRP" 0;text-transform:none}
+/* Le silence : un seul signe, plus grand que la page, aucun mot. La fente reste sur l’axe */
+.silence{position:relative;height:74vw;overflow:hidden}
+.silence .immense{width:124vw;height:124vw}
+.source{display:inline-grid;place-items:center;min-height:44px;padding:4px 20px;background:var(--malachite);color:var(--poudre);font-weight:560;text-decoration:none;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.source:hover,.source:focus-visible{background:var(--poudre);color:var(--profonde)}
+
+/* Boutons et liens en bloc : la couleur change en 160 ms, rien d’autre */
+.bouton,.commandes button,.code{appearance:none;border:0;border-radius:0;margin:0;cursor:pointer;text-decoration:none;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.bouton{display:inline-grid;place-items:center;min-height:72px;padding:0 44px;background:var(--profonde);color:var(--poudre);font:560 var(--texte)/1.2 var(--lecture);text-align:center;clip-path:var(--biseau)}
+.bouton:hover,.bouton:focus-visible{background:var(--poudre);color:var(--profonde)}
+.c .bouton:hover,.c .bouton:focus-visible{background:var(--malachite);color:var(--poudre)}
+.p .bouton{background:var(--poudre);color:var(--profonde)}
+.p .bouton:hover,.p .bouton:focus-visible{background:var(--malachite);color:var(--poudre)}
+.saut{position:fixed;left:50%;top:0;z-index:9;transform:translate(-50%,-110%)}
+.saut:focus{transform:translate(-50%,0)}
+
+/* ---------- 5. Barre d’axe : le chapitre lu au centre, ses voisins de chaque côté ---------- */
+.axe{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;height:var(--axe);background:var(--profonde);color:var(--poudre);box-shadow:0 var(--vide) 0 var(--joint);margin-bottom:var(--vide)}
+.axe a{display:flex;align-items:center;gap:10px;min-width:0;padding:0 24px;color:inherit;text-decoration:none;font-weight:560;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.axe a:last-child{justify-content:flex-end}
+.axe a:hover,.axe a:focus-visible{background:var(--poudre);color:var(--profonde)}
+.axe svg{width:24px;height:24px}
+
+/* ---------- 6. Ouverture ---------- */
+.ouverture{position:relative;height:clamp(560px,100svh - 150px,960px);overflow:hidden;container-type:size;display:grid;place-content:center;justify-items:center;background:var(--malachite);color:var(--poudre)}
+.ouverture .embleme{width:min(46cqh,62cqw);height:min(46cqh,62cqw);overflow:visible}
+.ouverture .nom{font-size:min(9cqw,20cqh);margin-top:calc(8cqh - .147em)}
+.recul{transform-origin:0 -470px}
+.porte,.mot{display:block}.porte{overflow:hidden}
+#ouverture{padding-bottom:var(--vide)}
+.seuil a{min-height:144px;color:var(--poudre);text-decoration:none;align-content:center;gap:4px;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.seuil a:hover,.seuil a:focus-visible{background:var(--poudre);color:var(--profonde)}
+.sorties a{min-height:var(--rang);font-weight:560}
+
+/* ---------- 7. Sommaire : les verbes se touchent presque sur l’axe ---------- */
+.rangs{display:grid;grid-template:repeat(6,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column}
+.rangs a{display:block;padding-bottom:var(--vide);color:inherit;text-decoration:none} /* le vide appartient au lien : aucun survol perdu */
+.rangs li:nth-child(-n+6) a{padding-right:3px}.rangs li:nth-child(n+7) a{padding-left:3px}
+.rangs a>span{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:24px;align-content:center;height:var(--rang);padding:0 32px;background:var(--profonde);color:var(--poudre);transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.rangs li:nth-child(n+7) a>span{grid-template-columns:auto 1fr}
+.rangs li:nth-child(n+7) .quoi{text-align:right;order:2}
+.rangs a:hover>span{background:var(--malachite)}
+.rangs a:focus-visible>span{background:var(--poudre);color:var(--profonde)}
+.rangs li:last-child a,.rangs li:nth-child(6) a{padding-bottom:0}
+
+/* ---------- 8. Tête de chapitre : le mot est scié sur l’axe ---------- */
+.verbe{position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(4*var(--rang));overflow:hidden}
+.verbe::after{content:"";position:absolute;inset:0 auto 0 calc(50% - 3px);width:var(--vide);background:var(--joint)}
+.volet{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+/* ---------- 9. Tables sur l’axe : à gauche la question, à droite la réponse ---------- */
+.table{display:grid;gap:18px;width:100%}
+.table>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:baseline}
+.table dt{text-align:right}.table dd{text-align:left}
+.table .t3{text-align:inherit}
+
+/* ---------- 10. Figures du logo ---------- */
+.mesure{position:absolute;inset:0;width:100%;height:100%}
+.mesure text{font:560 60px var(--lecture);text-anchor:middle;fill:var(--profonde)}
+.alignement{width:100%;position:relative;display:grid;place-items:center}
+.alignement::before{content:"";position:absolute;inset:calc(50% - var(--h)*.15625) -24px;background:var(--joint)}
+.alignement .cote{position:relative}
+#construction .bloc{min-height:43vw} /* proportions de la figure : l’emblème n’est jamais rogné */
+.accord .dessous{--h:min(136px,9.4vw)}
+/* Zone vide : quatre carrés de 8 modules, posés entre le logo et le bord. Aucun cadre ne touche les lettres */
+.libre{display:grid;place-items:center;position:relative;background:var(--joint);color:var(--profonde);padding:calc(var(--h)*.25)}
+.libre .dessous .nom{margin-bottom:-.147em} /* le vide se mesure depuis les lettres, pas depuis la ligne */
+.libre .cote svg{margin-left:calc(var(--h)*-.0625)} /* et depuis le dos du C, pas depuis son carré */
+.libre .petit{position:absolute;display:grid;place-items:center;width:calc(var(--h)*.25);height:calc(var(--h)*.25);background:var(--veine);line-height:1}
+.libre .petit:nth-of-type(1){top:0}.libre .petit:nth-of-type(2){bottom:0}
+.libre .petit:nth-of-type(3){left:0}.libre .petit:nth-of-type(4){right:0}
+#vide .bloc:last-child .petit{font-size:0} /* carré trop étroit pour son étiquette : le voisin la porte */
+.faute{padding:28px 16px 22px;align-content:space-between}
+.faute svg:not(.picto){width:148px;height:148px;margin:auto}
+.faute p,.etat{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-weight:560;line-height:1.25;text-align:left}
+.reel{display:flex;align-items:flex-end;justify-content:center;gap:28px;min-height:128px}
+.reel>*{flex:none}
+</style>
+<style>
+/* ---------- 11. Comprendre, écrire, colorer, tailler ---------- */
+.nombre{gap:40px;padding-inline:0}
+.nombre .chiffre{font-size:8.76vw;line-height:1;white-space:nowrap;margin:0}
+.nombre .chiffre i{font-style:normal}
+.nombre .court{padding:0 24px}
+
+.coupe .bloc{min-height:0;height:53.333vw;padding:0}
+.lettre{position:absolute;font-family:var(--annonce);font-weight:900;font-size:62vw;line-height:1;top:50%;transform:translateY(-50%);user-select:none}
+.coupe .g .lettre{left:calc(100% - .323em);font-variation-settings:"SHRP" 0}
+.coupe .d .lettre{left:-.323em;font-variation-settings:"SHRP" 100}
+.doux{font-variation-settings:"SHRP" 0}
+.echelle{gap:30px}
+#graisses .bloc,#dire>.quatre .bloc{align-content:start;padding-top:80px} /* titres voisins à la même hauteur */
+.cran{width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:baseline}
+.cran>*{line-height:1;text-align:left;max-width:none}.cran>:first-child{text-align:right}
+.cran>:last-child{text-transform:none}.cran i{font-style:normal}
+.graisse{font-size:var(--t2);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.douze{display:grid;grid-template-columns:repeat(12,1fr);background:var(--profonde);color:var(--poudre)}
+.douze span{display:grid;place-items:center;height:144px;font-size:56px;line-height:1}
+
+.dosage{display:flex;height:calc(4*var(--rang))}
+.dosage i{display:grid;place-items:center;font-style:normal;color:var(--poudre);min-width:0}
+.dosage .chiffre{font-weight:700}
+.ton{display:grid;grid-template-rows:1fr auto;gap:var(--vide)}
+.code{min-height:56px;padding:0 20px;background:transparent;color:inherit;font-family:var(--annonce);font-weight:700;font-size:var(--t3);line-height:1;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums lining-nums;clip-path:var(--biseau)}
+.m>.code:hover,.m>.code:focus-visible,.p>.code:hover,.p>.code:focus-visible,.bloc[style*="eclat"]>.code:hover,.bloc[style*="eclat"]>.code:focus-visible,.bloc[style*="socle"]>.code:hover,.bloc[style*="socle"]>.code:focus-visible{background:var(--poudre);color:var(--profonde)}
+.c>.code:hover,.c>.code:focus-visible,.j>.code:hover,.j>.code:focus-visible,.v>.code:hover,.v>.code:focus-visible,.bloc[style*="strate"]>.code:hover,.bloc[style*="strate"]>.code:focus-visible{background:var(--profonde);color:var(--poudre)}
+.fiche{--n:1.5;gap:4px;text-align:center}.fiche p{margin:0}
+.fiche b{font-family:var(--lecture);font-variation-settings:"SHRP" 0}
+.essai{--n:2.5;gap:10px;padding:24px 12px}
+.essai .chiffre{font-size:26px;line-height:1.1}
+.legende{--n:1;text-align:center;text-wrap:balance}.legende{display:block;align-content:center}
+.legende b{margin-right:.5em}
+
+.trame{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--vide)}
+.trame span{display:grid;place-items:center;height:var(--rang);background:var(--profonde);color:var(--poudre);font:700 26px/1 var(--annonce);font-variation-settings:"SHRP" 100}
+.forme{align-content:center}.forme>i,.forme>svg{align-self:center;margin-bottom:auto}
+.forme{grid-template-rows:140px auto auto;padding-block:48px;align-content:start}
+.forme>i,.forme>svg{margin:0}
+.facette{--n:2.5}
+.puces{display:grid;gap:14px;max-width:20.5em}
+.puces li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+.picto.grand{width:96px;height:96px}
+
+/* ---------- 12. Animations, reprises d’animations.html ---------- */
+.scene{position:relative;height:calc(7*var(--rang));overflow:hidden;container-type:size;background:var(--malachite);color:var(--poudre)}
+.scenes .scene{height:calc(6*var(--rang))}
+.ecran{position:absolute;inset:0;display:grid;place-items:center;align-content:center;background:var(--malachite);color:var(--poudre)}
+.ecran.sombre{background:var(--profonde)}
+.ecran.clair-ecran{background:var(--poudre);color:var(--malachite)}
+.scene .t1{font-size:clamp(52px,min(1rem + 7.9vw,17cqh),168px)}
+#scene-entree .embleme{width:min(46cqh,62cqw);height:min(46cqh,62cqw);overflow:visible}
+#scene-entree .nom{font-size:min(9cqw,20cqh);margin-top:calc(8cqh - .147em)}
+.signe .embleme{width:min(130cqh,100cqw);height:min(130cqh,100cqw)}
+.fond-volet,.matiere{position:absolute;pointer-events:none}
+.fond-volet{inset:-2px}.matiere{inset:0}.matiere>.ecran{background:none}
+#signe-attente{width:min(50cqh,70cqw);height:min(50cqh,70cqw)}
+#texte-attente{margin-top:32px;color:var(--profonde)}
+.jauge{--h:min(56cqh,66cqw);position:relative;width:var(--h);height:var(--h)}
+.jauge .embleme{width:100%;height:100%}
+.compte{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px}
+.compte .chiffre{font-size:calc(var(--h)*.13);line-height:1}
+#scene-chargement .nom{font-size:min(7.6cqw,12.4cqh);margin-top:calc(9cqh - .147em)}
+.ouvert{gap:24px}
+.commandes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vide)}
+.commandes button{min-height:var(--rang);padding:0 24px;background:var(--profonde);color:var(--poudre);font:560 var(--texte)/1.2 var(--lecture)}
+.commandes button:first-child{clip-path:var(--biseau)}
+.commandes button:last-child{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.commandes:has([hidden]){grid-template-columns:1fr}
+.commandes button:hover,.commandes button:focus-visible{background:var(--poudre);color:var(--profonde)}
+.graphe{width:min(320px,72vw);height:auto;color:var(--veine)}
+
+/* ---------- 13. Dire ---------- */
+.duo .bloc{--n:2;margin:0;gap:10px;align-content:start;padding-top:44px;text-align:center}
+.duo .bloc.p{color:var(--veine)}
+.duo .chapeau{max-width:19em}
+.lettre-courriel{--n:5;--nm:4;padding:56px 24px}
+.lettre-courriel p{margin:0 0 14px}
+
+/* ---------- 14. Supports : 1 u = 1 px ou 1 mm du vrai support ---------- */
+.format{position:relative;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:var(--r);background:var(--joint)}
+.toile{--u:calc(100cqw/var(--l));position:absolute;inset:0;overflow:hidden;font-variation-settings:"SHRP" 0}
+.toile p{margin:0}
+.z{font-size:calc(var(--u)*var(--s))}
+.gros{line-height:1.08;letter-spacing:-.01em}
+.dit{text-align:center;line-height:1.35}
+.centre{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.plein{position:absolute;inset:0 0 auto;width:100%}
+.socle-texte{position:absolute;inset:calc(var(--u)*900) 0 0;display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*52)}
+.story{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*90)}
+.mur{display:grid;grid-template-columns:440fr 388fr 440fr;gap:var(--vide)}
+.carres{display:grid;gap:var(--vide);align-content:space-between}
+
+/* Page de site */
+.fond-page{display:grid;place-items:center;padding:var(--rang) 24px}
+.page{width:min(1280px,83.333vw);aspect-ratio:auto;height:auto;container-type:inline-size}
+.page .toile{position:relative;inset:auto;display:grid;gap:calc(var(--u)*6);background:var(--joint);font-size:calc(var(--u)*17);line-height:1.5}
+.s-barre,.s-pied{height:calc(var(--u)*96);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 calc(var(--u)*48);font-weight:560}
+.s-barre>:last-child,.s-pied>:last-child{text-align:right}
+.s-pied svg{width:calc(var(--u)*32);height:calc(var(--u)*32)}
+.s-tete{position:relative;height:calc(var(--u)*768);overflow:hidden}
+.s-bouton{display:grid;place-items:center;height:calc(var(--u)*72);padding:0 calc(var(--u)*44);background:var(--profonde);color:var(--poudre);font-weight:560;clip-path:polygon(calc(var(--u)*20) 0,100% 0,100% calc(100% - var(--u)*20),calc(100% - var(--u)*20) 100%,0 100%,0 calc(var(--u)*20))}
+.s-deux,.s-quatre{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*6)}
+.s-quatre{grid-template-columns:repeat(4,1fr)}
+.s-deux>div,.s-quatre>div{height:calc(var(--u)*var(--t));display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*8);text-align:center}
+.s-quatre svg{width:calc(var(--u)*72);height:calc(var(--u)*72);margin-bottom:calc(var(--u)*14)}
+.s-image{width:100%;height:calc(var(--u)*576)}
+.s-forme{height:calc(var(--u)*576);display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*48)}
+.s-champs{width:100%;display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.s-champs>div{width:calc(var(--u)*480);display:grid;gap:calc(var(--u)*10);font-size:calc(var(--u)*17);font-weight:560}
+.s-champs i,.t-champ i{display:grid;align-items:center;height:calc(var(--u)*72);padding:0 calc(var(--u)*24);background:var(--poudre);color:var(--malachite);font-style:normal;font-weight:350;font-size:calc(var(--u)*17)}
+.tel{width:min(390px,100%)}
+.tel .toile{display:grid;grid-template-rows:calc(var(--u)*72) 1fr;grid-auto-rows:calc(var(--u)*120);gap:calc(var(--u)*6);font-size:calc(var(--u)*17);line-height:1.5}
+.t-barre{display:flex;justify-content:space-between;align-items:center;padding:0 calc(var(--u)*24);font-weight:560}
+.t-tete{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*40)}
+.t-bloc{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*4)}
+.t-champ{width:calc(100% - var(--u)*48);display:grid;gap:calc(var(--u)*8);font-size:calc(var(--u)*16);font-weight:560}
+.t-champ i{background:var(--malachite);color:var(--poudre);height:calc(var(--u)*64)}
+
+/* Formulaire réel */
+form{width:100%;max-width:1080px;display:grid;gap:40px;justify-items:center}
+form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-align:center}
+.choix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--vide)}
+.choix label{position:relative;display:block;cursor:pointer}
+.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choix span{display:grid;justify-items:center;align-content:center;gap:16px;min-height:192px;padding:16px 8px;background:var(--profonde);color:var(--poudre);font-weight:560;text-align:center;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.choix label:hover span{color:var(--veine)}
+.choix input:checked+span{background:var(--poudre);color:var(--profonde)}
+.choix input:focus-visible+span{outline:6px solid var(--veine);outline-offset:-6px}
+.champs{width:100%}
+.champ{display:grid;gap:12px;align-content:start}
+.champ input{appearance:none;width:100%;height:72px;margin:0;border:0;border-radius:0;padding:0 24px;background:var(--poudre);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture)}
+.champ input::placeholder{color:var(--malachite);opacity:1}
+.champ input:focus{outline:6px solid var(--profonde);outline-offset:0}
+.champ input:autofill{box-shadow:inset 0 0 0 99px var(--poudre);-webkit-text-fill-color:var(--profonde)}
+.champ .etat{justify-content:flex-start}
+#retour:empty{display:none}
+
+/* Rapport Power BI : police du logiciel, écran 1280 × 720 */
+.rapport{aspect-ratio:16/9}
+.rapport .toile{display:grid;grid-template-rows:calc(var(--u)*66) calc(var(--u)*126) calc(var(--u)*288) 1fr;gap:calc(var(--u)*6);background:var(--malachite);font:400 calc(var(--u)*14)/1.3 var(--rapport)}
+.rapport b,.rapport th{font-weight:600}
+.r-tete{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 calc(var(--u)*24);background:var(--profonde);color:var(--poudre)}
+.r-tete p{display:flex;align-items:center;gap:calc(var(--u)*14);font-weight:600;font-size:calc(var(--u)*24)}
+.r-tete svg{width:calc(var(--u)*32);height:calc(var(--u)*32)}
+.r-tete>:last-child{text-align:right}
+.r-cles{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*6);background:var(--joint);box-shadow:0 calc(var(--u)*-6) 0 var(--joint),0 calc(var(--u)*6) 0 var(--joint)} /* vide clair entre foncés */
+.r-cles div{display:grid;justify-items:center;align-content:center}
+.r-cles b{font-size:calc(var(--u)*48);line-height:1.1}
+.r-mois,.r-parts,.r-table{background:var(--poudre);color:var(--profonde)}
+.r-mois{display:grid;grid-template-rows:auto 1fr;padding:calc(var(--u)*16) calc(var(--u)*24) calc(var(--u)*12)}
+.r-mois>p,.r-parts>p{font-weight:600;text-align:center;text-wrap:balance}
+.r-mois>div{display:grid;grid-template-columns:repeat(12,1fr);gap:calc(var(--u)*6);align-items:end}
+.r-mois span{display:grid;justify-items:center;gap:calc(var(--u)*6)}
+.r-mois i{display:grid;justify-items:center;width:100%;height:calc(var(--u)*var(--v)*5.4);padding-top:calc(var(--u)*6);background:var(--malachite);color:var(--poudre);font-style:normal;font-weight:600;font-size:calc(var(--u)*18)}
+.r-mois .max{background:var(--profonde)}
+.r-bas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*6)}
+.r-parts{display:grid;grid-template-rows:auto 1fr;gap:calc(var(--u)*12);padding:calc(var(--u)*16) calc(var(--u)*24) calc(var(--u)*24)}
+.r-parts>div{display:flex;gap:calc(var(--u)*6)}
+.r-parts span{display:grid;align-content:center;justify-items:center;min-width:0}
+.r-parts b{font-size:calc(var(--u)*30);line-height:1.2}
+.r-table{border-collapse:collapse;width:100%;height:100%;font-variant-numeric:tabular-nums}
+.r-table thead th{height:calc(var(--u)*44)}
+.r-table th,.r-table td{padding:0 calc(var(--u)*24);text-align:right;font-size:calc(var(--u)*15)}
+.r-table th:first-child{text-align:left}
+.r-table tbody th{font-weight:400}
+.r-table thead th{background:var(--veine)}
+.r-table tbody tr:nth-child(odd){background:var(--joint)} /* la dernière ligne reste claire : elle ne se confond pas avec le vide */
+
+/* Carte : 85 × 55 mm */
+.carte{width:min(510px,100% - 8px)}.tranche{display:block;width:min(510px,100% - 8px);height:14px}
+.verso{display:grid;align-content:center;gap:calc(var(--u)*5)}
+.v-axe{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*5);font-size:calc(var(--u)*2.75);line-height:1.5}
+.v-axe p:first-child{text-align:right}
+
+/* Devis : A4, en millimètres. Sur téléphone, la feuille s’allonge pour rester lisible */
+.devis{width:min(794px,100%)}
+.devis .toile{display:grid;grid-template-rows:auto auto 1fr auto auto auto auto;gap:calc(var(--u)*1.6);background:var(--papier);color:var(--profonde);font-size:calc(var(--u)*3.7);line-height:1.45}
+.d-tete{height:calc(var(--u)*46);display:grid;place-items:center}
+.d-deux{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*1.6)}
+.d-deux>div{padding:calc(var(--u)*6) calc(var(--u)*12)}
+.d-lignes{display:grid;align-content:space-evenly}
+.d-ligne{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 calc(var(--u)*12)}
+.d-ligne b{display:block}
+.d-ligne>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.d-entete{font-weight:560;color:var(--malachite)}
+.d-total{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.d-total>div{min-height:calc(var(--u)*32);display:grid;align-content:center;gap:calc(var(--u)*1.5);padding:0 calc(var(--u)*12)}
+.d-total .j p{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.d-total .p{text-align:center}.d-total .gros{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.d-signer{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.d-signer>div{height:calc(var(--u)*34);padding:calc(var(--u)*4) calc(var(--u)*12)}
+.devis .d-pied{padding:calc(var(--u)*3) calc(var(--u)*12) calc(var(--u)*5);text-align:center}
+
+/* Présentation */
+.e-deux{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*18)}
+.e-deux>div,.e-plan>div:first-child,.e-semaines>div{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*36)}
+.e-plan{display:grid;grid-template-rows:2fr 3fr;gap:calc(var(--u)*18)}
+.e-semaines{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*18)}
+.e-semaines p{font-size:calc(var(--u)*54)}.e-semaines b{line-height:1}
+
+/* ---------- 15. Retenir ---------- */
+.regles .bloc{--n:1.5;gap:4px}
+.fichiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fichiers a{display:block;padding:0 0 var(--vide);color:inherit;text-decoration:none}
+.fichiers li:not(:nth-child(3n+1)) a{padding-left:var(--vide)}
+.fichiers li:nth-child(n+4) a{padding-bottom:0}
+.fichiers span{display:grid;place-items:center;height:var(--rang);padding:0 8px;background:var(--poudre);color:var(--malachite);font-weight:560;text-align:center;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.fichiers a:hover span,.fichiers a:focus-visible span{background:var(--profonde);color:var(--poudre)}
+.fichiers b{font-weight:inherit}
+.m-seul{display:none}
+
+/* ---------- 15 bis. Tablette et A4 : deux moitiés plus étroites ---------- */
+@media (min-width:821px) and (max-width:1240px){
+  #taille .quatre{grid-template-columns:repeat(2,minmax(0,1fr))}#taille .taille{--n:2.5}
+}
+@media (min-width:821px) and (max-width:1080px){
+  .rangs a>span,.rangs li:nth-child(n+7) a>span{grid-template-columns:1fr;justify-items:end;row-gap:2px}
+  .rangs li:nth-child(n+7) a>span{justify-items:start}
+  .rangs .quoi,.rangs li:nth-child(n+7) .quoi{order:2;text-align:inherit}
+}
+
+/* ---------- 16. Téléphone : l’axe se couche, le haut répond au bas ---------- */
+@media (max-width:820px){
+  :root{--pile-l:38vw;--cote-l:14vw;--pile-v:34vw;--cote-v:12.4vw}
+  .m-seul{display:inline}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  .quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bloc{min-height:calc(var(--nm,var(--n))*var(--rang));padding:32px 20px}
+  .haut{min-height:0;padding-block:52px} /* empilés, les textes n’ont plus de voisin à égaler */
+  .axe a{padding:0 14px;font-size:15px}.axe #ici span{display:none}
+  .ouverture{height:clamp(480px,100svh - 200px,680px)}
+  .ouverture .nom,#scene-entree .nom{font-size:16.4cqw;line-height:.92;margin-top:44px}
+  .seuil a{min-height:96px}
+  .rangs{grid-template:none/minmax(0,1fr);grid-auto-flow:row}
+  .rangs li a,.rangs li:nth-child(6) a{padding:0 0 var(--vide)!important}.rangs li:last-child a{padding-bottom:0!important}
+  .rangs a>span,.rangs li:nth-child(n+7) a>span{grid-template-columns:1fr;justify-items:center;padding:0 16px;row-gap:2px}
+  .rangs .quoi,.rangs li:nth-child(n+7) .quoi{order:2;text-align:center}
+  .verbe{min-height:calc(2.5*var(--rang))}
+  /* L’axe est couché : le haut répond au bas, la page coupe le signe à droite */
+  .silence{height:130vw}.silence .immense{left:-16vw;width:190vw;height:190vw;transform:translateY(-50%)}
+  .note{--n:1.25}.regles .bloc{--n:1.25;padding-block:20px}
+  .mesure text{font-size:76px}
+  .table>div{column-gap:22px}
+  .nombre{gap:32px}.nombre .chiffre{font-size:45vw;line-height:.84}.nombre .chiffre span{display:block}.nombre .chiffre i{display:none}
+  .coupe{gap:var(--vide)}.coupe .bloc{height:86vw}
+  .lettre{font-size:128vw;left:50%!important}
+  .coupe .g .lettre{top:100%;transform:translate(-50%,-50%)}.coupe .d .lettre{top:0;transform:translate(-50%,-50%)}
+  .cran{grid-template-columns:1fr;row-gap:6px}.cran>*,.cran>:first-child{text-align:center}
+  .douze{grid-template-columns:repeat(6,1fr);row-gap:var(--vide);background:none}.douze span{background:var(--profonde);height:88px;font-size:36px}
+  .dosage{flex-direction:column;height:calc(7*var(--rang))}
+  #construction .bloc{min-height:240px}#construction .bloc:first-child{min-height:86vw}
+  .accord .dessous{--h:min(76px,19.5vw)}
+  .accord .bloc{--nm:2.5;padding-inline:8px}
+  .faute{--nm:2.5;padding:24px 10px 20px}.faute svg:not(.picto){width:116px;height:116px}
+  .faute p,.etat{gap:9px;font-size:15px}
+  .taille:nth-child(-n+2){grid-column:span 2}.taille .reel{gap:14px} /* tailles réelles : le nom garde sa ligne */
+  #vide .bloc:last-child .petit{display:none}
+  #graisses .bloc,#dire>.quatre .bloc{--nm:2.5;padding-top:52px}
+  #tons .fiche{padding-inline:6px}#tons .fiche .chiffre{font-size:15px}
+  .perdre>:nth-child(3){order:1}
+  .fichiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fichiers li a{padding:0 0 var(--vide)!important}.fichiers li:nth-child(even) a{padding-left:var(--vide)!important}.fichiers li:nth-child(n+5) a{padding-bottom:0!important}
+  .essai .petit{text-align:center}.essai .chiffre{font-size:24px}
+  .forme{padding-inline:12px}
+  .scene{height:calc(5*var(--rang))}.scenes .scene{height:calc(5*var(--rang))}
+  .commandes button{min-height:72px;padding:0 14px}
+  .commandes{grid-template-columns:minmax(0,1fr)}.scenes .commandes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .graphe{width:200px}
+  .duo{gap:0}.duo .bloc{--nm:1.5;padding-top:28px;padding-bottom:28px;align-content:center}
+  #phrases>.deux:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #phrases>.deux:first-child .t2{font-size:var(--t3)}
+  .mur{grid-template-columns:minmax(0,1fr)}
+  #page-bureau,.page-note{display:none}
+  .fond-page{padding:56px 24px}
+  .choix{grid-template-columns:repeat(2,minmax(0,1fr))}.choix span{min-height:144px}
+  .champs{gap:28px}
+  .devis{aspect-ratio:auto;container-type:normal}
+  .devis .toile{--u:2px;position:relative;inset:auto;gap:0;font-size:15px}
+  .d-tete{height:104px}.d-deux>div,.d-ligne,.devis .d-pied,.d-total>div,.d-signer>div{padding-inline:16px}
+  .d-deux>div{padding-block:20px}.d-ligne{padding-block:11px}.d-total{gap:0}.d-total>div{padding-block:18px}
+  .d-total,.d-signer{grid-template-columns:minmax(0,1fr)}.d-total .gros{font-size:30px}
+  .d-signer{gap:6px}.d-signer>div{height:88px;padding-block:14px}.devis .d-pied{padding-block:18px}
+  .fond-page:has(.devis){padding-inline:12px}
+  /* Maquettes réduites : le texte garde 14 px au moins */
+  .v-axe{font-size:calc(var(--u)*3.6)}
+  .ecrans .dit{font-size:calc(var(--u)*72)!important}.e-semaines p{font-size:calc(var(--u)*70)}
+  /* Rapport : disposition pour téléphone, une colonne */
+  .rapport{aspect-ratio:auto;container-type:normal}
+  .rapport .toile{--u:1px;position:relative;inset:auto;grid-template-rows:none;font-size:15px}
+  .r-tete{grid-template-columns:1fr;justify-items:center;gap:4px;padding:20px}.r-tete p{order:-1;font-size:21px}
+  .r-cles{grid-template-columns:1fr 1fr}.r-cles div{height:112px}.r-cles b{font-size:38px}
+  .r-mois{padding:22px 14px}.r-mois>div{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:14px}
+  .r-mois span{grid-template-columns:52px 1fr;align-items:center;justify-items:start}.r-mois i{order:2;height:34px;width:calc(var(--v)/36*100%);padding:0 10px 0 0;justify-items:end;align-items:center;font-size:15px}
+  .r-bas{grid-template-columns:minmax(0,1fr)}.r-parts{padding:22px 14px}
+  .r-parts>div{flex-direction:column}.r-parts span{flex:none!important;height:64px;grid-template-columns:52px 1fr;justify-items:start;align-items:center;padding:0 16px}.r-parts b{font-size:24px}
+  .r-table th,.r-table td{padding:14px 10px;font-size:14px}.r-table th:first-child{padding-left:14px}
+}
+@media (max-width:360px){:root{--t2:10.2vw}#scene-transition .t1{font-size:14.4cqw}#phrases .t2{padding-inline:8px}.jauge{--h:78cqw}.axe a{font-size:14px;padding:0 10px}.commandes button,.fichiers span{font-size:15px}}
+
+/* ---------- 17. Mouvement réduit, impression ---------- */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4 landscape;margin:0}
+@media print{
+  :root{--rang:80px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important;animation:none!important}
+  body{background:none}
+  .axe,.saut,.commandes,.volet,#controles,#copie,#theme-copie{display:none!important}
+  main,.chapitre,.pile{display:block}
+  main>*+*,.chapitre>*+*,.pile>*+*{margin-top:6px}
+  .chapitre{break-before:page}
+  .bloc,.verbe,.image,.scene,.format:not(.page),.deux:not(.scenes),.quatre,.dosage,.douze,.mur,.trame,.rangs{break-inside:avoid}
+  .verbe,.t2,.legende{break-after:avoid}
+  .scenes .bloc{min-height:200px}
+  .ouverture{height:560px}.silence{height:720px;break-inside:avoid}
+  .page{width:640px}.devis{width:520px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- Les trois tracés de logo.svg, sans aucune retouche -->
+<path id="dos" d="M-12 -640C-324 -532.6 -560 -355 -560 0C-560 355 -324 532.6 -12 640L-70 320C-174.7 312.7 -240 205 -240 0C-240 -205 -174.7 -312.7 -70 -320Z"/>
+<path id="lame-haute" d="M12 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320Z"/>
+<path id="lame-basse" d="M12 640L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 12 640Z"/>
+<symbol id="embleme" viewBox="-640 -640 1280 1280"><use href="#dos"/><use href="#lame-haute"/><use href="#lame-basse"/></symbol>
+<!-- petit.svg, sous 48 px -->
+<symbol id="petit" viewBox="-680 -640 1280 1280"><path d="M-40 -640C-365.1 -540.6 -600 -370 -600 0C-600 370 -365.1 540.6 -40 640L-46 320C-176 320 -280 215 -280 0C-280 -215 -176 -320 -46 -320ZM40 -640C336.5 -549.4 465 -456.5 590 -240C429.9 -279.9 256 -320 46 -320ZM40 640L46 320C256 320 429.9 279.9 590 240C465 456.5 336.5 549.4 40 640Z"/></symbol>
+<clipPath id="cote-gauche"><path d="M-700 -700H2V700H-700Z"/></clipPath>
+<clipPath id="cote-droit"><path d="M700 -700H-2V700H700Z"/></clipPath>
+
+<!-- Pictogrammes : 96 de côté, masses pleines, vides de 6, coupes à 45° -->
+<symbol id="i-site" viewBox="0 0 96 96"><path d="M22 14H88V30H8V28ZM8 36H45V82H8ZM51 36H88V68L74 82H51Z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 96 96"><path d="M45 8V86H10V43ZM51 8L86 43V86H51Z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 96 96"><path d="M8 70L24 54V86H8ZM30 56L46 40V86H30ZM52 42L68 26V86H52ZM74 28L88 14V86H74Z"/></symbol>
+<symbol id="i-visuel" viewBox="0 0 96 96"><path d="M10 10H78L10 78ZM86 18V86H18Z"/></symbol>
+<symbol id="i-ecrire" viewBox="0 0 96 96"><path d="M24 14H88V56L74 70H48L30 88V70H8V30Z"/></symbol>
+<symbol id="i-ouvrir" viewBox="0 0 96 96"><path d="M45 14V82L11 48ZM51 14L85 48L51 82Z"/></symbol>
+<symbol id="i-manque" viewBox="0 0 96 96"><path d="M38 8H58V60H38ZM38 68H58V88H38Z"/></symbol>
+<symbol id="i-valide" viewBox="0 0 96 96"><path d="M8 50L22 36L40 54L76 18L90 32L40 82Z"/></symbol>
+<symbol id="i-non" viewBox="0 0 96 96"><path d="M12 26L26 12L48 34L70 12L84 26L62 48L84 70L70 84L48 62L26 84L12 70L34 48Z"/></symbol>
+
+<!-- Images : volumes vus de face, facettes plates, même lumière des deux côtés -->
+<g id="blocs"><path class="fj" d="M0 0H1280V720H0Z"/><path class="fm" d="M0 624H1280V720H0Z"/><path class="fc" d="M96 236L520 236L551 107L237 107ZM1184 236L760 236L729 107L1043 107Z"/><path class="fm" d="M520 236L551 107L551 394L520 624ZM760 236L729 107L729 394L760 624Z"/><path class="fp" d="M96 236L520 236L520 624L96 624ZM1184 236L760 236L760 624L1184 624Z"/><path class="fm" d="M96 416L227 416L357 286L520 286L520 356L386 356L256 486L96 486ZM1184 416L1053 416L923 286L760 286L760 356L894 356L1024 486L1184 486Z"/><path class="fv" d="M96 534L276 534L406 404L520 404L520 430L416 430L286 560L96 560ZM1184 534L1004 534L874 404L760 404L760 430L864 430L994 560L1184 560Z"/><path class="fm" d="M96 592L300 592L430 462L520 462L520 494L443 494L313 624L96 624ZM1184 592L980 592L850 462L760 462L760 494L837 494L967 624L1184 624Z"/><path class="fv" d="M520 286L551 144L551 196L520 356ZM760 286L729 144L729 196L760 356Z"/><path class="fc" d="M520 404L551 231L551 251L520 430ZM760 404L729 231L729 251L760 430Z"/><path class="fv" d="M520 462L551 274L551 298L520 494ZM760 462L729 274L729 298L760 494Z"/></g>
+<g id="niches"><path class="fm" d="M0 0H1280V768H0Z"/><path class="fp" d="M72 60H568V324H72ZM72 708H568V444H72ZM1208 60H712V324H1208ZM1208 708H712V444H1208Z"/><path class="fv" d="M72 60L208 138V324H72ZM72 708L208 630V444H72ZM1208 60L1072 138V324H1208ZM1208 708L1072 630V444H1208Z"/><path class="fj" d="M72 60H568V138H208ZM72 708H568V630H208ZM1208 60H712V138H1072ZM1208 708H712V630H1072Z"/><path class="fv" d="M492 137L506 159V324H492ZM797 242L783 254V324H797Z"/><path class="fc" d="M240 164L267 137H492V324H240ZM914 125L1031 242V324H797V242Z"/><path class="fp" d="M240 175H492V182H240ZM363 182H370V324H363ZM911 128L914 125L917 128V251L941 274V324H887V274L911 251Z"/><path class="fv" d="M282 593L314 574V650L282 676ZM354 550L379 535V650L354 676ZM426 506L445 496V650L426 676ZM498 463L510 456V650L498 676ZM807 463L793 456V650L807 676Z"/><path class="fj" d="M222 593H282L314 574H260ZM294 550H354L379 535H325ZM366 506H426L445 496H391ZM438 463H498L510 456H456ZM807 463H1020L986 456H793Z"/><path class="fc" d="M222 593H282V676H222ZM294 550H354V676H294ZM366 506H426V676H366ZM438 463H498V676H438ZM807 463H1020V676H807Z"/><g class="fm" transform="translate(911 569) scale(.128)"><use href="#dos"/><use href="#lame-haute"/><use href="#lame-basse"/></g></g>
+<clipPath id="demi"><path d="M0 0H637V640H0Z"/></clipPath>
+<g id="face" clip-path="url(#demi)"><path class="fp" d="M0 0H640V640H0Z"/><path class="fm" d="M595 -10L720 115V595L460 855L-900 700V-10Z"/><path class="fv" d="M456 -10L622 156V554L362 814L-900 700V-10Z"/><path class="fp" d="M411 -10L590 169V541L330 801L-900 700V-10Z"/><path class="fm" d="M256 -10V39L446 229V481L186 741L-900 700V-10Z"/><path class="fj" d="M156 -10V80L346 270V440L86 700H-900V-10Z"/><path class="fm" d="M134 -10V89L324 279V431L64 691L-900 700V-10Z"/><path class="fp" d="M40 -10V128L230 318V392L-30 652L-900 700V-10Z"/><path class="fv" d="M-14 -10V151L176 341V369L-84 629L-900 700V-10Z"/><path class="fm" d="M-40 -10V161L150 351V359L-110 619L-900 700V-10Z"/></g>
+<g id="veines"><use href="#face"/><use href="#face" transform="matrix(-1 0 0 1 1280 0)"/></g>
+<g id="maison"><path class="fp" d="M400 40L740 380V720H60V380Z"/><path class="fm" d="M96 400H388V544H96ZM704 400H412V544H704ZM96 572H388V692H96ZM704 572H412V692H704ZM388 104L120 372H388ZM412 104L680 372H412Z"/><path class="fv" d="M96 400L175 421V527L96 544ZM704 400L625 421V527L704 544ZM96 572H175V637L96 692ZM704 572H625V637L704 692ZM388 104L120 372H222L388 206ZM412 104L680 372H578L412 206Z"/><path class="fj" d="M96 400H388V421H175ZM704 400H412V421H625ZM397 0H403V720H397Z"/><path class="fc" d="M96 544L175 527H388V544ZM704 544L625 527H412V544ZM96 692L175 637H388V692ZM704 692L625 637H412V692Z"/></g>
+<g id="barres"><path class="fm" d="M0 0H800V800H0Z"/><path class="fp" d="M0 560H800V800H0Z"/><path class="fj" d="M80 590L138 491H243L208 590ZM208 480L243 401H348L336 480ZM336 370L348 311H453L464 370ZM464 260L453 220H557L592 260ZM592 150L557 130H662L720 150Z"/><path class="fv" d="M464 260L453 220V311L464 370ZM592 150L557 130V220L592 260Z"/><path class="fc" d="M80 590H205V720H80ZM211 480H333V720H211ZM339 370H461V720H339ZM467 260H589V720H467ZM595 150H720V720H595Z"/></g>
+</defs>
+</svg>
+
+<a class="saut bouton" href="#sommaire">Aller au sommaire</a>
+
+<header id="ouverture">
+  <div class="pile">
+    <div class="ouverture" id="entree-charte">
+      <svg class="embleme" viewBox="-640 -640 1280 1280" aria-hidden="true"><g class="recul"><g class="dos"><use href="#dos"/></g><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+      <h1 class="nom" data-porte>Les cents<br class="m-seul"> billions</h1>
+    </div>
+    <div class="deux seuil">
+      <a class="bloc p" style="--n:1.5" href="#sommaire"><span class="t3">Lire la&nbsp;charte</span><span>Identité, décembre 2026</span></a>
+      <a class="bloc p" style="--n:1.5" href="#cadrer"><span class="t3">Voir les&nbsp;supports</span><span>Écran, papier, projection</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="axe" aria-label="Chapitres voisins">
+  <a href="#ouverture" id="avant">Ouverture</a>
+  <a href="#sommaire" id="ici" aria-label="Revenir au sommaire"><svg aria-hidden="true"><use href="#petit"/></svg><span>Sommaire</span></a>
+  <a href="#comprendre" id="apres">Comprendre</a>
+</nav>
+
+<main>
+
+<!-- ==================== SOMMAIRE ==================== -->
+<section id="sommaire" aria-labelledby="t-sommaire">
+  <h2 class="t2 bloc m" style="--n:2" id="t-sommaire">Choisir un&nbsp;chapitre</h2>
+  <ol class="rangs" style="padding-top:var(--vide)">
+    <li><a href="#comprendre"><span><span class="quoi">L’idée, l’agence, le nom</span><span class="t3">Comprendre</span></span></a></li>
+    <li><a href="#signer"><span><span class="quoi">Le logo et ses versions</span><span class="t3">Signer</span></span></a></li>
+    <li><a href="#proteger"><span><span class="quoi">Le vide, la taille, les fautes</span><span class="t3">Protéger</span></span></a></li>
+    <li><a href="#ecrire"><span><span class="quoi">La police et l’échelle</span><span class="t3">Écrire</span></span></a></li>
+    <li><a href="#colorer"><span><span class="quoi">Les tons, l’impression</span><span class="t3">Colorer</span></span></a></li>
+    <li><a href="#tailler"><span><span class="quoi">La grille, les images</span><span class="t3">Tailler</span></span></a></li>
+    <li><a href="#ouvrir"><span><span class="quoi">Les animations</span><span class="t3">Ouvrir</span></span></a></li>
+    <li><a href="#dire"><span><span class="quoi">Les mots, les phrases</span><span class="t3">Dire</span></span></a></li>
+    <li><a href="#cadrer"><span><span class="quoi">Quatre formats d’image</span><span class="t3">Cadrer</span></span></a></li>
+    <li><a href="#publier"><span><span class="quoi">La page de site</span><span class="t3">Publier</span></span></a></li>
+    <li><a href="#livrer"><span><span class="quoi">Rapport, carte, devis, écrans</span><span class="t3">Livrer</span></span></a></li>
+    <li><a href="#retenir"><span><span class="quoi">Douze règles, les fichiers</span><span class="t3">Retenir</span></span></a></li>
+  </ol>
+</section>
+
+<!-- ==================== 1. COMPRENDRE ==================== -->
+<section class="chapitre" id="comprendre" aria-labelledby="t-comprendre">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-comprendre">Comprendre</h2></div>
+  </header>
+
+  <div class="pile" id="agence">
+    <h3 class="bloc p t2" style="--n:3">Confier à&nbsp;l’expert.<br>Répondre en&nbsp;équipe.</h3>
+    <div class="deux">
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Site web</h4><p class="court">Dessiner, coder, mettre en ligne.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Plan 3D</h4><p class="court">Mesurer, modéliser, montrer.</p></div>
+    </div>
+    <svg class="image" viewBox="0 0 1280 768" role="img" aria-label="Un seul bloc de pierre, creusé de quatre niches. Chacune porte un objet taillé : une page de site, une maison, des barres de graphique, une affiche."><use href="#niches"/></svg>
+    <div class="deux">
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Automatisation</h4><p class="court">Relier les tableaux, compter dans Power&nbsp;BI.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Visuel</h4><p class="court">Composer, décliner, imprimer.</p></div>
+    </div>
+    <div class="deux">
+      <div class="bloc p haut" style="--n:3.5"><h4 class="t3">Travailler à&nbsp;distance</h4><p class="texte">Se parler en ligne. Partager les fichiers, les décisions et la relecture. Le lieu ne change rien&nbsp;: la même équipe suit la demande, du premier message à la remise.</p></div>
+      <div class="bloc p haut" style="--n:3.5"><h4 class="t3">Répondre ensemble</h4><p class="texte">Confier chaque domaine à son expert. Relire à plusieurs avant l’envoi. Remettre un seul travail, signé d’un seul nom&nbsp;: celui de l’équipe entière.</p></div>
+    </div>
+  </div>
+
+  <div class="pile" id="idee">
+    <h3 class="bloc m t2" style="--n:2">Fendre un&nbsp;cent</h3>
+    <div class="deux clair">
+      <div class="bloc c" style="--n:6;gap:28px"><svg viewBox="-640 -640 1280 1280" width="300" height="300" aria-hidden="true" class="fm"><path d="M0 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320L-70 -320C-174.7 -312.7 -240 -205 -240 0C-240 205 -174.7 312.7 -70 320L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 0 640C-324 532.6 -560 355 -560 0C-560 -355 -324 -532.6 0 -640Z"/></svg><h4 class="t3">Une masse</h4><p class="court">C, comme cents.<br>Et cent, en chiffres romains.</p></div>
+      <div class="bloc c" style="--n:6;gap:28px"><svg viewBox="-640 -640 1280 1280" width="300" height="300" aria-hidden="true"><use href="#embleme" class="fm" x="-640" y="-640" width="1280" height="1280"/><path class="fp" d="M-12 -640H12L70 -320H-70ZM-70 320H70L12 640H-12Z"/></svg><h4 class="t3">Une coupe</h4><p class="court">La barre du ¢,<br>creusée dans la masse.</p></div>
+    </div>
+    <div class="bloc m" style="--n:3.5">
+      <dl class="table">
+        <div><dt class="chapeau">Un dos et deux lames</dt><dd class="chapeau">Des métiers, une équipe</dd></div>
+        <div><dt class="chapeau">Une fente</dt><dd class="chapeau">Le verbe trancher</dd></div>
+        <div><dt class="chapeau">Un signe immense</dt><dd class="chapeau">L’ampleur du nom</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bloc p nombre" id="nom" style="--n:5">
+    <h3 class="chapeau">Écrire le nom en chiffres</h3>
+    <p class="chiffre" role="img" aria-label="Cent billions : 100 suivi de douze zéros"><span>100</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span></p>
+    <p class="court">En français, un billion vaut mille milliards. Cent billions s’écrivent donc avec quatorze zéros. En anglais, «&nbsp;billion&nbsp;» vaut un milliard&nbsp;: garder ce motif pour les pages en français.</p>
+    <a class="source" href="https://fr.wikipedia.org/wiki/%C3%89chelles_longue_et_courte">Vérifier le calcul</a>
+  </div>
+
+  <div class="silence c"><svg class="immense fm" aria-hidden="true"><use href="#embleme"/></svg></div>
+</section>
+
+<!-- ==================== 2. SIGNER ==================== -->
+<section class="chapitre" id="signer" aria-labelledby="t-signer">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-signer">Signer</h2></div>
+  </header>
+
+  <div class="deux clair" id="versions">
+    <div class="bloc c" style="--n:5;--nm:3.5"><div class="dessous" style="--h:min(208px,var(--pile-l));color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+    <div class="bloc c" style="--n:5;--nm:2"><div class="cote" style="--h:min(96px,var(--cote-l));color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+  </div>
+  <div class="deux">
+    <div class="bloc p note"><h3 class="t3">Placer le nom dessous</h3><p class="court">Écran d’accueil, affiche, carte, couverture.</p></div>
+    <div class="bloc p note"><h3 class="t3">Placer le nom à côté</h3><p class="court">Barre de site, courriel, bas de page.</p></div>
+  </div>
+  <div class="deux">
+    <div class="bloc m" style="--n:5;--nm:4"><div class="dessous deux-lignes" style="--h:min(220px,38vw)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents<br>billions</p></div></div>
+    <div class="bloc m" style="--n:5;--nm:4"><svg width="300" height="300" role="img" aria-label="L’emblème seul"><use href="#embleme"/></svg></div>
+  </div>
+  <div class="deux">
+    <div class="bloc p note"><h3 class="t3">Écrire sur deux lignes</h3><p class="court">Téléphone, story, support étroit. Aucune autre coupe.</p></div>
+    <div class="bloc p note"><h3 class="t3">Poser l’emblème seul</h3><p class="court">Une fois le nom déjà vu. Seul, il ne dit pas «&nbsp;billions&nbsp;».</p></div>
+  </div>
+
+  <div class="deux clair" id="construction">
+    <figure class="bloc c" style="--n:6;--nm:4"><svg class="mesure" viewBox="-1000 -860 2000 1720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hauteur de l’emblème : 32 modules, répartis en 8, 16 et 8"><path class="fj" d="M-2400 -640H2400V-320H-2400ZM-2400 320H2400V640H-2400Z"/><use href="#embleme" class="fm" x="-640" y="-640" width="1280" height="1280"/><text x="-790" y="-460">8 u</text><text x="-790" y="20">16 u</text><text x="-790" y="500">8 u</text><text x="790" y="-460">8 u</text><text x="790" y="20">16 u</text><text x="790" y="500">8 u</text></svg></figure>
+    <figure class="bloc c" style="--n:6;--nm:2.5"><div class="alignement" style="--h:min(96px,var(--cote-l))"><div class="cote" style="--h:inherit;color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">Hauteur des lettres&nbsp;: 10&nbsp;u, l’ouverture du C</p></figure>
+  </div>
+  <div class="bloc m note"><h3 class="t3">Mesurer en&nbsp;modules</h3><p class="court">1&nbsp;u = la hauteur de l’emblème divisée par 32. Les pointes du&nbsp;C donnent la hauteur du&nbsp;nom.</p></div>
+
+  <div class="clair pile" id="accords">
+    <h3 class="bloc p t2" style="--n:2">Choisir parmi huit&nbsp;accords</h3>
+    <div class="quatre accord">
+      <div class="bloc" style="--n:4;background:var(--malachite);color:var(--poudre)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Poudre sur Malachite</p></div>
+      <div class="bloc" style="--n:4;background:var(--poudre);color:var(--malachite)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Malachite sur Poudre</p></div>
+      <div class="bloc" style="--n:4;background:var(--poudre);color:var(--profonde)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Profonde sur Poudre</p></div>
+      <div class="bloc" style="--n:4;background:var(--profonde);color:var(--poudre)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Poudre sur Profonde</p></div>
+      <div class="bloc" style="--n:4;background:var(--joint);color:var(--profonde)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Profonde sur Joint</p></div>
+      <div class="bloc" style="--n:4;background:var(--papier);color:var(--malachite)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Malachite sur papier</p></div>
+      <div class="bloc" style="--n:4;background:var(--papier);color:var(--encre-noire)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Noir sur papier</p></div>
+      <div class="bloc" style="--n:4;background:var(--veine);color:var(--profonde)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Profonde sur Veine</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. PROTÉGER ==================== -->
+<section class="chapitre" id="proteger" aria-labelledby="t-proteger">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-proteger">Protéger</h2></div>
+  </header>
+
+  <div class="deux clair" id="vide">
+    <div class="bloc c" style="--n:5;--nm:4"><div class="libre" style="--h:min(216px,var(--pile-v))"><div><div class="dessous" style="--h:inherit"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
+    <div class="bloc c" style="--n:5;--nm:2"><div class="libre" style="--h:min(92px,var(--cote-v))"><div><div class="cote" style="--h:inherit"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
+  </div>
+  <div class="bloc p note"><h3 class="t3">Laisser huit modules de vide</h3><p class="court">Un quart de la hauteur de l’emblème, de chaque côté. Aucun texte, aucun bord, aucune image dans cette zone.</p></div>
+
+  <div class="pile" id="taille">
+    <div class="quatre">
+      <div class="bloc m taille"><div class="reel"><div class="dessous" style="--h:96px"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="court"><b>96&nbsp;px</b><br>Empiler</p></div>
+      <div class="bloc m taille"><div class="reel" style="align-items:center"><div class="cote" style="--h:48px"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="court"><b>48&nbsp;px</b><br>Aligner</p></div>
+      <div class="bloc m taille"><div class="reel" style="align-items:center"><svg width="48" height="48" aria-hidden="true"><use href="#embleme"/></svg></div><p class="court"><b>48&nbsp;px, ou 14&nbsp;mm imprimés</b><br>logo.svg</p></div>
+      <div class="bloc m taille"><div class="reel" style="align-items:center"><svg width="32" height="32" aria-hidden="true"><use href="#petit"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#petit"/></svg><svg width="16" height="16" aria-hidden="true"><use href="#petit"/></svg></div><p class="court"><b>En dessous, jusqu’à 16&nbsp;px</b><br>petit.svg</p></div>
+    </div>
+    <div class="bloc m note"><h3 class="t3">Changer de fichier sous 48&nbsp;px</h3><p class="court">Prendre petit.svg&nbsp;: sa fente est plus large. Broderie, tampon et gravure fine&nbsp;: même fichier.</p></div>
+  </div>
+
+  <div class="clair pile" id="fautes">
+    <h3 class="bloc p t2" style="--n:2">Éviter huit fautes</h3>
+    <div class="quatre">
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true"><use href="#embleme" x="-640" y="-640" width="1280" height="1280" transform="rotate(90)"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas coucher</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-1000 -1000 2000 2000" aria-hidden="true"><circle r="960"/><use href="#embleme" class="fc" x="-640" y="-640" width="1280" height="1280"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas cercler</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-680 -680 1360 1360" fill="none" stroke="#0A2A23" stroke-width="26" style="fill:none" aria-hidden="true"><use href="#embleme" x="-640" y="-640" width="1280" height="1280"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas border</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true"><use href="#embleme" x="-640" y="-640" width="1280" height="1280"/><path class="fv" d="M-12 -640H12L70 -320H-70ZM-70 320H70L12 640H-12Z"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas remplir la&nbsp;fente</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true"><use href="#dos"/><g style="fill:var(--strate)"><use href="#lame-haute"/><use href="#lame-basse"/></g></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas mêler deux&nbsp;tons</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true"><use href="#embleme" x="-640" y="-640" width="1280" height="1280" transform="scale(1 .58)"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas écraser</p></div>
+      <div class="bloc c faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true"><linearGradient id="faute-degrade" gradientUnits="userSpaceOnUse" x1="-500" y1="-600" x2="500" y2="600"><stop stop-color="#0A2A23"/><stop offset="1" stop-color="#9CC7B3"/></linearGradient><g fill="url(#faute-degrade)" style="fill:url(#faute-degrade)"><use href="#dos"/><use href="#lame-haute"/><use href="#lame-basse"/></g></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas dégrader</p></div>
+      <div class="bloc m faute" style="--n:3"><svg viewBox="-640 -640 1280 1280" aria-hidden="true" style="color:var(--eclat)"><use href="#embleme" x="-640" y="-640" width="1280" height="1280"/></svg><p><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Ne pas fondre dans le&nbsp;fond</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. ÉCRIRE ==================== -->
+<section class="chapitre" id="ecrire" aria-labelledby="t-ecrire">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-ecrire">Écrire</h2></div>
+  </header>
+
+  <div class="deux coupe" id="police" role="img" aria-label="Une même lettre S, coupée sur l’axe : bouts adoucis à gauche, bouts tranchés à droite">
+    <div class="bloc p g"><span class="lettre">S</span></div>
+    <div class="bloc p d"><span class="lettre">S</span></div>
+  </div>
+  <div class="deux">
+    <div class="bloc m" style="--n:3"><h3 class="t3 doux">Adoucir le&nbsp;texte</h3><p class="court">Geologica 350, tranchant 0. Les bouts des lettres restent souples&nbsp;: l’œil lit longtemps.</p></div>
+    <div class="bloc m" style="--n:3"><h3 class="t3">Trancher les&nbsp;titres</h3><p class="court">Geologica 900, tranchant 100. Les bouts sont coupés droit, comme la fente de l’emblème.</p></div>
+  </div>
+
+  <div class="bloc p echelle" id="echelle" style="--n:7" role="group" aria-label="Échelle des tailles, à la largeur actuelle de l’écran">
+    <div class="cran"><span class="t1">Titrer</span><span class="t1"><i data-taille>117</i>&nbsp;px</span></div>
+    <div class="cran"><span class="t2">Nommer</span><span class="t2"><i data-taille>67</i>&nbsp;px</span></div>
+    <div class="cran"><span class="t3">Ranger</span><span class="t3"><i data-taille>38</i>&nbsp;px</span></div>
+    <div class="cran"><span class="chapeau">Introduire</span><span class="chapeau"><i data-taille>25</i>&nbsp;px</span></div>
+    <div class="cran"><span class="texte">Expliquer</span><span class="texte"><i data-taille>17</i>&nbsp;px</span></div>
+    <div class="cran"><span class="petit">Préciser</span><span class="petit"><i data-taille>14</i>&nbsp;px</span></div>
+  </div>
+
+  <div class="quatre" id="graisses">
+    <div class="bloc m" style="--n:3"><span class="graisse" style="font-weight:350">350</span><p class="court">Texte et chapeau</p></div>
+    <div class="bloc m" style="--n:3"><span class="graisse" style="font-weight:560">560</span><p class="court">Boutons, mots à appuyer</p></div>
+    <div class="bloc m" style="--n:3"><span class="graisse" style="font-weight:700;font-variation-settings:'SHRP' 100">700</span><p class="court">Chiffres, alignés en colonne</p></div>
+    <div class="bloc m" style="--n:3"><span class="graisse" style="font-weight:900;font-variation-settings:'SHRP' 100">900</span><p class="court">Titres, en capitales</p></div>
+  </div>
+  <div class="douze chiffre" role="img" aria-label="Lettres françaises, en capitales puis en minuscules"><span>É</span><span>È</span><span>À</span><span>Ç</span><span>Œ</span><span>Ê</span><span>é</span><span>è</span><span>à</span><span>ç</span><span>œ</span><span>ê</span></div>
+
+  <div class="bloc m haut" id="reglage" style="--n:6">
+    <h3 class="t3" style="margin-bottom:28px">Régler la&nbsp;page</h3>
+    <dl class="table">
+      <div><dt><b>Largeur d’un texte</b></dt><dd>46&nbsp;signes par ligne, au plus</dd></div>
+      <div><dt><b>Interligne d’un texte</b></dt><dd>1,5</dd></div>
+      <div><dt><b>Interligne d’un titre</b></dt><dd>0,92&nbsp;; 1,08 avec des accents</dd></div>
+      <div><dt><b>Mot à appuyer</b></dt><dd>Graisse 560, sans italique ni souligné</dd></div>
+      <div><dt><b>Avant : ; ! ? % €</b></dt><dd>Espace insécable</dd></div>
+      <div><dt><b>Milliers</b></dt><dd class="chiffre">1&nbsp;234,50&nbsp;€</dd></div>
+      <div><dt><b>Capitales</b></dt><dd>Accents gardés&nbsp;: <span class="entier">É, À, Ç, Œ</span></dd></div>
+      <div><dt><b>Coupure des mots</b></dt><dd>Aucune</dd></div>
+    </dl>
+  </div>
+  <div class="deux" id="secours">
+    <div class="bloc p haut" style="--n:3.5"><h3 class="t3">Installer dans&nbsp;Word</h3><p class="texte">Dans Word et PowerPoint, prendre les fichiers fixes&nbsp;: GeologicaSharp-Black pour les titres, Geologica-Regular pour le texte. Sans eux&nbsp;: Segoe UI Black et Segoe UI.</p></div>
+    <div class="bloc p haut" style="--n:3.5"><h3 class="t3">Respecter la&nbsp;licence</h3><p class="texte">Geologica est libre, dessinée par Monokrom, sous licence OFL&nbsp;1.1. Site, logo, PDF et vente de travaux sont permis. Vendre la police seule est interdit.</p></div>
+  </div>
+  <div class="deux seuil sorties"><a class="bloc m" href="specimen.html">Voir la police en entier</a><a class="bloc m" href="https://openfontlicense.org/ofl-faq/">Lire la licence, en anglais</a></div>
+</section>
+
+<!-- ==================== 5. COLORER ==================== -->
+<section class="chapitre" id="colorer" aria-labelledby="t-colorer">
+  <header class="pile">
+    <div class="verbe p"><h2 class="t1" id="t-colorer">Colorer</h2></div>
+  </header>
+
+  <div class="dosage" id="dosage" role="img" aria-label="Place de chaque ton : Malachite 60 %, Malachite profonde 22 %, Poudre 8 %, les cinq autres 2 % chacun">
+    <i style="flex:1;background:var(--veine)"></i><i style="flex:1;background:var(--socle)"></i><i style="flex:1;background:var(--joint)"></i><i style="flex:1;background:var(--eclat)"></i><i style="flex:1;background:var(--strate)"></i><i style="flex:4;background:var(--poudre)"></i><i style="flex:11;background:var(--profonde)"></i>
+    <i style="flex:60;background:var(--malachite)"><span class="t1 chiffre">60&nbsp;%</span></i>
+    <i style="flex:11;background:var(--profonde)"></i><i style="flex:4;background:var(--poudre)"></i><i style="flex:1;background:var(--strate)"></i><i style="flex:1;background:var(--eclat)"></i><i style="flex:1;background:var(--joint)"></i><i style="flex:1;background:var(--socle)"></i><i style="flex:1;background:var(--veine)"></i>
+  </div>
+
+  <div class="clair pile" id="tons">
+    <div class="deux">
+      <div class="ton"><div class="bloc m" style="--n:4"><h3 class="t3">Malachite</h3><button type="button" class="code">#1F6A57</button></div><div class="bloc c fiche"><p><b>Couvrir les fonds, 60&nbsp;%</b></p><p class="chiffre">RVB 31 106 87</p><p class="chiffre">CMJN 90 35 70 25</p></div></div>
+      <div class="ton"><div class="bloc p" style="--n:4"><h3 class="t3">Malachite profonde</h3><button type="button" class="code">#0A2A23</button></div><div class="bloc c fiche"><p><b>Porter la seconde masse, 22&nbsp;%</b></p><p class="chiffre">RVB 10 42 35</p><p class="chiffre">CMJN 100 40 70 80</p></div></div>
+      <div class="ton"><div class="bloc c" style="--n:3"><h3 class="t3">Poudre</h3><button type="button" class="code">#E1ECE5</button></div><div class="bloc c fiche"><p><b>Écrire sur le foncé, 8&nbsp;%</b></p><p class="chiffre">RVB 225 236 229</p><p class="chiffre">CMJN 15 3 13 0</p></div></div>
+      <div class="ton"><div class="bloc j" style="--n:3"><h3 class="t3">Joint</h3><button type="button" class="code">#C3D6CB</button></div><div class="bloc c fiche"><p><b>Séparer deux blocs, 2&nbsp;%</b></p><p class="chiffre">RVB 195 214 203</p><p class="chiffre">CMJN 29 8 24 0</p></div></div>
+    </div>
+    <div class="quatre">
+      <div class="ton"><div class="bloc v" style="--n:3"><h3 class="t3">Veine</h3><button type="button" class="code">#9CC7B3</button></div><div class="bloc c fiche"><p><b>Préciser sur le foncé</b></p><p class="chiffre">RVB 156 199 179</p><p class="chiffre">CMJN 45 7 36 0</p></div></div>
+      <div class="ton"><div class="bloc" style="--n:3;background:var(--eclat);color:var(--poudre)"><h3 class="t3">Éclat</h3><button type="button" class="code">#2E896E</button></div><div class="bloc c fiche"><p><b>Signaler&nbsp;: icônes</b></p><p class="chiffre">RVB 46 137 110</p><p class="chiffre">CMJN 80 25 65 10</p></div></div>
+      <div class="ton"><div class="bloc" style="--n:3;background:var(--socle);color:var(--poudre)"><h3 class="t3">Socle</h3><button type="button" class="code">#144B3E</button></div><div class="bloc c fiche"><p><b>Compter&nbsp;: graphiques</b></p><p class="chiffre">RVB 20 75 62</p><p class="chiffre">CMJN 85 15 65 70</p></div></div>
+      <div class="ton"><div class="bloc" style="--n:3;background:var(--strate)"><h3 class="t3">Strate</h3><button type="button" class="code">#65A68D</button></div><div class="bloc c fiche"><p><b>Compter&nbsp;: graphiques</b></p><p class="chiffre">RVB 101 166 141</p><p class="chiffre">CMJN 65 17 52 0</p></div></div>
+    </div>
+    <p class="bloc p chapeau" style="--n:1" id="copie" role="status">Cliquer sur un code pour le copier.</p>
+  </div>
+
+  <div class="pile" id="contrastes">
+    <h3 class="bloc m t2" style="--n:2">Lire sans effort</h3>
+    <div class="quatre">
+      <div class="bloc m essai"><span class="t3">Lire</span><span class="chiffre">5,32</span><p class="petit">Poudre sur Malachite</p></div>
+      <div class="bloc p essai"><span class="t3">Lire</span><span class="chiffre">12,66</span><p class="petit">Poudre sur Profonde</p></div>
+      <div class="bloc p essai" style="color:var(--veine)"><span class="t3">Lire</span><span class="chiffre">8,20</span><p class="petit">Veine sur Profonde</p></div>
+      <div class="bloc essai" style="background:var(--papier);color:var(--malachite)"><span class="t3">Lire</span><span class="chiffre">6,44</span><p class="petit">Malachite sur papier</p></div>
+    </div>
+    <div class="quatre clair">
+      <div class="bloc c essai" style="color:var(--malachite)"><span class="t3">Lire</span><span class="chiffre">5,32</span><p class="petit">Malachite sur Poudre</p></div>
+      <div class="bloc c essai"><span class="t3">Lire</span><span class="chiffre">12,66</span><p class="petit">Profonde sur Poudre</p></div>
+      <div class="bloc j essai"><span class="t3">Lire</span><span class="chiffre">10,08</span><p class="petit">Profonde sur Joint</p></div>
+      <div class="bloc v essai"><span class="t3">Lire</span><span class="chiffre">8,20</span><p class="petit">Profonde sur Veine</p></div>
+    </div>
+    <p class="bloc p chapeau" style="--n:1.5">Dès 4,5&nbsp;: tout texte. De 3 à 4,5&nbsp;: 24&nbsp;px et plus. Sous 3&nbsp;: interdit.</p>
+    <div class="quatre clair perdre">
+      <div class="bloc m essai"><span class="t3" style="color:var(--profonde)">Perdre</span><p class="etat"><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg><span>2,38&nbsp;: Profonde sur Malachite</span></p></div>
+      <div class="bloc j essai"><span class="t3" style="color:var(--eclat)">Perdre</span><p class="etat"><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg><span>2,80&nbsp;: Éclat sur Joint</span></p></div>
+      <div class="bloc m essai"><span class="t3" style="color:var(--eclat)">Perdre</span><p class="etat"><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg><span>1,51&nbsp;: Éclat sur Malachite</span></p></div>
+      <div class="bloc c essai"><span class="t3" style="color:var(--veine)">Perdre</span><p class="etat"><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg><span>1,54&nbsp;: Veine sur Poudre</span></p></div>
+    </div>
+  </div>
+
+  <div class="pile" id="imprimer">
+    <h3 class="bloc p t2" style="--n:2">Imprimer sans&nbsp;perte</h3>
+    <div class="deux">
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Demander une épreuve</h4><p class="texte">Les valeurs CMJN de cette page sont calculées pour un papier couché. Aucune n’a encore été imprimée. Faire contrôler le cyan&nbsp;: cinq points de moins changent le vert.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Préférer le&nbsp;ton&nbsp;direct</h4><p class="texte">Une encre déjà mélangée, choisie sur un nuancier réel, à la lumière du jour. En quatre encres, sur papier non couché, Malachite perdrait plus d’un quart de sa vivacité, selon le calcul.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Choisir le&nbsp;papier</h4><p class="texte">Papier épais, mat et froid. Tranche teintée en Malachite. Emblème gaufré à sec. Ni dorure, ni vernis, ni coin arrondi, ni papier crème.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Imprimer en&nbsp;une&nbsp;encre</h4><p class="texte">Malachite, Malachite profonde ou noir, à 100&nbsp;%. Sans gris ni trame. Tampon, gravure, fax ou facture&nbsp;: la forme suffit.</p></div>
+    </div>
+  </div>
+
+  <div class="silence p"><svg class="immense" aria-hidden="true"><use href="#embleme"/></svg></div>
+</section>
+
+<!-- ==================== 6. TAILLER ==================== -->
+<section class="chapitre" id="tailler" aria-labelledby="t-tailler">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-tailler">Tailler</h2></div>
+  </header>
+
+  <svg class="image" viewBox="0 0 1280 720" role="img" aria-label="Deux blocs de pierre taillée, séparés par une coupe. Les veines passent de l’un à l’autre à la même hauteur."><use href="#blocs"/></svg>
+  <div class="bloc p note"><h3 class="t3">Montrer la&nbsp;coupe</h3><p class="court">Deux blocs, une même pierre. Les veines se suivent de chaque côté.</p></div>
+
+  <div class="pile" id="grille">
+    <h3 class="bloc m t2" style="--n:2">Poser douze colonnes</h3>
+    <div class="trame" role="img" aria-label="Quatre découpes permises : une colonne de 12, deux de 6, trois de 4, quatre de 3">
+      <span style="grid-column:span 12">12</span>
+      <span style="grid-column:span 6">6</span><span style="grid-column:span 6">6</span>
+      <span style="grid-column:span 4">4</span><span style="grid-column:span 4">4</span><span style="grid-column:span 4">4</span>
+      <span style="grid-column:span 3">3</span><span style="grid-column:span 3">3</span><span style="grid-column:span 3">3</span><span style="grid-column:span 3">3</span>
+    </div>
+    <div class="quatre">
+      <div class="bloc p forme" style="--n:4"><i style="width:6px;height:120px;background:var(--poudre)"></i><h4 class="t3">6&nbsp;px</h4><p class="court">Le vide entre deux blocs. Il remplace le filet.</p></div>
+      <div class="bloc p forme" style="--n:4"><i style="width:120px;height:96px;background:var(--poudre)"></i><h4 class="t3">96&nbsp;px</h4><p class="court">Le rang. Les hauteurs vont de demi en demi.</p></div>
+      <div class="bloc p forme" style="--n:4"><i style="width:120px;height:96px;background:var(--poudre);clip-path:var(--biseau)"></i><h4 class="t3">45°</h4><p class="court">Deux coins opposés, 20&nbsp;px. Pour les boutons.</p></div>
+      <div class="bloc p forme" style="--n:4"><svg width="60" height="120" viewBox="-70 -640 140 320" preserveAspectRatio="none" style="color:var(--poudre)" aria-hidden="true"><path d="M-12 -640H12L70 -320H-70Z"/></svg><h4 class="t3">La lame</h4><p class="court">La fente du logo. Elle ouvre les écrans.</p></div>
+    </div>
+  </div>
+
+  <svg class="image" id="veine" viewBox="0 0 1280 576" role="img" aria-label="Motif de veines anguleuses, en miroir de chaque côté de l’axe, comme une plaque de pierre ouverte en livre"><use href="#veines"/></svg>
+  <div class="deux">
+    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Ouvrir en&nbsp;livre</h3><p class="texte">Le marbrier scie deux plaques voisines, puis les ouvre comme un livre. Les veines se répondent. Le motif reprend ce geste&nbsp;: une moitié dessinée, l’autre en miroir.</p></div>
+    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Espacer les&nbsp;bandes</h3><p class="texte">Dix bandes au plus par moitié, coudées à 45°. Alterner foncé et moyen, une veine claire de loin en loin. Serrées, elles feraient un maillot ou un code-barres.</p></div>
+  </div>
+
+  <div class="pile" id="regle-image">
+    <h3 class="bloc p t2" style="--n:2">Éclairer des&nbsp;deux&nbsp;côtés</h3>
+    <div class="quatre">
+      <div class="bloc c facette"><h4 class="t3">Dessus</h4><p class="court">Poudre ou Joint</p></div>
+      <div class="bloc v facette"><h4 class="t3">Côté</h4><p class="court">Veine</p></div>
+      <div class="bloc m facette"><h4 class="t3">Face</h4><p class="court">Malachite</p></div>
+      <div class="bloc p facette"><h4 class="t3">Creux</h4><p class="court">Profonde</p></div>
+    </div>
+    <div class="deux">
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Faire</h4><ul class="texte puces"><li><svg class="picto mini" aria-hidden="true"><use href="#i-valide"/></svg>Voir le volume de face, l’axe au milieu.</li><li><svg class="picto mini" aria-hidden="true"><use href="#i-valide"/></svg>Donner un ton plat à chaque facette.</li><li><svg class="picto mini" aria-hidden="true"><use href="#i-valide"/></svg>Dessiner en code ou modéliser en 3D.</li></ul></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Éviter</h4><ul class="texte puces"><li><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Une image générée par une IA.</li><li><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Une ombre portée, un reflet.</li><li><svg class="picto mini" aria-hidden="true"><use href="#i-non"/></svg>Une fausse photo d’équipe.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="quatre" id="pictos">
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-site"/></svg><p class="court">Site web</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-plan"/></svg><p class="court">Plan 3D</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-auto"/></svg><p class="court">Automatisation</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-visuel"/></svg><p class="court">Visuel</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-ecrire"/></svg><p class="court">Écrire</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-ouvrir"/></svg><p class="court">Ouvrir</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-manque"/></svg><p class="court">Corriger</p></div>
+    <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-valide"/></svg><p class="court">Valider</p></div>
+  </div>
+  <div class="bloc m note"><h3 class="t3">Dessiner un pictogramme</h3><p class="court">Grille de 96, masse pleine, vide de 6, coupe à 45°. Toujours avec un mot.</p></div>
+</section>
+
+<!-- ==================== 7. OUVRIR ==================== -->
+<section class="chapitre" id="ouvrir" aria-labelledby="t-ouvrir">
+  <header class="pile">
+    <div class="verbe p"><h2 class="t1" id="t-ouvrir">Ouvrir</h2></div>
+  </header>
+
+  <!-- Entrer -->
+  <div class="scene" id="scene-entree" role="group" aria-label="Entrée du logo">
+    <div class="ecran">
+      <svg class="embleme" viewBox="-640 -640 1280 1280" aria-hidden="true"><g class="recul"><g class="dos"><use href="#dos"/></g><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+      <p class="nom" data-porte>Les cents<br class="m-seul"> billions</p>
+    </div>
+  </div>
+  <div class="commandes"><button type="button" id="rejouer-entree">Rejouer l’entrée</button><button type="button" id="ralentir-entree" class="ralentir">Ralentir l’entrée</button></div>
+  <div class="bloc m note"><h3 class="t3">Entrer&nbsp;: 1&nbsp;600&nbsp;ms</h3><p class="court">Fendre un bloc plein, reculer, montrer le C, ouvrir le nom. Une fois par visite.</p></div>
+
+  <!-- Passer -->
+  <div class="scene" id="scene-transition" role="group" aria-label="Passage entre deux écrans">
+    <div class="ecran signe" id="ecran-signe"><svg class="embleme" viewBox="-640 -640 1280 1280" role="img" aria-label="L’emblème, immense"><use href="#dos"/><use href="#lame-haute"/><use href="#lame-basse"/></svg></div>
+    <div class="ecran sombre" id="ecran-verbes" hidden><p class="t1">Trancher<span class="pendant">.</span><br>Livrer<span class="pendant">.</span><br>Tenir<span class="pendant">.</span></p></div>
+  </div>
+  <div class="commandes"><button type="button" id="rejouer-transition">Passer à l’autre écran</button><button type="button" id="ralentir-transition" class="ralentir">Ralentir le passage</button></div>
+  <div class="bloc m note"><h3 class="t3">Passer&nbsp;: 640&nbsp;ms</h3><p class="court">Couper l’écran sur l’axe. Découvrir le suivant, déjà en place.</p></div>
+
+  <!-- Attendre et charger -->
+  <div class="deux scenes">
+    <div class="pile">
+      <div class="scene" id="scene-attente" role="group" aria-label="Signe d’attente">
+        <div class="ecran clair-ecran">
+          <svg class="embleme" id="signe-attente" viewBox="-640 -640 1280 1280" role="img" aria-label="Attente en cours"><g clip-path="url(#cote-gauche)"><g class="dos"><use href="#dos"/></g></g><g clip-path="url(#cote-droit)"><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+          <p class="chapeau" id="texte-attente" hidden>Attendre la réponse.</p>
+        </div>
+      </div>
+      <div class="commandes"><button type="button" id="rejouer-attente">Arrêter l’attente</button><button type="button" id="ralentir-attente" class="ralentir">Ralentir l’attente</button></div>
+      <div class="bloc m note"><h3 class="t3">Attendre&nbsp;: 1&nbsp;920&nbsp;ms</h3><p class="court">Fermer la fente, la rouvrir. Toujours finir ouvert.</p></div>
+    </div>
+    <div class="pile">
+      <div class="scene" id="scene-chargement" role="group" aria-label="Chargement avec progression">
+        <div class="ecran sombre" id="ecran-charge">
+          <div class="jauge" id="jauge" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <svg class="embleme" viewBox="-640 -640 1280 1280" aria-hidden="true"><g clip-path="url(#cote-gauche)"><g class="dos"><use href="#dos"/></g></g><g clip-path="url(#cote-droit)"><g class="lames"><use href="#lame-haute"/><use href="#lame-basse"/></g></g></svg>
+            <div class="compte" aria-hidden="true"><span class="chiffre" id="nombre">100</span><span class="petit">pour cent</span></div>
+          </div>
+          <p class="nom">Les cents billions</p>
+        </div>
+        <div class="ecran ouvert" id="ecran-ouvert" hidden><p class="t2">Résoudre</p><p class="chapeau">Confier à l’expert.<br>Répondre en équipe.</p></div>
+      </div>
+      <div class="commandes"><button type="button" id="rejouer-chargement">Relancer</button><button type="button" id="ralentir-chargement" class="ralentir">Ralentir</button></div>
+      <div class="bloc m note"><h3 class="t3">Charger&nbsp;: 640&nbsp;ms par&nbsp;coup</h3><p class="court">Fendre par paliers. Ouvrir à cent.</p></div>
+    </div>
+  </div>
+
+  <div class="deux" id="courbe">
+    <div class="bloc p" style="--n:5;--nm:3"><svg class="graphe" viewBox="0 0 320 320" role="img" aria-label="Courbe du mouvement : départ retenu, coupe nette, arrêt posé"><path d="M0 320C275.2 320 22.4 0 320 0V320Z"/></svg></div>
+    <div class="bloc p haut" style="--n:5"><h3 class="t3">Garder une&nbsp;courbe</h3><p class="texte">Partir retenu, couper net, se poser&nbsp;: <b class="entier">cubic-bezier(.86, 0, .07, 1)</b>. Survol&nbsp;: 160&nbsp;ms, la couleur seule. Aucun fondu, aucun rebond, aucun retard d’une moitié sur l’autre.</p><p class="texte">Si la personne a demandé moins d’animations, montrer l’état final tout de suite. Le chargement avance alors par paliers.</p></div>
+  </div>
+</section>
+
+<!-- ==================== 8. DIRE ==================== -->
+<section class="chapitre" id="dire" aria-labelledby="t-dire">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-dire">Dire</h2></div>
+  </header>
+
+  <div class="quatre">
+    <div class="bloc p"><h3 class="t3">Agir</h3><p class="court">Un verbe à l’infinitif. Ni «&nbsp;nous&nbsp;», ni «&nbsp;vous&nbsp;».</p></div>
+    <div class="bloc p"><h3 class="t3">Abréger</h3><p class="court">De trois à six mots par phrase d’annonce.</p></div>
+    <div class="bloc p"><h3 class="t3">Épurer</h3><p class="court">Aucun adjectif dans une phrase d’annonce.</p></div>
+    <div class="bloc p"><h3 class="t3">Prouver</h3><p class="court">Un chiffre seulement s’il est vrai et daté.</p></div>
+  </div>
+
+  <div class="pile" id="phrases">
+    <div class="deux"><h3 class="bloc m t2" style="--n:2">Garder</h3><h3 class="bloc p t2" style="--n:2">Couper</h3></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Accueil du site</span><span class="chapeau">Résoudre le problème.</span></p><p class="bloc p"><span class="petit">Accueil du site</span><span class="chapeau">Votre partenaire innovant pour une transformation réussie</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Service</span><span class="chapeau">Relier les tableaux. Supprimer la ressaisie.</span></p><p class="bloc p"><span class="petit">Service</span><span class="chapeau">Des solutions sur mesure, puissantes et intuitives</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Devis</span><span class="chapeau">Fixer un prix et une date.</span></p><p class="bloc p"><span class="petit">Devis</span><span class="chapeau">N’hésitez pas à nous contacter pour en savoir plus</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Retard</span><span class="chapeau">Livraison repoussée à mardi. Un fichier manquait.</span></p><p class="bloc p"><span class="petit">Retard</span><span class="chapeau">Nous mettons tout en œuvre pour revenir vers vous au plus vite</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Erreur de formulaire</span><span class="chapeau">Compléter l’adresse&nbsp;: il manque le @.</span></p><p class="bloc p"><span class="petit">Erreur de formulaire</span><span class="chapeau">Oups&nbsp;! Quelque chose s’est mal passé</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Réseau social</span><span class="chapeau">Montrer le plan. Expliquer la coupe.</span></p><p class="bloc p"><span class="petit">Réseau social</span><span class="chapeau">Ravis de vous dévoiler notre dernière pépite</span></p></div>
+  </div>
+
+  <div class="deux clair" id="courriel">
+    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Plan à valider avant jeudi</b></p><p>Bonjour,</p><p>Le plan du local est joint. Trois points restent à vérifier&nbsp;: les portes, la hauteur et l’escalier.</p><p>Merci de répondre avant jeudi, 12&nbsp;h. La suite peut alors commencer vendredi.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, plans 3D</p></div></article>
+    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Total corrigé dans le tableau</b></p><p>Bonjour,</p><p>La remarque est juste&nbsp;: le tableau affichait deux totaux. Une ligne était comptée deux fois.</p><p>L’erreur est corrigée. Le nouveau tableau est joint. Merci pour ce signalement.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, automatisation</p></div></article>
+  </div>
+  <div class="bloc p note" style="--n:2"><h3 class="t3">Annoncer, jamais ordonner</h3><p class="court" style="max-width:34em">L’infinitif annonce une action ou nomme un bouton. Adressé à un client, il sonnerait comme un ordre. Dans un courriel ou pour un retard, écrire des phrases entières, polies et datées. Noms et cas d’exemple.</p></div>
+</section>
+
+<!-- ==================== 9. CADRER ==================== -->
+<section class="chapitre" id="cadrer" aria-labelledby="t-cadrer">
+  <header class="pile">
+    <div class="verbe p"><h2 class="t1" id="t-cadrer">Cadrer</h2></div>
+  </header>
+
+  <!-- 16:9 -->
+  <div class="format" style="--r:16/9;--l:1920" id="f-16-9" role="img" aria-label="Format 16:9, fin de vidéo : l’emblème immense, coupé par les bords, et le nom dans son ouverture">
+    <div class="toile c" style="color:var(--malachite)">
+      <svg class="immense" style="width:calc(var(--u)*1950);height:calc(var(--u)*1950)"><use href="#embleme"/></svg>
+      <div class="centre"><p class="nom z" style="--s:104;line-height:.92;text-align:center">Les cents<br>billions</p></div>
+    </div>
+  </div>
+  <p class="bloc p legende"><b>16:9</b> 1920 × 1080. Fin de vidéo, bannière, écran de veille.</p>
+
+  <!-- 4:5 -->
+  <div class="deux">
+    <div class="format" style="--r:4/5;--l:1080" role="img" aria-label="Format 4:5, publication : une maison coupée en deux, titre Ouvrir le plan">
+      <div class="toile p">
+        <svg class="plein" style="height:calc(var(--u)*900)" viewBox="0 0 800 667" preserveAspectRatio="xMidYMid slice"><path class="fm" d="M0 0H800V587.2H0Z"/><path class="fj" d="M0 587.2H800V667H0Z"/><use href="#maison" transform="translate(66 -14) scale(.835)"/></svg>
+        <div class="socle-texte"><p class="gros z" style="--s:102">Ouvrir le&nbsp;plan<span class="pendant">.</span></p><div class="cote z" style="--h:calc(var(--u)*92)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+      </div>
+    </div>
+    <div class="format" style="--r:4/5;--l:1080" role="img" aria-label="Format 4:5, publication : cinq barres de pierre qui montent, titre Lire le tableau">
+      <div class="toile p">
+        <svg class="plein" style="height:calc(var(--u)*900)" viewBox="0 66 800 667" preserveAspectRatio="xMidYMid slice"><use href="#barres"/></svg>
+        <div class="socle-texte"><p class="gros z" style="--s:102">Lire le&nbsp;tableau<span class="pendant">.</span></p><div class="cote z" style="--h:calc(var(--u)*92)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="bloc p legende"><b>4:5</b> 1080 × 1350. Publication. Image en haut, titre en bas, logo aligné.</p>
+
+  <!-- 9:16 et 1:1 -->
+  <div class="mur">
+    <div class="format" style="--r:9/16;--l:1080" role="img" aria-label="Format 9:16, story : l’emblème bord à bord et le titre Poser la question">
+      <div class="toile m">
+        <div class="story" style="padding-top:calc(var(--u)*250)"><svg style="width:calc(var(--u)*1070);height:calc(var(--u)*1070)"><use href="#embleme"/></svg><p class="gros z" style="--s:114">Poser la&nbsp;question<span class="pendant">.</span></p></div>
+      </div>
+    </div>
+    <div class="carres">
+      <div class="format" style="--r:1/1;--l:1080" role="img" aria-label="Format 1:1, image de profil : l’emblème agrandi jusqu’aux bords">
+        <div class="toile p"><svg class="immense" style="width:calc(var(--u)*1230);height:calc(var(--u)*1230);left:51%"><use href="#embleme"/></svg></div>
+      </div>
+      <div class="format" style="--r:1/1;--l:1080" role="img" aria-label="Format 1:1, publication de texte : Trancher. Livrer. Tenir.">
+        <div class="toile c" style="color:var(--malachite)"><div class="centre"><p class="gros z" style="--s:148;line-height:1">Trancher<span class="pendant">.</span><br>Livrer<span class="pendant">.</span><br>Tenir<span class="pendant">.</span></p></div></div>
+      </div>
+    </div>
+    <div class="format" style="--r:9/16;--l:1080" role="img" aria-label="Format 9:16, story : des veines en miroir et le titre Livrer la réponse">
+      <div class="toile p">
+        <svg class="plein" style="height:calc(var(--u)*1090)" viewBox="355 0 570 576" preserveAspectRatio="xMidYMid slice"><use href="#veines"/></svg>
+        <div class="story" style="top:calc(var(--u)*1090);justify-content:flex-start;padding-top:calc(var(--u)*120);gap:calc(var(--u)*70)"><p class="gros z" style="--s:114">Livrer la&nbsp;réponse<span class="pendant">.</span></p><p class="nom z" style="--s:58">Les cents billions</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="deux">
+    <p class="bloc p legende" style="--n:1.5"><span><b>9:16</b> 1080 × 1920. Story. Laisser libres le haut et le bas&nbsp;: l’application y pose ses boutons.</span></p>
+    <p class="bloc p legende" style="--n:1.5"><span><b>1:1</b> 1080 × 1080. Profil&nbsp;: agrandir l’emblème jusqu’aux bords. Un cadre rond le coupe alors, au lieu d’en faire une pièce.</span></p>
+  </div>
+</section>
+
+<!-- ==================== 10. PUBLIER ==================== -->
+<section class="chapitre" id="publier" aria-labelledby="t-publier">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-publier">Publier</h2></div>
+  </header>
+
+  <!-- Page de bureau -->
+  <div class="fond-page v" id="page-bureau">
+    <div class="format page" style="--l:1280" role="img" aria-label="Page d’accueil sur ordinateur : barre, emblème immense avec le verbe Résoudre, deux engagements, quatre domaines, image de pierre taillée, quatre étapes, formulaire et pied de page">
+      <div class="toile">
+        <div class="s-barre p"><span>Domaines</span><div class="cote" style="--h:calc(var(--u)*56)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><span>Écrire</span></div>
+        <div class="s-tete m"><svg class="immense" style="width:calc(var(--u)*1290);height:calc(var(--u)*1290);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:74">Résoudre</p><p class="dit z" style="--s:26">Commencer par une phrase.</p><span class="s-bouton">Décrire le problème</span></div></div>
+        <div class="s-deux" style="--t:176"><div class="p"><p class="gros z" style="--s:36">Choisir un expert</p><p>Un par domaine.</p></div><div class="p"><p class="gros z" style="--s:36">Garder une équipe</p><p>La même, du début à la fin.</p></div></div>
+        <div class="s-quatre" style="--t:272"><div class="m"><svg><use href="#i-site"/></svg><b>Site web</b><p>Dessiner, coder</p></div><div class="m"><svg><use href="#i-plan"/></svg><b>Plan 3D</b><p>Mesurer, modéliser</p></div><div class="m"><svg><use href="#i-auto"/></svg><b>Automatisation</b><p>Relier, compter</p></div><div class="m"><svg><use href="#i-visuel"/></svg><b>Visuel</b><p>Composer, imprimer</p></div></div>
+        <svg class="s-image" viewBox="0 70 1280 600" preserveAspectRatio="xMidYMid slice"><use href="#blocs"/></svg>
+        <div class="s-quatre" style="--t:176"><div class="p"><p class="gros z" style="--s:32">Nommer</p><p>La cause</p></div><div class="p"><p class="gros z" style="--s:32">Fixer</p><p>Prix et date</p></div><div class="p"><p class="gros z" style="--s:32">Bâtir</p><p>La réponse</p></div><div class="p"><p class="gros z" style="--s:32">Remettre</p><p>Fichiers et accès</p></div></div>
+        <div class="s-forme m"><p class="gros z" style="--s:60">Poser la question</p><div class="s-champs"><div><span>Nom</span><i>Prénom et nom</i></div><div><span>Adresse électronique</span><i>nom@exemple.fr</i></div></div><span class="s-bouton">Envoyer la question</span></div>
+        <div class="s-pied p"><span>Mentions légales</span><svg><use href="#petit"/></svg><span>Données personnelles</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bloc p note page-note"><h3 class="t3">Couper la&nbsp;page en&nbsp;deux</h3><p class="court">Un verbe par écran. Chaque bloc de gauche a son égal à droite. Le nom vient avant l’emblème immense.</p></div>
+
+  <!-- Téléphones -->
+  <div class="deux" id="page-telephone">
+    <div class="fond-page v">
+      <div class="format tel" style="--r:390/844;--l:390" role="img" aria-label="Page d’accueil sur téléphone, version sombre">
+        <div class="toile j"><div class="t-barre p"><span>Domaines</span><span>Écrire</span></div><div class="t-tete p"><div class="dessous" style="--h:calc(var(--u)*232)"><svg><use href="#embleme"/></svg></div><p class="nom z" style="--s:62;line-height:.92;text-align:center">Les cents<br>billions</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Choisir un expert</p><p>Un par domaine.</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Garder une équipe</p><p>La même, du début à la fin.</p></div></div>
+      </div>
+    </div>
+    <div class="fond-page v">
+      <div class="format tel" style="--r:390/844;--l:390" role="img" aria-label="Formulaire sur téléphone, version claire">
+        <div class="toile m"><div class="t-barre c"><span>Domaines</span><span>Écrire</span></div><div class="t-tete c" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:46;color:var(--malachite)">Poser la question</p><div class="t-champ"><span>Nom</span><i>Prénom et nom</i></div><div class="t-champ"><span>Adresse électronique</span><i>nom@exemple.fr</i></div><div class="t-champ"><span>Problème à résoudre</span><i style="height:calc(var(--u)*120);padding-top:calc(var(--u)*22);place-items:start">Une phrase suffit</i></div><span class="s-bouton">Envoyer la question</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="deux">
+    <div class="bloc p note"><h3 class="t3">Passer en version sombre</h3><p class="court">Soir, outils de travail. Fond Malachite profonde, texte Poudre.</p></div>
+    <div class="bloc p note"><h3 class="t3">Passer en version claire</h3><p class="court">Documents, formulaires, longues lectures. Fond Poudre, titre Malachite.</p></div>
+  </div>
+
+  <!-- Contrôles réels -->
+  <div class="bloc m" id="controles" style="--n:9;padding-block:96px;gap:44px">
+    <h3 class="t2">Essayer un&nbsp;formulaire</h3>
+    <form id="demande" novalidate>
+      <fieldset><legend class="petit">Choisir un domaine</legend>
+        <div class="choix">
+          <label><input type="radio" name="domaine" value="Site web" checked><span><svg class="picto" aria-hidden="true"><use href="#i-site"/></svg>Site web</span></label>
+          <label><input type="radio" name="domaine" value="Plan 3D"><span><svg class="picto" aria-hidden="true"><use href="#i-plan"/></svg>Plan 3D</span></label>
+          <label><input type="radio" name="domaine" value="Automatisation"><span><svg class="picto" aria-hidden="true"><use href="#i-auto"/></svg>Automatisation</span></label>
+          <label><input type="radio" name="domaine" value="Visuel"><span><svg class="picto" aria-hidden="true"><use href="#i-visuel"/></svg>Visuel</span></label>
+        </div>
+      </fieldset>
+      <div class="deux champs">
+        <div class="champ"><label class="petit" for="champ-nom">Nom</label><input id="champ-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" aria-describedby="manque-nom" required><p class="etat" id="manque-nom" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter le nom.</span></p></div>
+        <div class="champ"><label class="petit" for="champ-adresse">Adresse électronique</label><input id="champ-adresse" name="adresse" type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.fr" aria-describedby="manque-adresse" required><p class="etat" id="manque-adresse" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter l’adresse&nbsp;: il manque le @.</span></p></div>
+      </div>
+      <button class="bouton" type="submit">Envoyer la question</button>
+      <p class="etat" id="retour" role="status"></p>
+    </form>
+  </div>
+  <div class="bloc p note" style="--n:2"><h3 class="t3">Distinguer le bouton du champ</h3><p class="court" style="max-width:34em">Bouton&nbsp;: deux coins coupés, un verbe, des couleurs qui s’inversent au survol. Champ&nbsp;: bloc plein, un nom en étiquette. Erreur&nbsp;: une icône et une phrase, sans rouge. Formulaire d’exemple, rien n’est envoyé.</p></div>
+</section>
+
+<!-- ==================== 11. LIVRER ==================== -->
+<section class="chapitre" id="livrer" aria-labelledby="t-livrer">
+  <header class="pile">
+    <div class="verbe p"><h2 class="t1" id="t-livrer">Livrer</h2></div>
+  </header>
+
+  <!-- Rapport Power BI -->
+  <div class="pile" id="rapport">
+    <h3 class="bloc m t2" style="--n:2">Rapport Power&nbsp;BI</h3>
+    <div class="format rapport" style="--l:1280" role="group" aria-label="Rapport d’exemple, 1280 × 720 : 300 demandes reçues, 264 closes, 36 en cours. Données fictives.">
+      <div class="toile">
+        <div class="r-tete"><span>Année 2026</span><p><svg aria-hidden="true"><use href="#petit"/></svg>Suivre les demandes</p><span>Exemple, données fictives</span></div>
+        <div class="r-cles"><div class="m"><b>300</b><span>Reçues</span></div><div class="p"><b>264</b><span>Closes</span></div><div class="p"><b>36</b><span>En cours</span></div><div class="m"><b>88&nbsp;%</b><span>Part close</span></div></div>
+        <div class="r-mois"><p>Demandes reçues par mois. En foncé&nbsp;: le mois le plus haut.</p><div><span style="--v:18"><i>18</i>Janv.</span><span style="--v:22"><i>22</i>Févr.</span><span style="--v:27"><i>27</i>Mars</span><span style="--v:24"><i>24</i>Avr.</span><span style="--v:31"><i>31</i>Mai</span><span style="--v:29"><i>29</i>Juin</span><span style="--v:16"><i>16</i>Juil.</span><span style="--v:12"><i>12</i>Août</span><span style="--v:33"><i>33</i>Sept.</span><span style="--v:36"><i class="max">36</i>Oct.</span><span style="--v:30"><i>30</i>Nov.</span><span style="--v:22"><i>22</i>Déc.</span></div></div>
+        <div class="r-bas">
+          <div class="r-parts"><p>Demandes par domaine</p><div><span style="flex:96;background:var(--malachite);color:var(--poudre)"><b>96</b>Site web</span><span style="flex:84;background:var(--veine)"><b>84</b>Automatisation</span><span style="flex:66;background:var(--profonde);color:var(--poudre)"><b>66</b>Plan 3D</span><span style="flex:54;background:var(--strate)"><b>54</b>Visuel</span></div></div>
+          <table class="r-table"><thead><tr><th scope="col">Domaine</th><th scope="col">Reçues</th><th scope="col">Closes</th><th scope="col">En cours</th></tr></thead><tbody><tr><th scope="row">Site web</th><td>96</td><td>84</td><td>12</td></tr><tr><th scope="row">Automatisation</th><td>84</td><td>75</td><td>9</td></tr><tr><th scope="row">Plan 3D</th><td>66</td><td>57</td><td>9</td></tr><tr><th scope="row">Visuel</th><td>54</td><td>48</td><td>6</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="deux">
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Écrire dans le&nbsp;bloc</h4><p class="texte">Placer le chiffre dans la barre, ou juste à côté. Six tons au plus, du premier au sixième&nbsp;: Malachite, Veine, Profonde, Strate, Socle, Éclat. Réunir le reste sous «&nbsp;Autres&nbsp;».</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Changer de&nbsp;police</h4><p class="texte">Dans Power&nbsp;BI, prendre Segoe&nbsp;UI&nbsp;: Geologica serait remplacée à l’export. Poser l’emblème en image. Un bon ou un mauvais résultat se dit par un mot, jamais par une couleur.</p></div>
+    </div>
+    <div class="commandes"><button type="button" data-theme="clair">Copier le thème clair</button><button type="button" data-theme="sombre">Copier le thème sombre</button></div>
+    <p class="bloc p chapeau" style="--n:1" id="theme-copie" role="status">Thèmes à essayer dans Power&nbsp;BI avant tout envoi.</p>
+  </div>
+
+  <!-- Carte -->
+  <div class="pile" id="carte">
+    <h3 class="bloc m t2" style="--n:2">Carte de&nbsp;visite</h3>
+    <div class="deux clair">
+      <div class="bloc v" style="--n:6;--nm:4;gap:0"><div class="format carte" style="--r:85/55;--l:85" role="img" aria-label="Recto de la carte : l’emblème et le nom, en Poudre sur Malachite"><div class="toile m"><div class="centre"><div class="dessous" style="--h:calc(var(--u)*27)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div></div></div><i class="tranche" style="background:var(--poudre)"></i></div>
+      <div class="bloc v" style="--n:6;--nm:4;gap:0"><div class="format carte" style="--r:85/55;--l:85" role="img" aria-label="Verso de la carte, exemple : Prénom Nom, expert plans 3D, adresse et téléphone de chaque côté de l’axe"><div class="toile c verso"><p class="gros z" style="--s:5.6;color:var(--malachite)">Prénom Nom</p><div class="v-axe"><p>Expert<br>Plans 3D</p><p>nom@exemple.fr<br>06 39 98 00 00</p></div></div></div><i class="tranche" style="background:var(--malachite)"></i></div>
+    </div>
+    <div class="bloc p note"><h4 class="t3">Teinter la&nbsp;tranche</h4><p class="court">85 × 55&nbsp;mm. Papier épais, mat et froid. Recto en ton direct. Coins droits. Coordonnées d’exemple.</p></div>
+  </div>
+
+  <!-- Devis -->
+  <div class="pile" id="devis">
+    <h3 class="bloc m t2" style="--n:2">Devis</h3>
+    <div class="fond-page v">
+      <article class="format devis" style="--r:210/297;--l:210" aria-label="Devis d’exemple, au format A4. Prix fictifs.">
+        <div class="toile">
+          <div class="d-tete m"><div class="cote" style="--h:calc(var(--u)*24)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+          <div class="d-deux"><div><b>Devis 2026-001, exemple</b><p>Établi le 29&nbsp;décembre&nbsp;2026</p><p>Valable jusqu’au 28&nbsp;janvier&nbsp;2027</p></div><div><b>Nom du client, exemple</b><p>12, rue de l’Exemple</p><p>75000 Paris</p></div></div>
+          <div class="d-lignes"><div class="d-ligne d-entete"><span>Travail</span><span>Prix hors taxes</span></div><div class="d-ligne"><p><b>Site web</b>Dessiner et coder cinq pages</p><span>2&nbsp;400,00&nbsp;€</span></div><div class="d-ligne"><p><b>Plan 3D</b>Modéliser un local de 80&nbsp;m²</p><span>900,00&nbsp;€</span></div><div class="d-ligne"><p><b>Automatisation</b>Relier trois tableaux à Power&nbsp;BI</p><span>1&nbsp;200,00&nbsp;€</span></div><div class="d-ligne"><p><b>Visuel</b>Composer une affiche, quatre formats</p><span>500,00&nbsp;€</span></div></div>
+          <div class="d-total"><div class="j"><p><span>Total hors taxes</span><span>5&nbsp;000,00&nbsp;€</span></p><p><span>TVA, 20&nbsp;%</span><span>1&nbsp;000,00&nbsp;€</span></p></div><div class="p"><p class="gros z" style="--s:9.2">6&nbsp;000,00&nbsp;€</p><p>Total, taxes comprises</p></div></div>
+          <div class="d-deux"><div><b>Commencer</b><p>Verser 30&nbsp;%, soit 1&nbsp;800,00&nbsp;€.</p></div><div><b>Livrer</b><p>Quatre semaines après le versement.</p></div></div>
+          <div class="d-signer"><div class="j"><b>Client</b><br>Date et signature</div><div class="j"><b>Agence</b><br>Date et signature</div></div>
+          <p class="d-pied" style="text-wrap:balance">Forme juridique, SIRET, TVA et assurance&nbsp;: à&nbsp;compléter</p>
+        </div>
+      </article>
+    </div>
+    <div class="bloc p note"><h4 class="t3">Aligner les&nbsp;prix</h4><p class="court">A4. À gauche le travail, à droite le prix. Un seul total en foncé. Prix fictifs&nbsp;: 5&nbsp;000 + 1&nbsp;000 = 6&nbsp;000&nbsp;€.</p></div>
+  </div>
+
+  <!-- Présentation -->
+  <div class="pile" id="presentation">
+    <h3 class="bloc m t2" style="--n:2">Présentation</h3>
+    <div class="deux ecrans">
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 1 : l’emblème et le nom"><div class="toile m"><div class="centre" style="gap:calc(var(--u)*70)"><svg style="width:calc(var(--u)*500);height:calc(var(--u)*500)"><use href="#embleme"/></svg><p class="nom z" style="--s:150">Les cents billions</p></div></div></div>
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 2 : Constater, trois tableaux ; Viser, un seul rapport"><div class="toile e-deux"><div class="p"><p class="gros z" style="--s:112">Constater</p><p class="dit z" style="--s:54">Trois tableaux.<br>Deux totaux.</p></div><div class="m"><p class="gros z" style="--s:112">Viser</p><p class="dit z" style="--s:54">Un rapport.<br>Un total.</p></div></div></div>
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 3 : quatre semaines, Nommer, Relier, Montrer, Remettre"><div class="toile e-plan"><div class="p"><p class="gros z" style="--s:100">Livrer en quatre semaines</p></div><div class="e-semaines"><div class="m"><b class="chiffre z" style="--s:170">1</b><p>Nommer</p></div><div class="m"><b class="chiffre z" style="--s:170">2</b><p>Relier</p></div><div class="m"><b class="chiffre z" style="--s:170">3</b><p>Montrer</p></div><div class="m"><b class="chiffre z" style="--s:170">4</b><p>Remettre</p></div></div></div></div>
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 4 : Décider, dans l’ouverture de l’emblème immense"><div class="toile m"><svg class="immense" style="width:calc(var(--u)*1950);height:calc(var(--u)*1950);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*30)"><p class="gros z" style="--s:130">Décider</p><p class="dit z" style="--s:54">Répondre<br>avant vendredi.</p></div></div></div>
+    </div>
+    <div class="deux">
+      <div class="bloc p note"><h4 class="t3">Montrer une&nbsp;idée</h4><p class="court">Six mots par écran, au plus.<br>Le reste se dit à voix haute.</p></div>
+      <div class="bloc p note"><h4 class="t3">Ouvrir sur l’axe</h4><p class="court">Entrer une fois au début. Passer d’un écran à l’autre en 640&nbsp;ms.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 12. RETENIR ==================== -->
+<section class="chapitre" id="retenir" aria-labelledby="t-retenir">
+  <header class="pile">
+    <div class="verbe m"><h2 class="t1" id="t-retenir">Retenir</h2></div>
+  </header>
+  <ol class="deux regles">
+    <li class="bloc p"><h3 class="t3">Garder l’axe</h3><p class="court">Un bloc à gauche, son égal à droite.</p></li>
+    <li class="bloc p"><h3 class="t3">Séparer de 6&nbsp;px</h3><p class="court">Un vide, jamais un filet.</p></li>
+    <li class="bloc p"><h3 class="t3">Poser le&nbsp;nom d’abord</h3><p class="court">L’emblème seul vient après.</p></li>
+    <li class="bloc p"><h3 class="t3">Laisser huit modules</h3><p class="court">Un quart de la hauteur, tout autour.</p></li>
+    <li class="bloc p"><h3 class="t3">Refuser le&nbsp;rond</h3><p class="court">Cerclé, le cent devient une pièce.</p></li>
+    <li class="bloc p"><h3 class="t3">Agrandir le&nbsp;signe</h3><p class="court">Immense et coupé, le dos presque entier.</p></li>
+    <li class="bloc p"><h3 class="t3">Rester dans le&nbsp;vert</h3><p class="court">Huit tons, une teinte, aucun accent.</p></li>
+    <li class="bloc p"><h3 class="t3">Couper à&nbsp;45°</h3><p class="court">Deux coins opposés, pour les boutons.</p></li>
+    <li class="bloc p"><h3 class="t3">Annoncer en&nbsp;capitales</h3><p class="court">Expliquer en minuscules.</p></li>
+    <li class="bloc p"><h3 class="t3">Choisir un&nbsp;verbe</h3><p class="court">À l’infinitif, six mots au plus.</p></li>
+    <li class="bloc p"><h3 class="t3">Ouvrir en 640&nbsp;ms</h3><p class="court">Deux moitiés, ensemble, sans fondu.</p></li>
+    <li class="bloc p"><h3 class="t3">Ne rien inventer</h3><p class="court">Ni client, ni chiffre, ni portrait.</p></li>
+  </ol>
+
+  <ul class="fichiers clair">
+    <li><a href="logo.svg" download><span><b>Télécharger <br class="m-seul">logo.svg</b></span></a></li>
+    <li><a href="petit.svg" download><span><b>Télécharger <br class="m-seul">petit.svg</b></span></a></li>
+    <li><a href="construction.svg"><span>Voir la construction</span></a></li>
+    <li><a href="specimen.html"><span>Voir la police</span></a></li>
+    <li><a href="nuancier.html"><span>Voir les couleurs</span></a></li>
+    <li><a href="animations.html"><span>Voir les animations</span></a></li>
+  </ul>
+
+  <div class="silence m" id="fin"><svg class="immense fp" aria-hidden="true"><use href="#embleme"/></svg></div>
+</section>
+</main>
+
+<script>
+/* Un seul geste : deux moitiés s’écartent de l’axe, ensemble, de la même distance.
+   Unités de l’emblème : 1280 de côté, axe à x = 0. */
+const COURBE='cubic-bezier(.86,0,.07,1)', TEMPS=640;
+const FERME=70;      /* demi-largeur de la fente contre le blanc : à cet écart, le C est plein */
+const PERCE=12;      /* demi-largeur de la fente au sommet : à cet écart, la coupe traverse */
+const PENTE=58/320;  /* pente des bords de la fente */
+const calme=matchMedia('(prefers-reduced-motion:reduce)'), etroit=matchMedia('(max-width:820px)');
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const glisser=(n,de,vers,delay=0,duration=TEMPS)=>n.animate({transform:[de,vers]},{delay,duration,easing:COURBE,fill:'both'});
+
+/* ---------- Le nom : crénage de police.md, puis deux portes là où il s’anime ---------- */
+const CRENAGE={ES:-7,CE:8,NT:4,TS:-6,BI:2,IL:-9,IO:4,ON:4,NS:-13};
+$$('.nom').forEach(nom=>{
+  [...nom.childNodes].forEach(n=>{
+    if(n.nodeType!==3)return;
+    const f=document.createDocumentFragment(),s=n.textContent;
+    [...s].forEach((l,i)=>{const k=CRENAGE[(l+(s[i+1]||'')).toUpperCase()];if(k){const e=document.createElement('span');e.style.letterSpacing=`${(k-10)/1000}em`;e.textContent=l;f.append(e)}else f.append(l)});
+    n.replaceWith(f);
+  });
+  if('porte' in nom.dataset)for(const c of ['mot','porte','porte']){const w=document.createElement('span');w.className=c;w.append(...nom.childNodes);nom.append(w)}
+  if(!nom.matches('h1'))nom.setAttribute('role','img');
+  nom.setAttribute('aria-label','Les cents billions');
+});
+
+/* ---------- Entrer ---------- */
+const creerEntree=r=>({
+  anims:[],
+  preparer(){
+    this.arreter();
+    this.anims=[
+      glisser($('.dos',r),`translateX(${FERME}px)`,'translateX(0px)'),
+      glisser($('.lames',r),`translateX(${-FERME}px)`,'translateX(0px)'),
+      glisser($('.recul',r),'scale(24)','scale(1)',480),
+      glisser($('.nom>.porte',r),'translateX(calc(-50% + .03em - 1px))','translateX(0px)',960), /* bord droit */
+      glisser($('.porte>.porte',r),'translateX(calc(100% + 2px))','translateX(0px)',960),       /* bord gauche */
+      glisser($('.mot',r),'translateX(calc(-50% - .03em - 1px))','translateX(0px)',960)         /* la somme des trois vaut zéro */
+    ];
+    this.anims.forEach(a=>a.pause());
+  },
+  arreter(){this.anims.forEach(a=>a.cancel());this.anims=[]},
+  jouer(v=1){
+    if(calme.matches){ /* deux images fixes : l’emblème, puis l’emblème et son nom */
+      const nom=$('.nom',r);this.arreter();nom.style.visibility='hidden';
+      return pause(TEMPS).then(()=>nom.style.visibility='');
+    }
+    this.preparer();
+    this.anims.forEach(a=>{a.playbackRate=v;a.play()});
+    Promise.all(this.anims.map(a=>a.finished)).then(()=>this.arreter(),()=>{});
+  }
+});
+const entree=creerEntree($('#scene-entree')), ouverture=creerEntree($('#entree-charte'));
+
+/* ---------- Passer : l’écran sortant est coupé sur l’axe, avec la pente de la fente ---------- */
+const bordLame=(s,saillie,coude)=>`polygon(${s<0?'0 0':'100% 0'},calc(50% - ${s*(saillie+1)}px) 0,calc(50% - ${s}px) calc(50% - ${coude}px),calc(50% - ${s}px) calc(50% + ${coude}px),calc(50% - ${s*(saillie+1)}px) 100%,${s<0?'0 100%':'100% 100%'})`;
+function trancher(scene,sortant,entrant,v=1){
+  const couche=etroit.matches, L=scene.clientWidth, H=scene.clientHeight;
+  sortant.hidden=true;entrant.hidden=false;
+  if(calme.matches)return{fin:Promise.resolve(),finir(){},anims:[]};
+  const coude=H*.325, saillie=couche?0:(H/2-coude)*PENTE;
+  const moitie=s=>{const r='calc(50% - 1px)';return couche?(s<0?`inset(0 0 ${r} 0)`:`inset(${r} 0 0 0)`):(s<0?`inset(0 ${r} 0 0)`:`inset(0 0 0 ${r})`)};
+  const course=couche?H/2+3:L/2+saillie+3, axe=couche?'Y':'X';
+  const couches=[], teinte=getComputedStyle(sortant).backgroundColor;
+  for(const type of ['fond-volet','matiere'])for(const s of [-1,1]){
+    const n=document.createElement('div');n.className=type;n.setAttribute('aria-hidden','true');
+    if(type==='fond-volet'){n.style.background=teinte;n.style.clipPath=couche?moitie(s):bordLame(s,saillie,coude)}
+    else{const c=sortant.cloneNode(true);c.hidden=false;[c,...$$('[id]',c)].forEach(e=>e.removeAttribute('id'));n.append(c);n.style.clipPath=moitie(s)}
+    n.dataset.sens=s;scene.append(n);couches.push(n);
+  }
+  const anims=couches.map(n=>glisser(n,`translate${axe}(0px)`,`translate${axe}(${n.dataset.sens*course}px)`));
+  anims.forEach(a=>a.playbackRate=v);
+  const nettoyer=()=>couches.forEach(n=>n.remove());
+  return{anims,fin:Promise.all(anims.map(a=>a.finished)).then(nettoyer,nettoyer),finir:nettoyer};
+}
+const passage={
+  ouvert:false,cours:null,
+  jouer(v=1){
+    this.cours?.finir();
+    const a=$('#ecran-signe'),b=$('#ecran-verbes');
+    this.cours=trancher($('#scene-transition'),this.ouvert?b:a,this.ouvert?a:b,v);
+    this.ouvert=!this.ouvert;return this.cours;
+  }
+};
+
+/* ---------- Attendre : la fente se ferme, puis se rouvre ---------- */
+const attente={
+  anims:[],vitesse:1,active:true,visible:false,
+  lancer(){
+    this.anims.forEach(a=>a.cancel());this.anims=[];
+    if(calme.matches)return;
+    const s=$('#signe-attente'),pas=x=>[
+      {transform:'translateX(0px)',offset:0},                         /* le logo, tenu 480 ms */
+      {transform:'translateX(0px)',offset:.25,easing:COURBE},         /* il se ferme en 640 ms */
+      {transform:`translateX(${x}px)`,offset:.58333},                 /* il reste plein 160 ms */
+      {transform:`translateX(${x}px)`,offset:.66667,easing:COURBE},   /* il se rouvre en 640 ms */
+      {transform:'translateX(0px)',offset:1}];
+    this.anims=[$('.dos',s).animate(pas(FERME),{duration:1920,iterations:Infinity}),$('.lames',s).animate(pas(-FERME),{duration:1920,iterations:Infinity})];
+    this.anims.forEach(a=>a.playbackRate=this.vitesse);
+  },
+  arreter(){ /* finir le tour : le signe s’arrête toujours sur le logo */
+    this.anims.forEach(a=>{const t=a.effect.getComputedTiming();a.effect.updateTiming({iterations:(t.currentIteration||0)+1})});
+  },
+  reprendre(){this.anims.some(a=>a.playState==='running')?this.anims.forEach(a=>a.effect.updateTiming({iterations:Infinity})):this.lancer()},
+  accorder(){
+    const joue=this.active&&this.visible;
+    if(joue&&!this.anims.some(a=>a.playState==='running'))this.anims.some(a=>a.playState==='paused')?this.anims.forEach(a=>a.play()):this.lancer();
+    if(!this.visible&&this.active)this.anims.forEach(a=>a.playState==='running'&&a.pause()); /* rien ne tourne hors de l’écran */
+  }
+};
+
+/* ---------- Charger : la coupe avance avec le chiffre ---------- */
+const chargement={
+  p:100,jeton:0,cours:null,coup:null,
+  ecart:p=>FERME-(FERME-PERCE)*p/100, /* 0 : bloc plein ; 100 : la coupe atteint les deux sommets */
+  poser(p){
+    this.p=p;const e=this.ecart(p),j=$('#jauge');
+    $('.dos',j).style.transform=`translateX(${e}px)`;$('.lames',j).style.transform=`translateX(${-e}px)`;
+    $('#nombre').textContent=Math.round(p);j.setAttribute('aria-valuenow',Math.round(p));
+  },
+  async vers(cible,v=1,jeton=this.jeton){
+    if(calme.matches){this.poser(cible);return pause(TEMPS)}
+    const de=this.p,j=$('#jauge'),t=x=>`translateX(${x}px)`,a=this.ecart(de),b=this.ecart(cible);
+    const anims=[glisser($('.dos',j),t(a),t(b)),glisser($('.lames',j),t(-a),t(-b))];
+    anims.forEach(x=>x.playbackRate=v);
+    const compter=()=>{if(jeton!==this.jeton||anims[0].playState!=='running')return;$('#nombre').textContent=Math.round(de+(cible-de)*(anims[0].effect.getComputedTiming().progress||0));requestAnimationFrame(compter)};
+    requestAnimationFrame(compter);
+    this.coup=anims;
+    try{await Promise.all(anims.map(x=>x.finished))}catch{return} /* coup interrompu par une relance */
+    if(jeton===this.jeton)this.poser(cible);
+    anims.forEach(x=>x.cancel());
+  },
+  async jouer(v=1){
+    const jeton=++this.jeton,scene=$('#scene-chargement'),a=$('#ecran-charge'),b=$('#ecran-ouvert');
+    this.coup?.forEach(x=>x.cancel());this.cours?.finir();this.poser(0);
+    if(!b.hidden){this.cours=trancher(scene,b,a,v);await this.cours.fin}
+    for(const c of [18,37,62,84,100]){ /* démonstration : ici arrivent les vraies valeurs */
+      await pause(160/v);if(jeton!==this.jeton)return;
+      await this.vers(c,v,jeton);if(jeton!==this.jeton)return;
+    }
+    await pause(160/v);if(jeton!==this.jeton)return;
+    this.cours=trancher(scene,a,b,v);
+  }
+};
+
+/* ---------- Commandes des scènes ---------- */
+const clic=(id,f)=>document.getElementById(id).addEventListener('click',f);
+clic('rejouer-entree',()=>entree.jouer());
+clic('ralentir-entree',()=>entree.jouer(.25));
+clic('rejouer-transition',()=>passage.jouer());
+clic('ralentir-transition',()=>passage.jouer(.25));
+clic('rejouer-attente',e=>{
+  attente.active=!attente.active;
+  e.currentTarget.textContent=attente.active?'Arrêter l’attente':'Relancer l’attente';
+  $('#signe-attente').setAttribute('aria-label',attente.active?'Attente en cours':'Attente terminée');
+  $('#texte-attente').textContent=attente.active?'Attendre la réponse.':'Lire la réponse.';
+  attente.active?attente.reprendre():attente.arreter();
+});
+clic('ralentir-attente',e=>{
+  attente.vitesse=attente.vitesse===1?.25:1;
+  e.currentTarget.textContent=attente.vitesse===1?'Ralentir l’attente':'Rétablir la vitesse';
+  attente.anims.forEach(a=>a.updatePlaybackRate(attente.vitesse));
+});
+clic('rejouer-chargement',()=>chargement.jouer());
+clic('ralentir-chargement',()=>chargement.jouer(.25));
+const accorderCalme=()=>{$('#texte-attente').hidden=!calme.matches;$$('.ralentir').forEach(b=>b.hidden=calme.matches)};
+calme.addEventListener('change',()=>{accorderCalme();attente.lancer();attente.accorder()});accorderCalme();
+
+/* ---------- Têtes de chapitre : deux volets, une seule fois ---------- */
+const volets=new Map();
+const guetVolets=new IntersectionObserver(l=>l.forEach(({target:t,isIntersecting,intersectionRatio:r})=>{
+  if(calme.matches){guetVolets.disconnect();return}
+  if(isIntersecting&&!volets.has(t)){
+    const H=t.clientHeight,coude=H*.325,saillie=(H/2-coude)*PENTE,fond=t.classList.contains('p')?'--malachite':'--profonde';
+    volets.set(t,[-1,1].map(s=>{const n=document.createElement('i');n.className='volet';n.dataset.sens=s;n.style.background=`var(${fond})`;n.style.clipPath=etroit.matches?`inset(${s<0?'0 0 calc(50% - 1px)':'calc(50% - 1px) 0 0'} 0)`:bordLame(s,saillie,coude);t.append(n);return n}));
+  }
+  if(r>=.6&&volets.get(t)?.length){
+    const v=volets.get(t),c=etroit.matches?t.clientHeight/2+3:t.clientWidth/2+t.clientHeight*.175*PENTE+3,axe=etroit.matches?'Y':'X';
+    volets.set(t,[]);guetVolets.unobserve(t);
+    Promise.all(v.map(n=>glisser(n,`translate${axe}(0px)`,`translate${axe}(${n.dataset.sens*c}px)`).finished)).then(()=>v.forEach(n=>n.remove()));
+  }
+}),{threshold:[0,.6]});
+$$('.verbe').forEach(t=>guetVolets.observe(t));
+
+/* ---------- Scènes : jouées une fois à l’arrivée, arrêtées hors de l’écran ---------- */
+if(!calme.matches){
+  ouverture.preparer();
+  Promise.race([document.fonts.load('900 100px Geologica'),pause(600)]).then(()=>ouverture.jouer(),()=>ouverture.jouer());
+  const vues=new Set();
+  const guet=new IntersectionObserver(l=>l.forEach(({target:{id},isIntersecting})=>{
+    if(id==='scene-attente'){attente.visible=isIntersecting;attente.accorder()}
+    if(!isIntersecting||vues.has(id))return;vues.add(id);
+    if(id==='scene-entree')entree.jouer();
+    if(id==='scene-transition'&&!passage.cours)passage.jouer();
+    if(id==='scene-chargement'&&!chargement.jeton)chargement.jouer();
+  }),{threshold:.5});
+  ['scene-entree','scene-transition','scene-attente','scene-chargement'].forEach(id=>guet.observe(document.getElementById(id)));
+}
+
+/* ---------- Barre d’axe : chapitre lu, voisins de chaque côté ---------- */
+{
+  const l=[$('#ouverture'),$('#sommaire'),...$$('.chapitre')],nom=e=>e.id==='ouverture'?'Ouverture':e.id==='sommaire'?'Sommaire':$('.t1',e).textContent;
+  const situer=e=>{
+    const i=l.indexOf(e),av=l[Math.max(0,i-1)],ap=l[i+1]||l[0];
+    $('#avant').textContent=nom(av);$('#avant').href='#'+av.id;
+    $('#apres').textContent=l[i+1]?nom(ap):'Remonter';$('#apres').href='#'+ap.id;
+    $('#ici span').textContent=nom(e);
+  };
+  const guet=new IntersectionObserver(x=>x.forEach(e=>e.isIntersecting&&situer(e.target)),{rootMargin:'-49% 0px -50% 0px'});
+  l.slice(1).forEach(e=>guet.observe(e));
+}
+
+/* ---------- Copier un code, copier un thème ---------- */
+const secours=texte=>{ /* si le presse-papiers moderne est refusé, par exemple pour un fichier ouvert sans serveur */
+  const foyer=document.activeElement,z=document.createElement('textarea');
+  z.value=texte;z.readOnly=true;z.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(z);z.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  z.remove();foyer?.focus({preventScroll:true});return ok};
+const copier=async(texte,ou,oui)=>{let ok=true;try{await navigator.clipboard.writeText(texte)}catch{ok=secours(texte)}$(ou).textContent=ok?oui:`Copie refusée par le navigateur. ${texte.length<20?'Code : '+texte:'Ouvrir couleurs.md.'}`;return ok};
+$$('.code').forEach(b=>{
+  const code=b.textContent;let retour;
+  b.setAttribute('aria-label',`Copier le code ${code}`);
+  b.addEventListener('click',async()=>{
+    const ok=await copier(code,'#copie',`Code copié : ${code}`);
+    b.style.minWidth=b.offsetWidth+'px';b.textContent=ok?'Copié':'Refusé'; /* la réponse se lit là où l’on a cliqué */
+    clearTimeout(retour);retour=setTimeout(()=>{b.textContent=code;b.style.minWidth=''},1600);
+  });
+});
+const classes=c=>({callout:{fontFace:'Segoe UI Semibold',fontSize:40,color:c},title:{fontFace:'Segoe UI Semibold',fontSize:14,color:c},header:{fontFace:'Segoe UI Semibold',fontSize:12,color:c},label:{fontFace:'Segoe UI',fontSize:10,color:c}});
+const THEMES={
+  clair:{name:'Les cents billions, Trancher clair',dataColors:['#1F6A57','#9CC7B3','#0A2A23','#65A68D','#144B3E','#2E896E'],good:'#0A2A23',neutral:'#2E896E',bad:'#1F6A57',maximum:'#0A2A23',center:'#2E896E',minimum:'#9CC7B3',null:'#C3D6CB',firstLevelElements:'#0A2A23',secondLevelElements:'#1F6A57',thirdLevelElements:'#C3D6CB',fourthLevelElements:'#1F6A57',background:'#E1ECE5',secondaryBackground:'#C3D6CB',tableAccent:'#1F6A57',textClasses:classes('#0A2A23')},
+  sombre:{name:'Les cents billions, Trancher sombre',dataColors:['#65A68D','#144B3E','#E1ECE5','#1F6A57','#9CC7B3','#2E896E'],good:'#E1ECE5',neutral:'#65A68D',bad:'#9CC7B3',maximum:'#E1ECE5',center:'#65A68D',minimum:'#1F6A57',null:'#144B3E',firstLevelElements:'#E1ECE5',secondLevelElements:'#9CC7B3',thirdLevelElements:'#144B3E',fourthLevelElements:'#9CC7B3',background:'#0A2A23',secondaryBackground:'#144B3E',tableAccent:'#65A68D',textClasses:classes('#E1ECE5')}
+};
+$$('[data-theme]').forEach(b=>b.addEventListener('click',()=>copier(JSON.stringify(THEMES[b.dataset.theme],null,2),'#theme-copie',`Thème ${b.dataset.theme} copié. Coller dans un fichier .json.`)));
+
+/* ---------- Formulaire d’exemple : une icône et une phrase, rien n’est envoyé ---------- */
+const juger=c=>{
+  const ok=c.checkValidity(),mot=$('#manque-'+c.name);
+  if(c.type==='email')$('span',mot).textContent=!c.value?'Compléter l’adresse.':c.value.includes('@')?'Compléter l’adresse, avant ou après le @.':'Compléter l’adresse : il manque le @.'; /* dire ce qui manque vraiment */
+  c.setAttribute('aria-invalid',String(!ok));mot.hidden=ok;return ok};
+$('#demande').addEventListener('submit',e=>{
+  e.preventDefault();
+  const faux=$$('.champ input').filter(c=>!juger(c));
+  if(faux.length){$('#retour').textContent='';faux[0].focus();return}
+  $('#retour').textContent=`Domaine retenu : ${new FormData(e.target).get('domaine')}. Formulaire d’exemple, rien n’est parti.`;
+});
+$$('.champ input').forEach(c=>c.addEventListener('input',()=>c.hasAttribute('aria-invalid')&&juger(c)));
+
+/* ---------- Tailles réellement affichées dans l’échelle ---------- */
+const tailles=()=>$$('[data-taille]').forEach(e=>e.textContent=Math.round(parseFloat(getComputedStyle(e).fontSize)));
+tailles();addEventListener('resize',tailles);
+
+/* ---------- Impression : états finaux, rien de caché ---------- */
+addEventListener('beforeprint',()=>{guetVolets.disconnect();$$('.volet,.fond-volet,.matiere').forEach(n=>n.remove());ouverture.arreter();entree.arreter();chargement.poser(100)});
+</script>
+</body>
+</html>

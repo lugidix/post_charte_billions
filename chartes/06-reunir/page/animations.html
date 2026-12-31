@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quatre signes arrivent : les mouvements des cents billions</title>
+<meta name="description" content="Entrée du logo, passage d’un écran à l’autre, attente et chargement : quatre mouvements autour d’un carré vide.">
+<meta name="theme-color" content="#E26C94">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/familjen-grotesk@6.0.1/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Afacad Flux";font-weight:100 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/afacad-flux@6.0.1/files/afacad-flux-latin-wght-normal.woff2) format("woff2-variations")}
+/* secours ramenés à la largeur de nos polices */
+@font-face{font-family:"Titre secours";font-weight:400 700;src:local("Franklin Gothic Medium");size-adjust:100%;ascent-override:102.5%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Titre secours 2";font-weight:400 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:90.4%;ascent-override:113.4%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:100 1000;src:local("Tw Cen MT");size-adjust:99%;ascent-override:101%;descent-override:33.6%;line-gap-override:0%}
+@font-face{font-family:"Texte secours 2";font-weight:100 1000;src:local("Arial"),local("ArialMT");size-adjust:87.8%;ascent-override:113.9%;descent-override:37.9%;line-gap-override:0%}
+
+:root{
+  --pivoine:#E26C94;--encre:#1C1819;--blanc:#FFFFFF;--banquise:#BBD8E3;--buvard:#FBE3EA;
+  --titres:"Familjen Grotesk","Titre secours","Titre secours 2",sans-serif;
+  --textes:"Afacad Flux","Texte secours","Texte secours 2",sans-serif;
+  --pose:cubic-bezier(.16,.84,.28,1); /* la seule courbe */
+  --long:900ms;--court:200ms;--pas:90ms;
+  --bord:clamp(20px,2.22vw,36px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;color:var(--encre);background:var(--blanc);font:400 1.25rem/1.45 var(--textes);font-synthesis:none;text-wrap:pretty}
+main{container-type:inline-size}
+h1,h2,p{margin:0}
+svg{display:block;fill:currentColor}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.titre{font:600 clamp(3rem,7.5vw,7.75rem)/.95 var(--titres);letter-spacing:-.03em;text-wrap:balance}
+.chapitre{font:600 clamp(2.25rem,1.5rem + 3vw,4.5rem)/1 var(--titres);letter-spacing:-.025em;text-wrap:balance}
+.inter{font:600 clamp(1.625rem,1.4rem + .9vw,2.25rem)/1.08 var(--titres);letter-spacing:-.015em;text-wrap:balance}
+.petit{font-size:1rem;font-weight:500;line-height:1.35}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border:0;cursor:pointer;font:600 1.25rem/1 var(--titres);letter-spacing:-.01em;color:var(--blanc);background:var(--encre);
+  --n:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,0 100%);transition:clip-path var(--court) var(--pose)}
+.bouton:hover,.bouton:focus-visible{clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,0 100%)}
+.bouton:focus-visible{outline:4px solid currentColor;outline-offset:-10px}
+.pivoine{background:var(--pivoine)}.encre{background:var(--encre);color:var(--blanc)}.blanc{background:var(--blanc)}.banquise{background:var(--banquise)}.buvard{background:var(--buvard)}
+
+/* 1. L’entrée. --e : la taille de l’emblème, toujours un multiple de 24, pour qu’une case tombe sur des pixels entiers */
+.entree{--e:round(down,min(97svh,60cqw),24px);position:relative;height:100svh;min-height:560px;overflow:hidden}
+.entree .plan{position:absolute;right:calc(var(--bord) - var(--e)*.125);top:calc((100% - var(--e))/2 + var(--e)*.025);width:var(--e);height:var(--e)}
+.entree .plan svg{width:100%;height:100%;overflow:visible}
+.entree h1{position:absolute;left:var(--bord);top:var(--bord);font-size:min(6.6cqw,11.2svh);text-box:trim-start cap alphabetic}
+.entree .bouton{position:absolute;left:var(--bord);bottom:var(--bord)}
+/* chacun de son côté ; les distances, en unités du logo, sont recalculées selon l’écran */
+.plan{--haut:140;--droite:150;--bas:140;--gauche:340}
+.joue #web{animation:haut var(--long) var(--pose) backwards}
+.joue #donnees path{animation:droite var(--long) var(--pose) backwards}
+.joue #volume path{animation:bas var(--long) var(--pose) backwards}
+.joue #visuel{animation:gauche var(--long) 270ms var(--pose) backwards}
+.joue #barre-1{animation-delay:90ms!important}.joue #barre-2{animation-delay:120ms!important}.joue #barre-3{animation-delay:150ms!important}.joue #barre-4{animation-delay:180ms!important}
+.joue #volume-cote{animation-delay:180ms!important}.joue #volume-dessous{animation-delay:225ms!important}
+@keyframes haut{from{transform:translateY(calc(var(--haut)*-1px))}}
+@keyframes droite{from{transform:translateX(calc(var(--droite)*1px))}}
+@keyframes bas{from{transform:translateY(calc(var(--bas)*1px))}}
+@keyframes gauche{from{transform:translateX(calc(var(--gauche)*-1px))}}
+
+/* Quatre cases, un signe dans chacune : l’emblème passe par-dessus les joints */
+.quatre{--e:round(down,60cqw,24px);position:relative;display:grid;grid-template:repeat(2,34cqw)/1fr 1fr}
+.quatre>div{display:flex;flex-direction:column;padding:var(--bord)}
+.quatre>div>:first-child{text-box:trim-start cap alphabetic}
+.quatre p:not(.inter){width:calc((100cqw - var(--e))/2 - var(--bord)*.6);margin-top:10px;font-size:1.125rem;line-height:1.35;text-wrap:balance}
+.quatre .d{align-items:flex-end}.quatre .d>*{width:calc((100cqw - var(--e))/2 - var(--bord)*.2)!important}
+.quatre .b{justify-content:flex-end}
+.emb{position:absolute;width:var(--e);height:var(--e)}
+.emb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.quatre .emb{left:calc(50% - var(--e)/2);top:calc(50% - var(--e)/2)}
+.quatre .coeur{position:absolute;left:calc(50% - var(--e)*.208333);top:calc(50% - var(--e)*.208333);width:calc(var(--e)*.416667);height:calc(var(--e)*.416667);padding:1.6cqw;justify-content:space-between}
+
+/* 2. Un écran est un cadre : quatre bords autour d’un trou carré, où l’on voit l’écran du dessous */
+.scene{position:relative;height:min(100svh,62.5cqw);min-height:560px;overflow:hidden;container-type:size}
+.ecran{--h:calc(var(--e)*.208333);--e:round(down,min(97cqh,60cqw),24px);--cx:round(72cqw,1px);--cy:round(47cqh,1px);--tx:round(28cqw,1px);--ty:var(--cy);position:absolute;inset:0}
+.ecran i{position:absolute;background:var(--f)}
+.ecran .h{inset:0 0 auto;height:calc(var(--cy) - var(--h))}
+.ecran .d{inset:0 0 0 auto;left:calc(var(--cx) + var(--h))}
+.ecran .b{inset:auto 0 0;top:calc(var(--cy) + var(--h))}
+.ecran .g{inset:0 auto 0 0;width:calc(var(--cx) - var(--h))}
+.ecran .emb{left:calc(var(--cx) - var(--e)/2);top:calc(var(--cy) - var(--e)/2)}
+.ecran:not(.actif) .emb{visibility:hidden}
+.ecran .place{position:absolute;left:calc(var(--cx) - var(--h));top:calc(var(--cy) - var(--h));width:calc(var(--h)*2);height:calc(var(--h)*2);cursor:pointer}
+/* le texte est posé là où s’ouvre le carré de l’écran d’avant : on le lit en entier par la fenêtre */
+.ecran .dit{position:absolute;left:calc(var(--tx) - var(--e)*.18);top:var(--ty);width:calc(var(--e)*.36);transform:translateY(-50%)}
+.ecran .dit .titre{font-size:calc(var(--e)*.0833)}
+.ecran .dit p:not(.titre,.chapitre,.chiffre){max-width:24em;margin-top:.8em;font-size:clamp(1rem,var(--e)*.0232,1.25rem);text-wrap:balance}
+.ecran.pair{--cx:round(28cqw,1px);--tx:round(72cqw,1px)}
+.scene>.bouton{position:absolute;z-index:9;left:var(--bord);bottom:var(--bord)}
+.scene.nuit>.bouton{color:var(--encre);background:var(--pivoine)}
+
+/* 3. L’attente : à tour de rôle, un signe s’en va */
+.rang{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(25cqw,auto)}
+.case{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px;padding:var(--bord);overflow:hidden}
+.case>:first-child{text-box:trim-start cap alphabetic}
+.l2{grid-column:span 2}.h2{grid-row:span 2}
+.attend svg{animation:2.4s infinite}
+.attend .s1{animation-name:part-haut}
+.attend .s2{animation-name:part-droite;animation-delay:.6s}
+.attend .s3{animation-name:part-bas;animation-delay:1.2s}
+.attend .s4{animation-name:part-gauche;animation-delay:1.8s}
+.attend.fini svg{animation-name:none}
+.dort .attend svg{animation-play-state:paused}
+@keyframes part-haut{0%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateY(-12.5%);animation-timing-function:cubic-bezier(.16,.84,.28,1)}50%{transform:none}}
+@keyframes part-droite{0%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateX(12.5%);animation-timing-function:cubic-bezier(.16,.84,.28,1)}50%{transform:none}}
+@keyframes part-bas{0%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateY(12.5%);animation-timing-function:cubic-bezier(.16,.84,.28,1)}50%{transform:none}}
+@keyframes part-gauche{0%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateX(-12.5%);animation-timing-function:cubic-bezier(.16,.84,.28,1)}50%{transform:none}}
+.grand{align-items:center;justify-content:center}
+.grand .emb{--e:round(down,40cqw,24px);position:relative;left:.6cqw;top:.6cqw}
+.ligne{display:flex;align-items:center;gap:18px;font:600 1.5rem/1.1 var(--titres);letter-spacing:-.01em}
+.ligne .emb{position:relative;flex:none}
+
+/* 4. Le chargement : cent cases, une par centième */
+.cases{position:absolute;left:calc(var(--cx) - var(--h));top:calc(var(--cy) - var(--h));width:calc(var(--h)*2);height:calc(var(--h)*2);overflow:hidden;color:var(--pivoine);background:var(--encre);shape-rendering:crispEdges}
+.cases rect{transform:translate(var(--x),var(--y));transition:transform var(--court) var(--pose)}
+.cases .la{transform:none}
+.chiffre{font:500 11.4cqw/.8 var(--titres);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ecran-charge{--e:round(down,140cqh,24px);--cx:round(73cqw,1px);--cy:round(50cqh,1px)}
+#ecran-charge .dit{left:var(--bord);top:var(--bord);transform:none;width:33cqw;height:calc(100% - 2*var(--bord) - 88px);display:flex;flex-direction:column}
+#ecran-charge .chiffre{text-box:trim-start cap alphabetic;margin:0 0 auto -.04em}
+#ecran-livre{background:var(--pivoine)}
+.mots{position:absolute;left:calc(var(--bord) - .8cqw);bottom:calc(var(--bord) + 56px + 5cqh);font:600 24.8cqw/.8 var(--titres);letter-spacing:-.035em;white-space:nowrap}
+.mots span{display:inline-block}
+.marque{--l:clamp(150px,15cqw,216px);position:absolute;left:var(--bord);top:var(--bord);height:var(--l);font:600 calc(.3205*var(--l))/1 var(--titres);letter-spacing:-.03em;white-space:nowrap}
+.marque svg{position:absolute;left:calc(-.0667*var(--l));top:calc(-.0667*var(--l));width:var(--l);height:var(--l)}
+.marque span{position:absolute;left:calc(.97*var(--l));top:calc(.6416*var(--l) - .9em)}
+
+@container (max-width:819px){
+  .entree{--e:round(down,96cqw,24px);display:flex;flex-direction:column;height:auto;min-height:100svh}
+  .entree .haut{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:var(--bord);background:var(--banquise)}
+  .entree h1,.entree .bouton{position:static;width:auto}
+  .entree h1{font-size:12.4cqw}
+  .entree .champ{position:relative;flex:1;min-height:calc(var(--e)*.96);overflow:hidden}
+  .entree .plan{right:auto;left:calc((100% - var(--e))/2 + var(--e)*.025)}
+  .quatre{--e:round(down,96cqw,24px);grid-template:repeat(2,calc(48cqw + 168px))/1fr 1fr}
+  .quatre p:not(.inter),.quatre .d>*{width:auto!important}
+  .quatre .d{align-items:flex-start}
+  .quatre .coeur{padding:3cqw}
+  .large{display:none}
+  .scene{height:min(216cqw,1000px)}
+  .ecran,.ecran.pair{--e:round(down,min(124cqw,57cqh),24px);--cx:round(51cqw,1px);--cy:round(30cqh,1px);--tx:var(--cx);--ty:round(67.5cqh,1px)}
+  .ecran.pair{--cy:round(67.5cqh,1px);--ty:round(30cqh,1px)}
+  #ecran-charge{--e:round(down,144cqw,24px);--cx:round(50cqw,1px);--cy:round(38cqh,1px)}
+  #ecran-charge .dit{top:var(--bord);width:auto}
+  #ecran-charge .chiffre{font-size:20cqw}
+  #ecran-charge .chapitre{font-size:9cqw}
+  .mots{font-size:41cqw;white-space:normal}
+  .marque{--l:28cqw}
+  .rang{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(50cqw,auto)}
+  .grand .emb{--e:round(down,80cqw,24px)}
+  .l2:not(.h2){min-height:64cqw}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s1" viewBox="0 0 240 240"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/></symbol>
+  <symbol id="s2" viewBox="0 0 240 240"><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/></symbol>
+  <symbol id="s3" viewBox="0 0 240 240"><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/></symbol>
+  <symbol id="s4" viewBox="0 0 240 240"><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></symbol>
+  <symbol id="p1" viewBox="0 0 16 16"><path d="M5 5V8Q2 4.4 .3 .3Q4.4 2 8 5Z"/></symbol>
+  <symbol id="p2" viewBox="0 0 16 16"><path d="M8 3H10V5H8ZM11 2H13V8H11ZM14 1H16V8H14Z"/></symbol>
+  <symbol id="p3" viewBox="0 0 16 16"><path d="M11 8L16 13V16H13L8 11H11Z"/></symbol>
+  <symbol id="p4" viewBox="0 0 16 16"><path d="M5 8C2.4 8.5 .5 10.8 .5 13.2C.5 15 1.9 16 4 16C6.7 16 7.9 14 8 11H5Z"/></symbol>
+</svg>
+<main>
+
+<header class="entree pivoine" id="entree">
+  <div class="haut">
+    <h1 class="titre">Quatre signes<br>arrivent,<br>un carré<br>apparaît</h1>
+    <button class="bouton" type="button" id="rejouer-entree">Rejouer l’entrée</button>
+  </div>
+  <div class="champ">
+    <div class="plan joue" id="logo-entree">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="currentColor" role="img" aria-labelledby="t">
+<title id="t">Les cents billions</title>
+<path id="web" d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/>
+<g id="donnees">
+<path id="barre-1" d="M125 57H142.5V70H125Z"/>
+<path id="barre-2" d="M147.5 48H165V70H147.5Z"/>
+<path id="barre-3" d="M170 39H187.5V115H170Z"/>
+<path id="barre-4" d="M192.5 30H210V115H192.5Z"/>
+</g>
+<g id="volume">
+<path id="volume-cote" d="M170 125L210 165V206.4L170 166.4Z"/>
+<path id="volume-dessous" d="M166.4 170H125L165 210H206.4Z"/>
+</g>
+<path id="visuel" d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/>
+</svg>
+    </div>
+  </div>
+</header>
+
+<section class="quatre" id="cotes" aria-labelledby="t-cotes">
+  <div class="blanc"><p class="inter">Je publie</p><p>J’arrive du haut, sans attendre.</p></div>
+  <div class="d banquise"><p class="inter">Je calcule</p><p>J’arrive de droite, 90&nbsp;ms plus tard. Mes barres se resserrent.</p></div>
+  <div class="b buvard"><p class="inter">Je montre</p><p>J’arrive de gauche, à 270&nbsp;ms. Le carré est là.</p></div>
+  <div class="d b encre"><p class="inter">Je construis</p><p>J’arrive d’en bas, à 180&nbsp;ms. Mes deux faces se rejoignent.</p></div>
+  <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg style="color:var(--blanc)"><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+  <div class="coeur pivoine"><h2 class="inter" id="t-cotes">Chacun vient de son côté</h2><p class="petit" style="width:auto;text-wrap:balance">1&nbsp;170&nbsp;ms en tout.<span class="large"><br>Une seule courbe, sans rebond.</span></p></div>
+</section>
+
+<section class="scene" id="transition" aria-label="Passer d’un écran à l’autre">
+  <div class="ecran actif" id="ecran-1" style="--f:var(--pivoine)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i>
+    <div class="place"></div>
+    <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+    <div class="dit"><h2 class="titre">La suite est dans le carré</h2><p>L’écran suivant attend dessous, à sa vraie taille.</p></div>
+  </div>
+  <div class="ecran pair" id="ecran-2" style="--f:var(--blanc)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i>
+    <div class="place"></div>
+    <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+    <div class="dit"><p class="titre">Il grandit et pousse ses coins</p><p>Les signes partent avec lui. Il reste carré jusqu’au bout.</p></div>
+  </div>
+  <div class="ecran" id="ecran-3" style="--f:var(--pivoine)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i>
+    <div class="place"></div>
+    <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+    <div class="dit"><p class="titre">Quatre autres arrivent</p><p>Chacun a son coin. Ils cadrent déjà l’écran d’après.</p></div>
+  </div>
+  <div class="ecran pair" id="ecran-4" style="--f:var(--banquise)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i>
+    <div class="place"></div>
+    <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+    <div class="dit"><p class="titre">Pour les grands départs</p><p>Un nouveau projet, une nouvelle partie. Jamais un simple lien.</p></div>
+  </div>
+  <button class="bouton" type="button" id="rejouer-transition">Ouvrir le carré</button>
+  <p class="vh" role="status" id="dire-transition"></p>
+</section>
+
+<section class="rang" id="attente" aria-labelledby="t-attente">
+  <div class="case grand l2 h2 banquise"><div class="emb attend" id="signe-attente" role="img" aria-label="Attente en cours"><svg class="s1"><use href="#s1"/></svg><svg class="s2"><use href="#s2"/></svg><svg class="s3"><use href="#s3"/></svg><svg class="s4"><use href="#s4"/></svg></div></div>
+  <div class="case l2 blanc"><h2 class="chapitre" id="t-attente">Tant qu’un signe manque, on attend</h2>
+    <div><p style="max-width:27em;margin-bottom:24px">Chacun s’éloigne à son tour, et le carré se défait. Un tour dure 2&nbsp;400&nbsp;ms. À la fin, tous reviennent.</p><button class="bouton" type="button" id="rejouer-attente">Arrêter l’attente</button></div>
+  </div>
+  <div class="case buvard"><p class="ligne"><span class="emb attend" style="--e:72px" aria-hidden="true"><svg class="s1"><use href="#s1"/></svg><svg class="s2"><use href="#s2"/></svg><svg class="s3"><use href="#s3"/></svg><svg class="s4"><use href="#s4"/></svg></span><span data-fin="Le total est juste">Je calcule le total</span></p><p class="petit">Le signe ne vient jamais seul&nbsp;: une phrase dit ce qu’on attend.</p></div>
+  <div class="case encre"><p class="ligne"><span class="emb attend" style="--e:32px" aria-hidden="true"><svg class="s1"><use href="#p1"/></svg><svg class="s2"><use href="#p2"/></svg><svg class="s3"><use href="#p3"/></svg><svg class="s4"><use href="#p4"/></svg></span><span data-fin="Le plan est parti">J’envoie le plan</span></p><p class="petit">À 32&nbsp;px, le dessin réduit prend le relais.</p></div>
+</section>
+
+<section class="scene nuit" id="chargement" aria-labelledby="t-chargement">
+  <div class="ecran" id="ecran-livre">
+    <div class="marque"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/></svg><span>Les cents billions</span></div>
+    <p class="mots"><span>C’est</span> <span>livré</span></p>
+  </div>
+  <div class="ecran actif" id="ecran-charge" style="--f:var(--encre);color:var(--blanc)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i>
+    <svg class="cases" id="cases" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div>
+    <div class="dit"><p class="chiffre" id="jauge" role="progressbar" aria-labelledby="t-chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="nombre">0</span>&nbsp;%</p><h2 class="chapitre" id="t-chargement">Une case par centième</h2><p>Le vide compte cent cases, et chaque signe en apporte&nbsp;25. Les valeurs sont ici un exemple.</p></div>
+  </div>
+  <button class="bouton" type="button" id="rejouer-chargement">Rejouer le chargement</button>
+</section>
+</main>
+
+<script>
+const LONG=900,COURT=200,PAS=90,POSE='cubic-bezier(.16,.84,.28,1)';
+const calme=matchMedia('(prefers-reduced-motion:reduce)');
+const $=id=>document.getElementById(id),pause=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* 1. L’entrée : chaque signe part juste derrière le bord de l’écran */
+const plan=$('logo-entree');
+const mesurer=()=>{
+  const a=plan.closest('.champ').getBoundingClientRect(),c=(a.height?a:$('entree').getBoundingClientRect()),r=plan.getBoundingClientRect(),k=r.width/240;
+  const d={haut:(r.top-c.top)/k+116,droite:(c.right-r.right)/k+116,bas:(c.bottom-r.bottom)/k+116,gauche:(r.left-c.left)/k+116};
+  for(const n in d)plan.style.setProperty('--'+n,Math.ceil(d[n]));
+};
+mesurer();addEventListener('resize',mesurer);
+$('rejouer-entree').addEventListener('click',async()=>{
+  if(calme.matches){ /* sans glisser : les signes se posent l’un après l’autre */
+    const s=['web','donnees','volume','visuel'].map($);
+    s.forEach(n=>n.style.visibility='hidden');
+    for(const n of s){await pause(300);n.style.visibility=''}
+    return;
+  }
+  mesurer();plan.classList.remove('joue');plan.getBoundingClientRect();plan.classList.add('joue');
+});
+
+/* 2. Ouvrir le carré : il grandit en gardant ses proportions, les bords et les signes le suivent */
+const courbe=t=>{let a=0,b=1;for(let i=0;i<22;i++){const m=(a+b)/2;3*m*(1-m)**2*.16+3*m*m*(1-m)*.28+m**3<t?a=m:b=m}return 3*a*(1-a)**2*.84+3*a*a*(1-a)+a**3};
+const RYTHME=Array.from({length:61},(_,i)=>courbe(i/60));
+const SENS={h:[0,-1],d:[1,0],b:[0,1],g:[-1,0]},COINS=[[-1,-1],[1,-1],[1,1],[-1,1]];
+
+function geometrie(ecran){
+  const s=ecran.parentElement.getBoundingClientRect(),r=ecran.querySelector('.emb').getBoundingClientRect(),k=r.width/240;
+  return{k,s,g:r.left+70*k-s.left,h:r.top+70*k-s.top,d:s.right-r.right+70*k,b:s.bottom-r.bottom+70*k};
+}
+/* le chemin de chaque signe, sur sa diagonale, jusqu’à sortir de l’écran */
+const chemins=({k,g,h,d,b})=>[Math.min(g,h),Math.min(d,h),Math.min(d,b),Math.min(g,b)].map(v=>v+46*k);
+/* la distance à parcourir pour que tout soit sorti */
+function portee(ecran){const m=geometrie(ecran);return Math.max(m.g,m.h,m.d,m.b,...chemins(m))}
+function ouverture(ecran){ /* où en est le carré, même en plein mouvement */
+  const a=ecran.mouvement;if(!a)return 0;
+  const i=(a.anims[0].effect.getComputedTiming().progress??1)*60,j=Math.min(59,Math.floor(i));
+  return a.pas[j]+(a.pas[j+1]-a.pas[j])*(i-j);
+}
+function bouger(ecran,vers,duration){
+  const {k,s,g,h}=geometrie(ecran),demi=50*k,de=ouverture(ecran),rapport=(demi+vers)/(demi+de);
+  const pas=RYTHME.map(p=>(demi+de)*rapport**p-demi);
+  const textes=[...ecran.querySelectorAll('.dit>*')],large=100*k;
+  /* chaque texte part avec le bord qui le porte */
+  ecran.cotes??=textes.map(n=>{const t=n.getBoundingClientRect();return t.right-s.left<=g+1?SENS.g:t.left-s.left>=g+large-1?SENS.d:t.top-s.top>=h+large-1?SENS.b:SENS.h});
+  const liste=[...ecran.querySelectorAll(':scope>i')].map(n=>[n,SENS[n.className]]);
+  ecran.querySelectorAll('.emb svg').forEach((n,i)=>liste.push([n,COINS[i]]));
+  textes.forEach((n,i)=>liste.push([n,ecran.cotes[i]]));
+  const avant=ecran.mouvement;
+  const anims=liste.map(([n,[x,y]])=>n.animate({transform:pas.map(p=>`translate(${x*p}px,${y*p}px)`)},{duration,fill:'forwards'}));
+  avant?.anims.forEach(a=>a.cancel());
+  ecran.mouvement={anims,pas};
+  return Promise.all(anims.map(a=>a.finished));
+}
+const reposer=ecran=>{ecran.mouvement?.anims.forEach(a=>a.cancel());ecran.mouvement=ecran.cotes=null};
+/* les quatre signes suivants rejoignent leur coin, à 90 ms d’écart */
+function arriver(ecran,delai){
+  const m=geometrie(ecran),d=chemins(m),sens=[...COINS];
+  if(ecran.classList.contains('pair')){sens[3]=SENS.g;d[3]=m.g+46*m.k} /* à gauche, le disque vient tout droit, sans passer sur le bouton */
+  ecran.querySelectorAll('.emb svg').forEach((n,i)=>n.animate({transform:[`translate(${sens[i][0]*d[i]}px,${sens[i][1]*d[i]}px)`,'none']},{duration:LONG,delay:delai+i*PAS,easing:POSE,fill:'backwards'}));
+}
+/* attend que le bord du carré passe sur un bouton, pour changer sa couleur à cet instant */
+function surBouton(ecran,b){
+  const {g,b:bas,s}=geometrie(ecran),r=b.getBoundingClientRect(),pas=ecran.mouvement.pas,ouvre=pas[60]>pas[0];
+  const seuil=Math.max(g-(r.left+r.width/2-s.left),bas-(s.bottom-r.top-r.height/2));
+  return pause(LONG*Math.max(0,pas.findIndex(p=>ouvre?p>=seuil:p<=seuil))/60);
+}
+
+const scene=$('transition'),bouton=$('rejouer-transition'),pile=[...scene.querySelectorAll('.ecran')];
+let passage=null;
+const empiler=()=>pile.forEach((e,i)=>{e.style.zIndex=pile.length-i;e.classList.toggle('actif',!i);e.inert=!!i});
+const finir=()=>{passage=null;reposer(pile[0]);pile.push(pile.shift());empiler()};
+function passer(){
+  if(passage)finir();
+  const [a,b]=pile;
+  $('dire-transition').textContent=b.querySelector('.titre').textContent;
+  if(calme.matches)return finir();
+  b.classList.add('actif');arriver(b,PAS*2);
+  const moi=passage={};
+  bouger(a,portee(a),LONG).then(()=>{if(passage===moi)finir()},()=>{});
+}
+const entrouvrir=oui=>{if(!passage&&!calme.matches)bouger(pile[0],oui?10*geometrie(pile[0]).k:0,COURT).catch(()=>{})};
+empiler();
+bouton.addEventListener('click',passer);
+bouton.addEventListener('pointerenter',()=>entrouvrir(true));
+bouton.addEventListener('pointerleave',()=>entrouvrir(false));
+scene.querySelectorAll('.place').forEach(p=>{
+  p.addEventListener('click',passer);
+  p.addEventListener('pointerenter',()=>entrouvrir(true));
+  p.addEventListener('pointerleave',()=>entrouvrir(false));
+});
+addEventListener('resize',()=>{if(passage)finir();else reposer(pile[0])});
+
+/* 3. L’attente : à l’arrêt, chacun rentre d’où il est */
+const attente=$('attente');
+$('rejouer-attente').addEventListener('click',e=>{
+  const fini=!attente.classList.contains('fini');
+  attente.classList.toggle('fini',fini);
+  attente.querySelectorAll('.attend').forEach(m=>{
+    const s=[...m.children],de=s.map(n=>getComputedStyle(n).transform);
+    m.classList.toggle('fini',fini);
+    if(fini&&!calme.matches)s.forEach((n,i)=>n.animate({transform:[de[i],'none']},{duration:LONG,easing:POSE}));
+  });
+  attente.querySelectorAll('[data-fin]').forEach(n=>[n.textContent,n.dataset.fin]=[n.dataset.fin,n.textContent]);
+  $('signe-attente').setAttribute('aria-label',fini?'Attente terminée':'Attente en cours');
+  e.currentTarget.textContent=fini?'Reprendre l’attente':'Arrêter l’attente';
+});
+new IntersectionObserver(l=>attente.classList.toggle('dort',!l.at(-1).isIntersecting)).observe(attente);
+
+/* 4. Le chargement : chaque signe envoie ses cases depuis son coin */
+const boite=$('cases'),cases=[],charge=$('ecran-charge'),livre=$('ecran-livre'),salle=$('chargement'),rejouer=$('rejouer-chargement');
+const ordre=[];
+for(let d=0;d<9;d++)for(let i=0;i<=d;i++)if(i<5&&d-i<5)ordre.push([i,d-i]);
+for(const [i,j] of ordre)for(const [x,y,sx,sy] of [[i,j,-1,-1],[9-j,i,1,-1],[9-i,9-j,1,1],[j,9-i,-1,1]]){
+  const n=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  n.setAttribute('x',x*10);n.setAttribute('y',y*10);n.setAttribute('width',10);n.setAttribute('height',10);
+  n.style.setProperty('--x',(sx<0?-x-1:10-x)*10+'px');n.style.setProperty('--y',(sy<0?-y-1:10-y)*10+'px');
+  boite.append(n);cases.push(n);
+}
+let valeur=0,tour=0;
+function placer(p){ /* à appeler avec la vraie valeur, de 0 à 100 */
+  valeur=p=Math.round(p);cases.forEach((n,i)=>n.classList.toggle('la',i<p));
+  $('nombre').textContent=p;$('jauge').setAttribute('aria-valuenow',p);
+}
+/* « C’est » et « livré » arrivent, ou repartent, chacun de son côté */
+let mots=[];
+function glisser(entrent){
+  const n=[...livre.querySelectorAll('.mots span')],loin=[-1,1].map(x=>`translateX(${x*salle.clientWidth}px)`),de=n.map(e=>getComputedStyle(e).transform),avant=mots;
+  mots=n.map((e,i)=>e.animate({transform:entrent?[loin[i],'none']:[de[i],loin[i]]},{duration:LONG,delay:entrent?(i+1)*PAS:0,easing:POSE,fill:entrent?'backwards':'forwards'}));
+  avant.forEach(a=>a.cancel());
+}
+async function charger(){
+  const moi=++tour,suis=()=>moi===tour;
+  if(livre.classList.contains('actif')){ /* le carré se referme sur la page, puis se vide */
+    charge.style.visibility='';
+    if(!calme.matches){
+      glisser(false);const ferme=bouger(charge,0,LONG).catch(()=>{});
+      surBouton(charge,rejouer).then(()=>{if(suis())salle.classList.add('nuit')});
+      await ferme;if(!suis())return}
+    salle.classList.add('nuit');reposer(charge);boite.style.visibility='';livre.classList.remove('actif');charge.inert=false;livre.inert=true;
+  }
+  placer(0);await pause(COURT*2);
+  for(const cible of [9,23,38,46,71,88,100]){ /* exemple : ici arrivent les vraies valeurs */
+    while(valeur<cible){if(!suis())return;placer(calme.matches?cible:valeur+1);await pause(calme.matches?LONG:24)}
+    await pause(COURT);if(!suis())return;
+  }
+  /* le carré plein a la couleur de la page : on le retire sans que rien ne change, puis il s’ouvre */
+  boite.style.visibility='hidden';livre.classList.add('actif');charge.inert=true;livre.inert=false;
+  if(!calme.matches){
+    glisser(true);const ouvre=bouger(charge,portee(charge),LONG).catch(()=>{});
+    surBouton(charge,rejouer).then(()=>{if(suis())salle.classList.remove('nuit')});
+    await ouvre;if(!suis())return}
+  salle.classList.remove('nuit');charge.style.visibility='hidden';
+}
+livre.inert=true;
+rejouer.addEventListener('click',charger);
+new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){o.disconnect();charger()}},{threshold:.6}).observe(salle);
+</script>
+</body>
+</html>

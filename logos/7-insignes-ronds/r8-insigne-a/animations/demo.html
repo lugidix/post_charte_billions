@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les cents billions : le mouvement</title>
+<meta name="description" content="L’entrée du logo, les transitions, le chargement et l’attente, en plein écran.">
+<link rel="icon" href="insigne/petit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="mouvement.css">
+<style>
+  :root { --email: #0B0B0D; --ivoire: #E9E0CD; --papier: #F3EFE6; --gris: #AAA396; --filet: #2F2C28; --filet-2: #6B665C; --marge: 64px; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { background: var(--email); scroll-snap-type: y proximity; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { min-width: 320px; background: var(--email); color: var(--ivoire); font: 400 18px/1.5 Poincon, Optima, Candara, "Segoe UI", sans-serif; font-synthesis: none; font-kerning: normal; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  h2, h3 { font-weight: 400; text-wrap: balance; } p { text-wrap: pretty; } ul { list-style: none; padding: 0; } svg { display: block; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } [tabindex="-1"]:focus { outline: none; }
+
+  .scene { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; scroll-snap-align: start; background: radial-gradient(85% 75% at 24% 0%, rgb(233 224 205 / .13), rgb(233 224 205 / 0) 62%), var(--email); }
+
+  /* Une petite page d'agence : un en-tête, un contenu, un seul écran */
+  .page { position: absolute; inset: 0; display: grid; grid-template-rows: 80px minmax(0, 1fr); background: var(--email); color: var(--ivoire); }
+  .page[hidden], .partie[hidden] { display: none; }
+  .papier { --gris: #5A554A; --filet: #CFC8B8; --filet-2: #8A8374; background: var(--papier); color: var(--email); }
+  .tete { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--marge); }
+  .marque { display: flex; align-items: center; gap: 12px; min-height: 48px; white-space: nowrap; } .marque svg { width: 32px; height: 32px; }
+  .tete nav { display: flex; margin-right: -14px; } .tete nav button { min-height: 48px; padding: 0 14px; color: var(--gris); transition: color .2s; } .tete nav button:hover { color: inherit; }
+  .bouton { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border: 1px solid var(--filet-2); transition: background-color .2s, color .2s; }
+  .bouton:hover { background: var(--ivoire); color: var(--email); } .papier .bouton:hover { background: var(--email); color: var(--papier); }
+  .bouton[aria-disabled] { cursor: default; background: var(--email); color: var(--papier); padding-left: 18px; }
+  .lien { min-height: 52px; text-decoration: underline; text-decoration-color: var(--filet-2); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color .2s; } .lien:hover { text-decoration-color: currentColor; }
+  .actes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 36px; }
+  .note { color: var(--gris); }
+
+  .ouvre { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: center; min-height: 0; padding: 0 var(--marge) 72px; }
+  .ouvre h2 { font-size: clamp(48px, 7vw, 112px); line-height: .98; letter-spacing: -.015em; } .ouvre p { margin-top: 28px; max-width: 28em; font-size: 21px; color: var(--gris); }
+  .ouvre > svg { width: 100%; height: 100%; min-height: 0; }
+
+  .domaines { display: flex; flex-direction: column; justify-content: center; gap: 44px; padding: 0 var(--marge) 72px; }
+  .domaines h2 { font-size: clamp(38px, 4.7vw, 76px); line-height: 1.02; letter-spacing: -.012em; }
+  .domaines ul { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--filet); }
+  .domaines li { padding: 32px 26px 0; border-left: 1px solid var(--filet); } .domaines li:first-child { padding-left: 0; border: 0; } .domaines li:last-child { padding-right: 0; }
+  .domaines li svg { width: 100%; height: min(17vw, 23svh); } .domaines h3 { margin-top: 26px; font-size: 27px; line-height: 1.15; } .domaines li p { margin-top: 8px; color: var(--gris); }
+
+  .projet { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--marge) 72px; }
+  .projet h2 { position: relative; max-width: 7.4em; font-size: clamp(38px, 4.9vw, 78px); line-height: 1; letter-spacing: -.012em; } .projet .note { position: relative; margin-bottom: 18px; } .projet .recit { position: relative; margin-top: 26px; max-width: 22em; } .projet .actes { position: relative; }
+  .projet > svg { position: absolute; right: -3%; top: -4%; width: 74%; height: 104%; -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 34%); mask-image: linear-gradient(90deg, transparent 2%, #000 34%); }
+
+  .suivi { display: grid; grid-template-columns: 6fr 7fr; gap: 44px 64px; align-content: center; align-items: start; padding: 0 var(--marge) 72px; }
+  .suivi .titre { grid-column: 1/-1; } .suivi h2 { margin-top: 10px; font-size: clamp(38px, 5.4vw, 86px); line-height: 1; letter-spacing: -.012em; }
+  .carte { display: flex; align-items: center; gap: 28px; min-height: 243px; padding: 28px 32px; border: 1px solid var(--filet); } .carte h3 { font-size: 30px; line-height: 1.15; } .carte p { margin-top: 10px; }
+  .lignes { border-bottom: 1px solid var(--filet); } .lignes li { display: flex; align-items: center; gap: 18px; min-height: 80px; border-top: 1px solid var(--filet); } .lignes b { font-weight: 400; font-size: 22px; } .lignes span:last-child { margin-left: auto; color: var(--gris); text-align: right; } .lignes i { flex: none; width: 48px; height: 48px; display: grid; place-items: center; } .lignes i::before { content: ""; width: 9px; height: 9px; border: 1px solid currentColor; transform: rotate(45deg); } .lignes .fait i::before { background: currentColor; } .lignes .cours i::before { content: none; }
+  .suivi .envoi { grid-column: 2; }
+
+  @media (max-width: 760px) {
+    :root { --marge: 22px; } body { font-size: 17px; }
+    .page { grid-template-rows: 68px minmax(0, 1fr); } .tete nav button { font-size: 16px; }
+    .ouvre { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding-bottom: 80px; } .ouvre h2 { font-size: clamp(46px, 13.4vw, 84px); } .ouvre p { margin-top: 16px; font-size: 18px; line-height: 1.45; } .ouvre .actes { margin-top: 18px; } .ouvre > svg { flex: 1; height: auto; }
+    .domaines { justify-content: flex-start; gap: 24px; padding: 18px var(--marge) 80px; } .domaines h2 { font-size: clamp(36px, 9.6vw, 62px); }
+    .domaines ul { grid-template-columns: 1fr 1fr; } .domaines li { padding: 16px 0 16px 16px; border-bottom: 1px solid var(--filet); } .domaines li:nth-child(odd) { padding: 16px 16px 16px 0; border-left: 0; } .domaines li:nth-child(n+3) { border-bottom: 0; } .domaines li svg { width: min(100%, 200px); height: auto; } .domaines h3 { margin-top: 10px; font-size: 22px; } .domaines li p { margin-top: 4px; font-size: 16px; line-height: 1.4; }
+    .projet { justify-content: flex-start; padding: 14px var(--marge) 80px; } .projet h2 { max-width: none; font-size: clamp(36px, 9.8vw, 64px); } .projet .note { margin-bottom: 8px; } .projet > svg { position: static; -webkit-mask-image: none; mask-image: none; flex: 1; order: 3; width: calc(100% + 2 * var(--marge)); height: auto; min-height: 0; margin: 0 calc(-1 * var(--marge)); } .projet .recit { order: 4; margin-top: 6px; max-width: 32em; line-height: 1.45; } .projet .actes { order: 5; margin-top: 16px; }
+    .suivi { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 22px; padding-bottom: 80px; } .carte { min-height: 0; gap: 20px; padding: 20px; } .carte h3 { font-size: 25px; } .carte p { margin-top: 6px; line-height: 1.4; } .lignes li { min-height: 66px; gap: 10px; } .lignes b { font-size: 19px; } .suivi .envoi { align-self: flex-start; }
+  }
+  @media (max-width: 460px) { .marque span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<main>
+  <section class="scene" id="entree" aria-label="L’entrée du logo, puis les quatre rangs"></section>
+
+  <section class="scene" id="transitions" aria-label="Les transitions entre deux parties, puis entre deux pages">
+    <div class="page accueil" data-mv-page>
+      <header class="tete">
+        <button class="marque" type="button" data-vers="accueil"><span>Les cents billions</span></button>
+        <nav aria-label="Exemple de menu"><button type="button" data-vers="domaines">Domaines</button><button type="button" data-vers="projet">Projet</button></nav>
+      </header>
+      <div class="partie ouvre" data-mv-partie>
+        <div>
+          <h2>Dites-nous ce qui bloque.</h2>
+          <p>Un site, un plan 3D, une tâche à automatiser, une image à trouver. Un expert prend chaque partie, une seule équipe vous répond.</p>
+          <div class="actes"><button class="bouton" type="button" data-vers="projet">Voir un projet</button><button class="lien" type="button" data-vers="domaines">Nos quatre domaines</button></div>
+        </div>
+        <svg viewBox="-94 -226 188 334" data-dessin="pile" aria-hidden="true"></svg>
+      </div>
+      <div class="partie domaines" data-mv-partie hidden>
+        <h2>Quatre domaines, une seule équipe.</h2>
+        <ul>
+          <li><svg viewBox="-88 -6 176 112" data-dessin="site" aria-hidden="true"></svg><h3>Sites web</h3><p>De la première page à la mise en ligne.</p></li>
+          <li><svg viewBox="-88 -6 176 112" data-dessin="plan" aria-hidden="true"></svg><h3>Plans 3D</h3><p>Un lieu visité avant d’être construit.</p></li>
+          <li><svg viewBox="-88 -6 176 112" data-dessin="chiffres" aria-hidden="true"></svg><h3>Automatisation</h3><p>Les tâches répétées se font seules. Les chiffres arrivent dans Power&nbsp;BI.</p></li>
+          <li><svg viewBox="-88 -6 176 112" data-dessin="visuel" aria-hidden="true"></svg><h3>Visuels</h3><p>Affiches, images et films qui expliquent.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="chargement" aria-label="Le chargement de 0 à 100, qui s’ouvre sur une page"></section>
+
+  <section class="scene" id="attente" aria-label="L’attente en boucle, en plein écran puis dans une page">
+    <div class="page papier" data-mv-page>
+      <header class="tete"><div class="marque"><span>Les cents billions</span></div><p class="note">Exemple d’espace client</p></header>
+      <div class="suivi">
+        <div class="titre"><h2>Votre dossier avance.</h2></div>
+        <div class="carte"><div data-attente="96"></div><div><h3>Le plan se calcule.</h3><p class="note">La durée dépend de la taille du lieu. Vous pouvez fermer cette page.</p></div></div>
+        <ul class="lignes">
+          <li class="fait"><i></i><b>Maquette du site</b><span>Reçue</span></li>
+          <li class="cours"><i data-attente="48"></i><b>Tableau Power&nbsp;BI</b><span>Mise à jour en cours</span></li>
+          <li><i></i><b>Affiche</b><span>À venir</span></li>
+        </ul>
+        <div class="envoi"><button class="bouton" type="button" aria-disabled="true"><span data-attente="24"></span>Envoi du message…</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<template id="projet">
+  <div class="page papier" data-mv-page hidden>
+    <header class="tete">
+      <button class="marque" type="button" data-vers="accueil"><span>Les cents billions</span></button>
+      <nav aria-label="Exemple de menu"><button type="button" data-vers="domaines">Domaines</button><button type="button" data-vers="projet">Projet</button></nav>
+    </header>
+    <div class="projet">
+      <svg viewBox="-150 -78 316 262" data-dessin="maison" aria-hidden="true"></svg>
+      <p class="note">Exemple de projet, plan 3D</p>
+      <h2>Une maison visitée avant d’être construite.</h2>
+      <p class="recit">Sur le papier, personne ne voyait la pente. L’équipe a monté chaque pièce en volume, puis tracé la visite, en or, à hauteur d’œil.</p>
+      <div class="actes"><button class="bouton" type="button" data-vers="accueil">Revenir à l’accueil</button></div>
+    </div>
+  </div>
+</template>
+
+<script src="poincon.js"></script>
+<script src="mouvement.js" data-mv></script>
+<script>
+(async () => {
+  const { creer, DESSIN } = document.querySelector('script[data-mv]').mouvement;
+  const un = (s, dans = document) => dans.querySelector(s), tous = (s, dans = document) => [...dans.querySelectorAll(s)];
+
+  // ─── Les dessins : des boîtes en perspective isométrique. x va vers la droite, y vers la gauche, z monte.
+  const TON = {
+    plaque: ['#1D1D20', '#101012', '#161618'], metal: ['#E9E0CD', '#857B68', '#B9AF9A'], or: ['#E0AC4C', '#8A5F14', '#B47F24'],
+    mur: ['#0B0B0D', '#CBC1AC', '#AEA38D'], meuble: ['#FBF8F0', '#DAD1BF', '#C3B8A2'], sol: ['#E8E1D1', '#B9AF9A', '#A09580']
+  };
+  const iso = (x, y, z) => ((x - y) * .866).toFixed(1) + ' ' + ((x + y) / 2 - z).toFixed(1);
+  const trace = (P, reste, ferme = 'Z') => `<path d="M${P.map(p => iso(...p)).join('L')}${ferme}" ${reste}/>`;
+  const rond = (x, y, z, r, reste, bosse = () => 0) => trace(Array.from({ length: 72 }, (_, i) => { const a = i / 36 * Math.PI, q = r + bosse(a); return [x + q * Math.cos(a), y + q * Math.sin(a), z]; }), reste);
+  function boite([x, y, z, l, p, h, ton = 'metal', trait = '']) {
+    const X = x + l, Y = y + p, Z = z + h, [haut, gauche, droite] = TON[ton];
+    return trace([[x, Y, Z], [X, Y, Z], [X, Y, z], [x, Y, z]], `fill="${gauche}"${trait}`) + trace([[X, y, Z], [X, Y, Z], [X, Y, z], [X, y, z]], `fill="${droite}"${trait}`) + trace([[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], `fill="${haut}"${trait}`);
+  }
+  // qui cache qui : chaque boîte est dessinée après toutes celles qu'elle recouvre
+  function boites(B) {
+    const cache = (a, b) => a[0] + a[3] <= b[0] || a[1] + a[4] <= b[1] || a[2] + a[5] <= b[2], axes = b => [[b[0] - b[1] - b[4], b[0] + b[3] - b[1]], [b[0] - b[2] - b[5], b[0] + b[3] - b[2]], [b[1] - b[2] - b[5], b[1] + b[4] - b[2]]];
+    const croise = (a, b) => axes(a).every(([m, n], i) => { const [u, v] = axes(b)[i]; return m < v && u < n; }), vus = new Set(), ordre = [];
+    const visiter = b => { if (vus.has(b)) return; vus.add(b); for (const a of B) if (a !== b && croise(a, b) && cache(a, b)) visiter(a); ordre.push(b); };
+    B.forEach(visiter); return ordre.map(boite).join('');
+  }
+  const filet = ' stroke="#6B665C" stroke-width=".7" stroke-linejoin="round"', encre = ' stroke="#0B0B0D" stroke-width=".35" stroke-linejoin="round"', fil = 'fill="none" stroke="#E9E0CD" stroke-width="1"';
+  const plaque = (B, lignes = '') => boite([0, 0, 0, 100, 100, 3, 'plaque', filet]) + lignes + boites(B);
+  const DESSINS = {
+    site: () => plaque([[9, 9, 3, 82, 7, 2.5], [9, 24, 3, 46, 46, 4], [63, 24, 3, 28, 5, 2], [63, 35, 3, 28, 5, 2], [63, 46, 3, 19, 5, 2], [63, 58, 3, 22, 12, 6, 'or'], [9, 82, 3, 82, 5, 2]]),
+    plan: () => plaque([[8, 8, 3, 84, 3, 13], [8, 11, 3, 3, 81, 13], [89, 11, 3, 3, 24, 13], [89, 50, 3, 3, 42, 13], [11, 89, 3, 30, 3, 13], [56, 89, 3, 33, 3, 13], [48, 11, 3, 3, 26, 13], [48, 52, 3, 3, 37, 13], [11, 50, 3, 20, 3, 13], [51, 50, 3, 14, 3, 13], [78, 50, 3, 11, 3, 13], ...[0, 1, 2, 3, 4].map(i => [15 + 6 * i, 60, 3, 6, 15, 2 + 2 * i, 'or'])]),
+    chiffres: () => plaque([[10, 12, 3, 13, 13, 5], [10, 43, 3, 13, 13, 5], [10, 74, 3, 13, 13, 5], [38, 41, 3, 17, 17, 8, 'or'], ...[14, 22, 18, 33].map((h, i) => [70, 10 + 21 * i, 3, 15, 15, h])],
+      [18, 49, 80].map(y => trace([[23, y, 3], [30, y, 3], [30, 49, 3], [38, 49, 3]], fil, '')).join('') + trace([[55, 49, 3], [70, 49, 3]], fil, '')),
+    visuel: () => plaque([[12, 80, 3, 48, 4.5, 2], [12, 89, 3, 30, 4.5, 2]],
+      [...Array(8).keys()].map(i => rond(50, 42, 3 + i * .7, 31, 'fill="#857B68"')).join('') + rond(50, 42, 8.6, 31, 'fill="#E9E0CD"') + [24, 17, 10].map(r => rond(50, 42, 8.6, r, 'fill="none" stroke="#857B68" stroke-width=".9"')).join('') + rond(50, 42, 8.6, 4, 'fill="#C08A2B"')),
+    // les quatre domaines, posés sur le même axe
+    pile: () => ['plan', 'chiffres', 'site', 'visuel'].map((n, i) => (i ? [[0, 100], [100, 100], [100, 0]].map(([x, y]) => trace([[x, y, 68 * i - 65], [x, y, 68 * i]], 'fill="none" stroke="#6B665C" stroke-width=".7" stroke-dasharray="2 2.6"', '')).join('') : '') + `<g transform="translate(0 ${-68 * i})">${DESSINS[n]()}</g>`).join(''),
+    maison() {
+      const H = 15, A = 5, m = (x, y, l, p, h = H) => [x, y, 0, l, p, h, 'mur', encre], v = (x, y, l, p) => [x, y, 0, l, p, A, 'meuble', encre], f = (x, y, l, p, h, z = 0) => [x, y, z, l, p, h, 'meuble', encre];
+      const arbre = (x, y, r, z) => [0, 1, 2, 3, 4].map(i => rond(x, y, z + 3 + i * r * .36, r * (1 - i * .19), `fill="#F3EFE6"${encre}`)).join('');
+      const pente = [...Array(14).keys()].reverse().map(k => rond(65, 48, -2 - 2.1 * k, 84 + 8.4 * k, 'fill="none" stroke="#8A8374" stroke-width=".55"', a => (5 + 1.1 * k) * Math.sin(2 * a + .9) + (3 + .5 * k) * Math.cos(3 * a - .4))).join('');
+      const murs = [
+        m(0, 0, 26, 3), v(26, 0, 30, 3), m(56, 0, 28, 3), v(84, 0, 28, 3), m(112, 0, 18, 3), m(0, 3, 3, 24), v(0, 27, 3, 24), m(0, 51, 3, 42),
+        m(0, 93, 18, 3), m(30, 93, 18, 3), v(48, 93, 24, 3), m(72, 93, 12, 3), v(84, 93, 34, 3), m(118, 93, 12, 3), m(127, 3, 3, 10), v(127, 13, 3, 24), m(127, 37, 3, 36), v(127, 73, 3, 14), m(127, 87, 3, 6),
+        m(76, 3, 3, 16), m(76, 31, 3, 19), m(76, 60, 3, 14), m(76, 84, 3, 9), m(3, 56, 10, 3), m(27, 56, 24, 3), m(62, 56, 14, 3), m(40, 59, 3, 9), m(40, 78, 3, 15), m(79, 44, 48, 3), m(79, 68, 48, 3), m(103, 47, 3, 21)
+      ];
+      const meubles = [
+        f(46, 5, 28, 7, 8), f(68, 12, 6, 15, 8), f(16, 14, 22, 13, 6), f(8, 42, 28, 9, 4), f(8, 51, 28, 3, 8), f(100, 8, 24, 24, 4), f(119, 10, 5, 9, 2, 4), f(119, 21, 5, 9, 2, 4), f(82, 58, 18, 8, 5), f(108, 60, 17, 6, 9), f(100, 73, 24, 18, 4), f(118, 75, 5, 14, 2, 4), f(50, 84, 20, 7, 6),
+        ...[0, 1, 2, 3, 4, 5].map(i => [5, 62 + 5 * i, 0, 12, 5, 13 - 2 * i, 'or', encre])
+      ];
+      return pente + arbre(-26, 34, 11, -4) + arbre(20, -26, 13, -4) + arbre(-14, 78, 8, -5) + boite([0, 0, -3, 130, 96, 3, 'sol', encre]) + boite([130, 12, -3, 34, 60, 2, 'sol', encre])
+        + [1, 2, 3, 4, 5, 6, 7].map(i => trace([[130, 12 + 7.5 * i, -1], [164, 12 + 7.5 * i, -1]], 'fill="none" stroke="#0B0B0D" stroke-width=".25"', '')).join('')
+        + trace([[24, 122, -3], [24, 80, .2], [20, 66, .2], [20, 38, .2], [30, 33, .2], [58, 33, .2], [70, 25, .2], [90, 25, .2]], 'fill="none" stroke="#C08A2B" stroke-width="1.7" stroke-dasharray="4.4 2.6"', '') + trace([[90, 25, .2], [101, 34, .2], [101, 14, .2]], 'fill="#C08A2B" fill-opacity=".45"')
+        + boites([...murs, ...meubles]) + arbre(92, 128, 12, -7) + arbre(118, 120, 8, -7) + arbre(-2, 128, 9, -8);
+    }
+  };
+
+  // ─── Mise en place
+  for (const scene of [un('#transitions'), un('#chargement')]) scene.append(un('#projet').content.cloneNode(true));
+  for (const s of tous('svg[data-dessin]')) s.innerHTML = DESSINS[s.dataset.dessin]();
+  for (const b of tous('.marque')) {                   // le petit insigne vient du même dessin que le mouvement
+    const s = document.importNode(new DOMParser().parseFromString(DESSIN.petit, 'image/svg+xml').documentElement, true);
+    for (const x of tous('style, title, #ronds', s)) x.remove(); for (const x of tous('[id]', s)) x.removeAttribute('id'); s.removeAttribute('role'); s.setAttribute('aria-hidden', 'true'); b.prepend(s);
+  }
+  const accueil = un('#transitions .accueil'), [ouverture, domaines] = tous('.partie', accueil), projet = un('#transitions .papier'), plan = un('#chargement .page'), suivi = un('#attente .page');
+  un('.actes', plan).innerHTML = '<button class="bouton" type="button" data-relance>Charger à nouveau</button>'; un('nav', plan).remove();
+
+  const poser = vers => { accueil.hidden = vers === 'projet'; projet.hidden = vers !== 'projet'; ouverture.hidden = vers === 'domaines'; domaines.hidden = vers !== 'domaines'; };
+  function aller(m, vers) {
+    if (vers === 'projet') return projet.hidden ? m.transitionPage(accueil, projet, { basculer: () => { accueil.hidden = true; projet.hidden = false; } }) : null;
+    if (accueil.hidden) return m.transitionPage(projet, accueil, { basculer: () => poser(vers) });
+    const [de, a] = vers === 'domaines' ? [ouverture, domaines] : [domaines, ouverture]; return a.hidden ? m.transitionPartie(de, a) : null;
+  }
+  const petites = s => tous('[data-attente]', suivi).map(x => s.attente(+x.dataset.attente, { dans: x }));
+
+  // ─── Les quatre scènes
+  const SCENES = {
+    entree: { titre: 'Entrée du logo', async auto(s) {
+      await s.entree(); await s.attendre(1500);
+      for (const [de, vers, nom] of [['dessin', 'init', 'Init'], ['init', 'commit', 'Commit'], ['commit', 'core', 'Core'], ['core', 'root', 'Root']]) { s.titre(`Passage de rang : ${nom}`); await s.monterRang(de, vers, { legende: true }); await s.attendre(1100); }
+    } },
+    transitions: { titre: 'Une page d’exemple', async auto(s) {
+      poser('accueil'); await s.attendre(1900);
+      s.titre('Entre deux parties'); await aller(s, 'domaines'); await s.attendre(2300);
+      s.titre('Entre deux pages'); await aller(s, 'projet'); await s.attendre(2500); await aller(s, 'accueil');
+    } },
+    chargement: { titre: 'Chargement', repos: 4200, async auto(s) {
+      s.chargement.commencer({ page: plan, texte: 'Chargement du plan' });
+      for (const [v, ms] of [[.06, 420], [.21, 760], [.4, 900], [.43, 2300], [.72, 900], [.88, 900], [1, 0]]) { s.chargement.avancer(v); await s.attendre(ms); } // une vraie valeur arrive ainsi : par à-coups
+      await s.chargement.fini; s.titre('La page est ouverte');
+    } },
+    attente: { titre: 'Attente, durée inconnue', async auto(s) {
+      suivi.hidden = true; const plein = s.attente('plein'); await s.attendre(4700);
+      suivi.hidden = false; const P = petites(s); for (const p of P) p.figer(); suivi.hidden = true;
+      await plein.fin(suivi); await s.attendre(0); s.titre('Attente dans la page'); for (const p of P) p.reprendre(); await s.attendre(7200); for (const p of P) p.arreter();
+    } }
+  };
+
+  await document.fonts.ready;
+  const Q = new URLSearchParams(location.search), pose = Q.get('pose');
+  if (pose) {                                          // ?pose=forte&t=300 : un instant figé, pour les planches de contrôle
+    const options = { figer: +Q.get('t'), valeur: +Q.get('v'), palier: pose === 'palier' };
+    const POSES = {
+      entree: ['entree', m => m.entree()], rang: ['entree', m => m.monterRang(Q.get('de'), Q.get('vers'), { legende: true })],
+      breve: ['transitions', m => aller(m, 'domaines')], retour: ['transitions', m => { poser('domaines'); aller(m, 'accueil'); }], forte: ['transitions', m => aller(m, 'projet')], revient: ['transitions', m => { poser('projet'); aller(m, 'accueil'); }],
+      charge: ['chargement', m => m.chargement.commencer({ page: plan })], palier: ['chargement', m => m.chargement.commencer({ page: plan })], attente: ['attente', m => m.attente('plein')], tailles: ['attente', petites]
+    };
+    const [id, jouer] = POSES[pose]; for (const s of tous('.scene')) if (s.id !== id) s.remove(); jouer(creer(un('#' + id), options)); return;
+  }
+  for (const [id, o] of Object.entries(SCENES)) {
+    const scene = un('#' + id), m = creer(scene, o);
+    scene.addEventListener('click', e => {
+      const b = e.target.closest('[data-vers], [data-relance]'); if (!b) return;
+      if (b.matches('[data-relance]')) return m.rejouer();
+      m.arreter(); aller(m, b.dataset.vers);
+    });
+  }
+})();
+</script>
+</body>
+</html>

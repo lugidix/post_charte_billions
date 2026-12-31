@@ -1,0 +1,47 @@
+{
+  "name": "Les cents billions, nuit",
+  "dataColors": [
+    "#FFFFFF",
+    "#E26C94",
+    "#0C4F66",
+    "#BBD8E3",
+    "#685F62",
+    "#74B8DB"
+  ],
+  "good": "#BBD8E3",
+  "neutral": "#685F62",
+  "bad": "#E26C94",
+  "minimum": "#362E30",
+  "center": "#E26C94",
+  "maximum": "#FFFFFF",
+  "null": "#685F62",
+  "firstLevelElements": "#FFFFFF",
+  "secondLevelElements": "#BBD8E3",
+  "thirdLevelElements": "#362E30",
+  "fourthLevelElements": "#BBD8E3",
+  "background": "#1C1819",
+  "secondaryBackground": "#362E30",
+  "tableAccent": "#E26C94",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 40,
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 16,
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 13,
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontFace": "Calibri",
+      "fontSize": 12,
+      "color": "#FFFFFF"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "name": "Les cents billions, Le compteur",
+ "dataColors": [
+  "#E02B10",
+  "#15110F",
+  "#8A807C",
+  "#F08A78",
+  "#5A514D",
+  "#C9C2BF"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#15110F",
+ "tableAccent": "#E02B10",
+ "good": "#1E7B4F",
+ "neutral": "#8A8A8A",
+ "bad": "#B3261E",
+ "textClasses": {
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 14,
+   "color": "#15110F"
+  },
+  "label": {
+   "fontFace": "Segoe UI",
+   "fontSize": 11,
+   "color": "#15110F"
+  },
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 36,
+   "color": "#15110F"
+  },
+  "header": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 12,
+   "color": "#15110F"
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": true,
+      "color": {
+       "solid": {
+        "color": "#FFFFFF"
+       }
+      },
+      "transparency": 0
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ]
+   }
+  },
+  "page": {
+   "*": {
+    "background": [
+     {
+      "color": {
+       "solid": {
+        "color": "#EDEBEA"
+       }
+      },
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

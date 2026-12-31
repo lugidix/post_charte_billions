@@ -1,0 +1,42 @@
+/* Midi */
+.jeu-midi {
+  --fond: #E8E9EB;
+  --ombre: #0B0B0C;
+  --forme: #FFFFFF;
+  --texte: #0B0B0C;
+}
+/* Cobalt */
+.jeu-cobalt {
+  --fond: #D9E3F6;
+  --ombre: #1433C4;
+  --forme: #FFFFFF;
+  --texte: #0C1F7A;
+}
+/* Braise */
+.jeu-braise {
+  --fond: #FF5A2B;
+  --ombre: #1E0A05;
+  --forme: #FFFFFF;
+  --texte: #1E0A05;
+}
+/* Forêt */
+.jeu-foret {
+  --fond: #BFD9C4;
+  --ombre: #0E3A2B;
+  --forme: #FFFFFF;
+  --texte: #0E3A2B;
+}
+/* Violet */
+.jeu-violet {
+  --fond: #D8CCFF;
+  --ombre: #3B0F9E;
+  --forme: #FFFFFF;
+  --texte: #2B0A78;
+}
+/* Nuit */
+.jeu-nuit {
+  --fond: #27335C;
+  --ombre: #080B18;
+  --forme: #FFC94D;
+  --texte: #F3F5FC;
+}

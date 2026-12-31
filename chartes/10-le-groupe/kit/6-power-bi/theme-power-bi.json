@@ -1,0 +1,80 @@
+{
+ "name": "Les cents billions, Le groupe",
+ "dataColors": [
+  "#111111",
+  "#8C8C88",
+  "#5C5C59",
+  "#B9B9B5",
+  "#3A3A38",
+  "#D0D0CC"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#111111",
+ "tableAccent": "#111111",
+ "good": "#1E7B4F",
+ "neutral": "#8A8A8A",
+ "bad": "#B3261E",
+ "textClasses": {
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 14,
+   "color": "#111111"
+  },
+  "label": {
+   "fontFace": "Segoe UI",
+   "fontSize": 11,
+   "color": "#111111"
+  },
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 36,
+   "color": "#111111"
+  },
+  "header": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 12,
+   "color": "#111111"
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": true,
+      "color": {
+       "solid": {
+        "color": "#FFFFFF"
+       }
+      },
+      "transparency": 0
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ]
+   }
+  },
+  "page": {
+   "*": {
+    "background": [
+     {
+      "color": {
+       "solid": {
+        "color": "#E3E3E0"
+       }
+      },
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

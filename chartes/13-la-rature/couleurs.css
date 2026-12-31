@@ -1,0 +1,24 @@
+/* Rouge */
+.jeu-rouge {
+  --fond: #FFFFFF;
+  --texte: #16161A;
+  --trait: #D2221A;
+}
+/* Marine */
+.jeu-marine {
+  --fond: #DCE8F5;
+  --texte: #0C2340;
+  --trait: #C23A0A;
+}
+/* Fluo */
+.jeu-fluo {
+  --fond: #1B1D24;
+  --texte: #FFFFFF;
+  --trait: #FFD23F;
+}
+/* Sapin */
+.jeu-sapin {
+  --fond: #0F4D38;
+  --texte: #F1FAEE;
+  --trait: #FFB0D0;
+}

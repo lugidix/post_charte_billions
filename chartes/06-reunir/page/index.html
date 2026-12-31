@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personne n’a dessiné ce carré : la charte des cents billions</title>
+<meta name="description" content="La charte d’identité des cents billions : quatre signes, seuls, par deux, puis réunis autour d’un carré que personne n’a tracé.">
+<meta name="theme-color" content="#E26C94">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/familjen-grotesk@6.0.1/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Afacad Flux";font-weight:100 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/afacad-flux@6.0.1/files/afacad-flux-latin-wght-normal.woff2) format("woff2-variations")}
+/* secours ramenés à la largeur de nos polices */
+@font-face{font-family:"Titre secours";font-weight:400 700;src:local("Franklin Gothic Medium");size-adjust:100%;ascent-override:102.5%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Titre secours 2";font-weight:400 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:90.4%;ascent-override:113.4%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:100 1000;src:local("Tw Cen MT");size-adjust:99%;ascent-override:101%;descent-override:33.6%;line-gap-override:0%}
+@font-face{font-family:"Texte secours 2";font-weight:100 1000;src:local("Arial"),local("ArialMT");size-adjust:87.8%;ascent-override:113.9%;descent-override:37.9%;line-gap-override:0%}
+
+:root{
+  --pivoine:#E26C94;--encre:#1C1819;--blanc:#FFFFFF;--banquise:#BBD8E3;--buvard:#FBE3EA;--fjord:#0C4F66;--fusain:#362E30;
+  --galet:#685F62;--degel:#74B8DB; /* graphiques seulement */
+  --titres:"Familjen Grotesk","Titre secours","Titre secours 2",sans-serif;
+  --textes:"Afacad Flux","Texte secours","Texte secours 2",sans-serif;
+  --t-titre:clamp(3rem,7.5vw,7.75rem);
+  --t-chapitre:clamp(2.25rem,1.5rem + 3vw,4.5rem);
+  --t-inter:clamp(1.625rem,1.4rem + .9vw,2.25rem);
+  --t-chapo:clamp(1.5rem,1.35rem + .6vw,2rem);
+  --pose:cubic-bezier(.16,.84,.28,1); /* la seule courbe */
+  --long:900ms;--court:200ms;--pas:90ms;
+  --bord:clamp(20px,2.22vw,36px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;color:var(--encre);background:var(--blanc);font:400 1.25rem/1.45 var(--textes);font-synthesis:none;text-wrap:pretty}
+main,footer{container-type:inline-size}
+h1,h2,h3,h4,p,dl,dd,dt,figure,fieldset,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+svg{display:block;fill:currentColor}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}
+a:hover{text-decoration-thickness:.18em}
+strong{font-weight:600}
+:focus-visible{outline:4px solid currentColor;outline-offset:-8px}
+a:focus-visible{outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.titre{font:600 var(--t-titre)/.95 var(--titres);letter-spacing:-.03em;text-wrap:balance}
+.chapitre{font:600 var(--t-chapitre)/1 var(--titres);letter-spacing:-.025em;text-wrap:balance}
+.inter{font:600 var(--t-inter)/1.08 var(--titres);letter-spacing:-.015em;text-wrap:balance}
+.chapo{font-size:var(--t-chapo);line-height:1.3;text-wrap:balance}
+.petit{font-size:1rem;font-weight:500;line-height:1.35}
+.large{max-width:24em;font-size:var(--t-chapo);line-height:1.3}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border:0;cursor:pointer;font:600 1.25rem/1 var(--titres);letter-spacing:-.01em;text-decoration:none;color:var(--blanc);background:var(--encre);
+  --n:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,0 100%);transition:clip-path var(--court) var(--pose)}
+.bouton:hover,.bouton:focus-visible,.bouton.plein{clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,0 100%)}
+.bouton:focus-visible{outline-offset:-10px}
+.bouton.rose{color:var(--encre);background:var(--pivoine)}
+
+/* la mosaïque : quatre cases de large, sans filet ni gouttière */
+.rang{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(25cqw,auto);grid-auto-flow:dense}
+.case{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:var(--bord);overflow:hidden}
+.case>:first-child{text-box:trim-start cap alphabetic}
+.l2{grid-column:span 2}.l3{grid-column:span 3}.l4{grid-column:1/-1}.h2{grid-row:span 2}
+.nu{padding:0;gap:0}.nu>svg{width:100%;height:100%}
+.pivoine{background:var(--pivoine)}.encre{background:var(--encre);color:var(--blanc)}.blanc{background:var(--blanc)}.banquise{background:var(--banquise)}.buvard{background:var(--buvard)}.fjord{background:var(--fjord);color:var(--blanc)}.fusain{background:var(--fusain);color:var(--blanc)}
+
+/* le nom et l'emblème : une seule mesure, la hauteur --h de l'emblème */
+.marque{--h:200px;position:relative;height:var(--h);font:600 calc(.1634*var(--h))/.95 var(--titres);letter-spacing:-.03em;white-space:nowrap}
+.marque svg{position:absolute;left:calc(-.0667*var(--h));top:0;width:var(--h);height:var(--h)}
+.marque span{position:absolute;left:calc(1.017*var(--h));top:calc(.2917*var(--h) - .183em)}
+.marque.ligne{font-size:calc(.3205*var(--h));line-height:1}
+.marque.ligne span{left:calc(.97*var(--h));top:calc(.7083*var(--h) - .9em)}
+
+/* un écran bâti sur l'emblème : --v est le côté du carré vide */
+.scene{position:relative;overflow:hidden}
+.emb{position:absolute;left:50%;top:50%;width:calc(2.4*var(--v));height:calc(2.4*var(--v));transform:translate(-50%,-50%)}
+.vide{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;width:var(--v);height:var(--v);padding:calc(.045*var(--v));transform:translate(-50%,-50%)}
+.vide>:first-child{text-box:trim-start cap alphabetic}
+
+/* la couverture : le carré prend l'écran, les signes n'en laissent voir que leurs bords */
+.couv{--v:min(84cqw,90svh);height:100svh;min-height:600px}
+.couv h1{font-size:min(calc(.165*var(--v)),7.75rem)}
+.couv .pied{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.couv use{animation:var(--long) var(--pose) backwards}
+.couv .v1{animation-name:haut}.couv .v2{animation-name:droite;animation-delay:90ms}.couv .v3{animation-name:bas;animation-delay:180ms}.couv .v4{animation-name:gauche;animation-delay:270ms}
+@keyframes haut{from{transform:translateY(calc(var(--loin,120)*-1px))}}
+@keyframes droite{from{transform:translateX(calc(var(--loin,120)*1px))}}
+@keyframes bas{from{transform:translateY(calc(var(--loin,120)*1px))}}
+@keyframes gauche{from{transform:translateX(calc(var(--loin,120)*-1px))}}
+
+/* l'ouverture d'une partie : un signe de plus à chaque fois, le carré ne bouge pas */
+.partie{--v:37.5cqw;height:min(100svh,62.5cqw);min-height:calc(1.3*var(--v))}
+.partie h2{font-size:calc(.175*var(--v));letter-spacing:-.03em;line-height:.95}
+
+/* trois usages du carré */
+.usages{grid-auto-rows:minmax(37.5cqw,auto)}
+.usages .case:not(:first-child){padding-top:0}
+.usages h2{font-size:min(var(--t-chapitre),4.1cqw)}
+.usages .case>div:last-child{min-height:calc(1.08*var(--t-inter) + 3.625rem)} /* les trois noms sur une même ligne */
+.trou{position:relative;width:15.625cqw;aspect-ratio:1;margin:4.6875cqw auto 0;overflow:hidden}
+.trou>svg{position:absolute;inset:0;width:100%;height:100%}
+.trou.libre{display:flex;align-items:center;justify-content:center;font:600 2.6cqw/1 var(--titres);letter-spacing:-.02em;color:var(--blanc);background:var(--encre)}
+.nombres{position:relative;height:25cqw;margin:0 calc(-1*var(--bord))}
+.nombres>div{position:absolute;inset:0;display:grid;grid-template:4.6875cqw repeat(5,3.125cqw) 4.6875cqw/4.6875cqw repeat(5,3.125cqw) 4.6875cqw;place-items:center;font:500 max(14px,1.3cqw)/1 var(--titres)}
+.nombres .pris{clip-path:inset(4.6875cqw);background:var(--pivoine)}
+
+/* le sommaire : une colonne par nombre de signes */
+.som{grid-auto-rows:auto}
+.som .case{justify-content:flex-start;gap:0;padding-top:0;padding-bottom:calc(2*var(--bord))}
+.coin{position:relative;aspect-ratio:1;margin:0 calc(-1*var(--bord)) 16px} /* les signes sont coupés, le mot prend la place */
+.coin svg{position:absolute;inset:0;width:100%;height:100%}
+.som .coin h3{position:absolute;left:27.5%;top:24%;margin:0;font-size:2.9cqw}
+.som li a{display:flex;align-items:center;min-height:46px;text-decoration:none}
+.som li a:hover,.som .bande:hover b{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.09em}
+.som h3{margin-bottom:20px;text-box:trim-start cap alphabetic}
+.som .bande{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;justify-content:space-between;padding:var(--bord);text-decoration:none}
+.som .bande:focus-visible{outline-offset:-8px}
+
+/* un signe en grand, coupé : son mot se loge dans l'entaille */
+.geant{min-height:50cqw;padding:0}
+.geant svg{position:absolute;inset:0;width:100%;height:100%}
+.geant h3{position:absolute;font-size:7.4cqw;white-space:nowrap}
+.g-web h3{left:38.5%;top:38%}.g-don h3{right:30%;top:41%}.g-vol h3{right:28%;bottom:37%}.g-vis h3{left:31%;bottom:40%}
+.bascule>.geant{grid-column:3/5;grid-row:1/3}
+
+/* la page de site, à taille réelle */
+.support{container-type:inline-size}
+.site{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blanc)}
+.s-barre{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:14px var(--bord)}
+.s-barre ul{display:flex;gap:32px;margin-left:auto}
+.s-barre .marque{--h:88px;width:324px}
+.s-tete{--v:max(23cqw,250px);grid-column:1/-1;position:relative;height:50cqw;min-height:560px;overflow:hidden}
+.s-tete .emb,.s-tete .vide{left:73cqw}
+.s-tete .vide{color:var(--encre);background:var(--blanc)}
+.s-tete .dire{position:absolute;left:var(--bord);top:var(--bord);bottom:var(--bord);width:46cqw;display:flex;flex-direction:column;justify-content:space-between}
+.s-tete .dire>:first-child{text-box:trim-start cap alphabetic}
+.curseur{display:inline-block;width:.09em;height:1em;margin-left:.05em;vertical-align:-.12em;background:var(--pivoine)}
+.s-metier{position:relative;height:25cqw;min-height:300px;overflow:hidden;padding:var(--bord)}
+.s-metier>:first-child{text-box:trim-start cap alphabetic}
+.s-metier svg{position:absolute}
+.s-metier.donnees svg{right:0;bottom:0;width:78%;height:78%}
+.s-projet{grid-column:span 2;position:relative;min-height:36cqw;overflow:hidden}
+.s-projet>svg{position:absolute;inset:0;width:100%;height:100%}
+.s-pied{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:var(--bord)}
+.lien{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em}
+.encre .lien,.fjord .lien{color:var(--banquise)}
+
+/* le téléphone, 390 px, à taille réelle */
+.tel{width:390px;max-width:100%;height:760px;display:flex;flex-direction:column;background:var(--blanc);color:var(--encre)}
+.tel>*{padding:20px}
+.tel .haut{display:flex;align-items:center;justify-content:space-between;padding-block:12px}
+.tel .grand{position:relative;height:300px;overflow:hidden}
+.tel .grand svg{position:absolute}
+.tel>.bouton{margin:auto 20px 20px;padding:0 24px;justify-content:center}
+
+/* le rapport, 16:9 */
+.rap{display:grid;grid-template:12cqw 9.25cqw 35cqw/25cqw 25cqw 25cqw 25cqw;font-family:Calibri,"Texte secours 2",Arial,sans-serif;font-size:max(16px,1.4cqw);line-height:1.3;color:var(--encre);background:var(--blanc)}
+.rap b,.rap .r-titre{font-family:"Franklin Gothic Medium","Titre secours 2",Arial,sans-serif;font-weight:400;letter-spacing:-.01em}
+.rap>*{padding:1.8cqw 2.2cqw}
+.r-cote{grid-row:1/-1;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.r-cote .marque{--h:6.2cqw}
+.r-cent{position:relative;width:20.6cqw;aspect-ratio:1}
+.r-cent svg{width:100%;height:100%}
+.r-titre{grid-column:2/-1;display:flex;align-items:center;font-size:3.3cqw;line-height:1.05}
+.r-cle{display:flex;align-items:center;gap:1cqw;line-height:1.15}
+.r-cle b{font-size:4.2cqw;line-height:1}
+.r-graphe{grid-column:2/4;display:flex;flex-direction:column;justify-content:space-between}
+.r-cols{display:flex;gap:1cqw;align-items:flex-end}
+.r-cols li{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.r-cols i{display:flex;align-items:flex-start;justify-content:center;height:calc(var(--n)*.165cqw);padding-top:.35cqw;font-style:normal;overflow:hidden}
+.r-cles{display:flex;gap:2cqw}.r-cles span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:-.06em;background:var(--c)}
+.r-main{display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:var(--blanc);background:var(--encre)} /* pivoine sur encre : 5,70 */
+.r-main li{margin-top:1.3cqw}
+.r-main i{display:block;height:2.4cqw;width:calc(var(--n)*.24cqw);margin-top:.3cqw;background:var(--pivoine)}
+.r-main li span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+/* les six séries */
+.series{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;margin:0 calc(-1*var(--bord))}
+.series li{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--k)*1cqw);padding:12px 10px 12px 12px;font-size:1rem;font-weight:500;line-height:1.2}
+.series b{font:600 1.25rem/1 var(--titres)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--bord)}
+.etapes svg{width:100%;margin-bottom:12px}
+
+/* le repère : le sommaire, toujours là, compte les signes déjà vus */
+.repere{position:fixed;z-index:20;right:0;bottom:0;display:grid;justify-items:center;gap:4px;width:92px;padding:10px 8px 9px;font-size:1rem;font-weight:500;line-height:1.1;text-decoration:none;color:var(--blanc);background:var(--encre);transition:transform var(--court) var(--pose),visibility var(--court)}
+.repere svg{width:56px;height:56px;color:var(--galet)}
+.repere:hover span{text-decoration:underline;text-underline-offset:.18em}
+.repere:focus-visible{outline-offset:-6px}
+.repere[data-n="0"]{transform:translateX(100%);visibility:hidden}
+.repere[data-n="1"] use:nth-child(-n+1),.repere[data-n="2"] use:nth-child(-n+2),.repere[data-n="3"] use:nth-child(-n+3),.repere[data-n="4"] use{color:var(--blanc)}
+
+/* une paire : deux signes à leur vraie place, et ce qu'ils livrent */
+.paire{justify-content:flex-start}
+.paire h3{font-size:4.6cqw;line-height:1.04}
+.paire h3 span{display:block}
+.paire>svg{position:absolute;right:var(--bord);top:9%;width:42%;height:82%}
+.paire.court>svg{width:36%}
+.paire.haute>svg{top:auto;bottom:var(--bord);height:48%}
+.regles{grid-auto-rows:minmax(18cqw,auto)}
+
+/* les quatre formats */
+.f-haut{display:grid;grid-template-columns:37.5cqw 62.5cqw}
+.f-bas{display:flex}
+.fmt{position:relative;overflow:hidden;container-type:size}
+.fmt .t{font-family:var(--titres);font-weight:600;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+.f169{aspect-ratio:16/9}.f916{flex:0 0 23.81%;aspect-ratio:9/16;order:1}.f45{flex:0 0 33.86%;aspect-ratio:4/5}.f11{flex:1;aspect-ratio:1;order:2}
+.f169 .carre{height:100cqh;width:100cqh}
+.f169 .t{position:absolute;left:calc(100cqh + 5cqh);top:5cqh;right:3cqh;font-size:11.4cqh}
+.f169 .marque{--h:max(20cqh,48px);position:absolute;left:calc(100cqh + 5cqh);bottom:3cqh}
+.f916>svg{width:100cqw;height:100cqw}
+.f916 .t{position:absolute;left:7cqw;right:5cqw;top:55.5cqh;font-size:11.2cqw}
+.f916 .marque{--h:max(20cqw,48px);position:absolute;left:7cqw;bottom:11cqh}
+.f45>svg{width:100%;height:100%}
+.f45 .t{position:absolute;left:31%;top:34.5%;width:41%;font-size:7.4cqw}
+.f11>svg{position:absolute;inset:2%;width:96%;height:96%}
+.f11 .t{position:absolute;left:32%;top:33%;width:36%;font-size:13cqw;line-height:.95;text-wrap:wrap}
+
+/* le formulaire */
+.champs{justify-content:flex-start;gap:28px;padding-block:calc(1.2*var(--bord))}
+.champs label,.champs legend,.etiquette{font-weight:600}
+.champs legend{padding:0;margin-bottom:10px}
+.saisie{display:block;width:100%;min-height:60px;margin-top:10px;padding:14px 18px;border:0;border-radius:0;appearance:none;font:inherit;font-weight:400;color:var(--encre);background:var(--blanc);caret-color:var(--pivoine)}
+.saisie:focus-visible,.saisie[aria-invalid=true]{outline:4px solid var(--encre);outline-offset:0}
+.saisie:autofill{box-shadow:inset 0 0 0 99px var(--blanc);-webkit-text-fill-color:var(--encre)}
+.aide{margin-top:8px}
+.saisie[aria-invalid=true]+.aide{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
+.saisie[aria-invalid=true]+.aide::before{content:"!" / "";flex:none;display:grid;place-items:center;width:24px;height:24px;font:600 1rem/1 var(--titres);color:var(--blanc);background:var(--encre)}
+.metiers{display:grid;grid-template-columns:repeat(4,1fr)}
+.metiers label{position:relative;cursor:pointer}
+.metiers input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;cursor:pointer}
+.metiers span{display:flex;align-items:flex-end;min-height:84px;padding:12px 14px;font:600 1.25rem/1.05 var(--titres);letter-spacing:-.01em;background:var(--blanc);--n:22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.metiers label:nth-child(2) span,.metiers label:nth-child(4) span{background:var(--banquise)}
+.metiers label input:checked+span{color:var(--blanc);background:var(--encre);clip-path:polygon(0 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% 100%,0 100%)}
+.metiers :focus-visible{outline:4px solid var(--encre);outline-offset:3px;z-index:1}
+.registre{overflow:hidden;margin:0 calc(-1*var(--bord)) calc(-1*var(--bord))}
+table{width:100%;border-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:600;text-align:left}
+.registre th,.registre td{padding:14px var(--bord)}
+.registre td:last-child,.registre th:last-child{width:7.5em;padding-left:0}
+.registre tbody tr:nth-last-child(odd){background:var(--blanc)}
+.registre .neuve{animation:entre var(--long) var(--pose)}
+@keyframes entre{from{transform:translateX(-100%)}}
+
+/* la visite : les murs se tirent */
+.maquette{order:-1}
+#plan text{font:600 22px/1 var(--titres);letter-spacing:-.01em;fill:var(--encre)}
+#plan>g:nth-last-child(-n+2)>path:first-child{stroke:var(--encre);stroke-linejoin:bevel}
+.etiquette{display:flex;justify-content:space-between;margin-bottom:10px}
+output{font-variant-numeric:tabular-nums}
+.glisse{display:block;width:100%;height:60px;margin:0;appearance:none;cursor:ew-resize;border-radius:0;--fin:calc(var(--n)*(100% - 60px));background:linear-gradient(90deg,var(--encre) var(--fin),var(--blanc) var(--fin))}
+.glisse::-webkit-slider-thumb{appearance:none;width:60px;height:60px;border:0;border-radius:0;background:var(--banquise);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.glisse::-moz-range-thumb{width:60px;height:60px;border:0;border-radius:0;background:var(--banquise)}
+.glisse:focus-visible{outline:4px solid var(--encre);outline-offset:4px}
+
+/* le devis, A4 */
+.d-table{display:grid;grid-template-columns:37.5cqw 62.5cqw}
+.d-cote{display:grid;grid-template-rows:auto 1fr 1fr}
+.d-cote .paire{min-height:42cqw}
+.feuille{container-type:inline-size;background:var(--blanc)}
+.a4{display:flex;flex-direction:column;min-height:141.43cqw;font-size:max(14px,2cqw);line-height:1.35}
+.a-tete{display:flex;justify-content:space-between;align-items:center;padding:3.4cqw 5cqw}
+.a-tete .marque{--h:13cqw;width:42cqw}
+.a-tete p{text-align:right;font-variant-numeric:tabular-nums}
+.a-qui{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw;padding:3cqw 5cqw 5cqw}
+.a-lignes li{display:grid;grid-template-columns:9cqw 1fr auto;gap:3cqw;align-items:center;min-height:15cqw;padding:1.6cqw 5cqw;font-variant-numeric:tabular-nums}
+.a-lignes li:nth-child(odd){background:var(--buvard)}
+.a-lignes svg{width:9cqw;height:9cqw}
+.a-lignes b,.a-total b{font:600 3.3cqw/1.1 var(--titres);letter-spacing:-.015em}
+.a-lignes span{font:500 2.7cqw/1 var(--titres)}
+.a-bas{flex:1;display:grid;grid-template-columns:1fr 41cqw}
+.a-gauche{display:flex;flex-direction:column;justify-content:space-between;gap:2cqw;padding:3.4cqw 4cqw 3.4cqw 5cqw}
+.a-gauche dl{display:grid;grid-template-columns:1fr auto;gap:.7cqw 2cqw;font-variant-numeric:tabular-nums}
+.a-gauche dd{text-align:right}
+.a-signe{flex:1;min-height:9cqw;padding:1.4cqw 1.8cqw;background:var(--buvard)}
+.a-total{align-self:end;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;padding:3cqw}
+.a-total b{display:block;font-size:9.6cqw;font-weight:500;line-height:.8;letter-spacing:-.04em;white-space:nowrap}
+
+/* la présentation : aucun texte sous 3,65 % de la largeur */
+.diapo{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:size;line-height:1.25}
+.diapo .q,.diapo li{font-size:max(14px,3.65cqw)}
+.diapo .t{position:absolute;font:600 8cqw/1 var(--titres);letter-spacing:-.03em;text-wrap:balance}
+.diapo>svg{position:absolute}
+.d1>svg{left:44cqw;top:-22cqh;width:76cqw;height:76cqw}.d1 .t{left:4cqw;top:6cqh;width:44cqw}
+.d2 .n{position:absolute;left:3cqw;top:9cqh;font:500 26cqw/.8 var(--titres);letter-spacing:-.05em;white-space:nowrap}
+.d2 .t{left:4cqw;bottom:7cqh;width:54cqw;font-size:6.4cqw}.d2>svg{right:0;top:0;width:33cqw;height:100%}
+.d3>svg{left:0;top:0;width:100cqh;height:100cqh}.d3 .t{left:calc(100cqh + 3cqw);top:7cqh;right:1cqw;font-size:5.8cqw}.d3 .q{position:absolute;left:calc(100cqh + 3cqw);right:2cqw;bottom:6cqh;line-height:1.2}
+.d4 .t{left:4cqw;top:7cqh;width:80cqw;font-size:7.4cqw}
+.d4 ol{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:56cqh}
+.d4 li{padding:5cqh 4cqw 0}.d4 b{display:block;font:500 15cqw/.8 var(--titres);letter-spacing:-.04em;font-variant-numeric:proportional-nums;margin-bottom:4cqh}
+
+/* les cartes : 1 mm vaut --m */
+.cartes{--m:.39cqw;--c:14;position:relative;height:66cqw;overflow:hidden}
+.carton{position:absolute;width:calc(85*var(--m));height:calc(55*var(--m));overflow:hidden;font-size:max(14px,1.5cqw);line-height:1.3;transition:transform var(--long) var(--pose);--k:calc(var(--c)*var(--m) + .7px);will-change:transform} /* fond et signe découpés d'un seul bloc, un rien plus large que le signe : sinon un filet clair borde le trou */
+.carton:not(.encre){color:var(--encre)}
+.carton b{font:600 1.35em/1.2 var(--titres);letter-spacing:-.015em}
+.carton svg{position:absolute;width:calc(67.2*var(--m));height:calc(67.2*var(--m))}
+.carton p{position:absolute;white-space:nowrap}
+.c1{right:50%;bottom:calc(50% - .6px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%)}
+.c2{left:calc(50% - .6px);bottom:calc(50% - .6px);clip-path:polygon(0 0,100% 0,100% 100%,var(--k) 100%,var(--k) calc(100% - var(--k)),0 calc(100% - var(--k)))}
+.c3{left:calc(50% - .6px);top:50%;clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%,0 var(--k),var(--k) var(--k))}
+.c4{right:50%;top:50%;clip-path:polygon(0 0,calc(100% - var(--k)) 0,calc(100% - var(--k)) var(--k),100% var(--k),100% 100%,0 100%)}
+.c1 svg{right:calc(-33.6*var(--m));bottom:calc(-33.6*var(--m))}.c2 svg{left:calc(-33.6*var(--m));bottom:calc(-33.6*var(--m))}.c3 svg{left:calc(-33.6*var(--m));top:calc(-33.6*var(--m))}.c4 svg{right:calc(-33.6*var(--m));top:calc(-33.6*var(--m))}
+.c1 p{left:calc(5*var(--m));top:calc(4*var(--m))}.c2 p{left:calc(44*var(--m));top:calc(4*var(--m))}.c3 p{left:calc(44*var(--m));bottom:calc(4*var(--m))}.c4 p{left:calc(5*var(--m));bottom:calc(4*var(--m))}
+.loin .c1{transform:translate(-5cqw,-3cqw)}.loin .c2{transform:translate(5cqw,-3cqw)}.loin .c3{transform:translate(5cqw,3cqw)}.loin .c4{transform:translate(-5cqw,3cqw)}
+.cartes .bouton{position:absolute;left:var(--bord);bottom:var(--bord)}
+.verso svg{width:62%;margin:auto}
+
+/* un signe s'en va, le carré avec lui */
+.essai{align-items:center;justify-content:center}
+.essai svg{width:88%;overflow:visible}
+.essai use{transition:transform var(--long) var(--pose)}
+.essai .p0{transform:translateY(-160px)}.essai .p1{transform:translateX(160px)}.essai .p2{transform:translateX(-160px)}.essai .p3{transform:translateY(160px)}
+.bascules{display:grid;grid-template-columns:1fr 1fr}
+.bascules button{position:relative;display:flex;align-items:flex-end;min-height:120px;padding:var(--bord);border:0;cursor:pointer;text-align:left;font:600 var(--t-inter)/1.08 var(--titres);letter-spacing:-.015em;color:var(--encre);background:var(--pivoine)}
+.bascules button:nth-child(4n+1),.bascules button:nth-child(4n+4){background:var(--banquise)}
+.bascules button::after{content:"Là";position:absolute;right:var(--bord);top:calc(.7*var(--bord));display:grid;place-items:center;width:64px;height:44px;font-size:1.25rem;color:var(--blanc);background:var(--encre)}
+.bascules button[aria-pressed=false]::after{content:"Parti";color:var(--encre);background:var(--blanc)}
+
+/* ce qui défait le carré */
+.interdits{grid-auto-rows:auto}
+.faux{gap:16px;min-height:31cqw}
+.faux>svg:not(.fond){width:72%;margin:auto}
+.charge{padding-bottom:0}.charge .fond{position:absolute;inset:0;width:100%;height:100%}
+.charge>svg:not(.fond){position:relative}
+.charge p{position:relative;margin:0 calc(-1*var(--bord));padding:14px var(--bord) var(--bord)}
+.solo{display:flex;align-items:center;gap:12px;margin:auto;font:600 1.5rem/1 var(--titres);letter-spacing:-.02em;white-space:nowrap}
+.solo svg{width:52px;height:52px}
+.a4 .marque svg,.fmt .marque svg{fill:var(--encre)}
+
+/* les versions : le dessin penche vers le haut à gauche, on le recentre */
+.version{align-items:center;gap:12px}
+.version>svg{flex:1;min-height:0;width:74%;max-height:22cqw;margin:auto;transform:translate(2.5%,2.5%)}
+.version>.petit{align-self:flex-start}
+.version.l2>svg{max-height:26cqw}
+.mesure{font:500 20px/1 var(--titres);letter-spacing:-.02em}
+.zone>p{max-width:42%}
+.zone>svg{position:absolute;right:0;top:0;width:50%;height:100%}
+.pixels{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
+.pixels svg{margin-bottom:12px}
+.pixels .dit{flex:1 1 12em;max-width:16em}
+
+/* les polices */
+.lettre{justify-content:flex-end}
+.lettre span{position:absolute;left:-.02em;bottom:.19em;font:600 66cqw/.72 var(--titres);letter-spacing:-.03em}
+.lettre p{position:relative}
+.echelle li{display:grid;grid-template-columns:minmax(0,1fr) 15.5em;gap:32px;align-items:center;padding:calc(.8*var(--bord)) var(--bord)}
+.echelle li:nth-child(odd){background:var(--buvard)}
+.echelle li>.petit:last-child{align-self:center}
+.chiffre{font:500 clamp(4.5rem,10vw,9rem)/.8 var(--titres);letter-spacing:-.03em;font-variant-numeric:proportional-nums}
+
+/* les couleurs, au centième près */
+.centieme{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);min-height:50cqw;font:600 max(14px,1.5cqw)/1.1 var(--titres)}
+.centieme div{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:max(6px,1cqw)}
+.centieme b{font-weight:500;font-size:max(1.25rem,3cqw);line-height:.8;letter-spacing:-.03em}
+.centieme .fusain span{writing-mode:vertical-rl;margin-left:-.25em} /* deux cases de haut, une de large : le nom se couche */
+.codes{margin-block:-5px;font-size:1rem;font-weight:500;line-height:1.35}
+.codes caption{padding:5px 0 10px;text-align:left}
+.codes th,.codes td{padding:5px 14px 5px 0;vertical-align:baseline}
+.codes td:last-child{padding-right:0}
+.bandeau{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between;padding:var(--bord)}
+.lisible{display:grid;grid-template-columns:repeat(4,1fr)}
+.lisible li{display:flex;flex-direction:column;justify-content:space-between;min-height:12.5cqw;padding:var(--bord);gap:12px}
+.lisible b{font:600 var(--t-inter)/1 var(--titres);letter-spacing:-.015em}
+.lisible .faux{min-height:0;padding:0;gap:0}.lisible .faux b{padding:var(--bord)}.lisible .faux p{padding:14px var(--bord)}
+.voisins{grid-auto-rows:minmax(14cqw,auto)}.voisins .case{justify-content:flex-start}
+.nuit{align-items:center;justify-content:center}
+.nuit>div{width:min(100%,460px);padding:28px}
+.faux-champ{margin:10px 0 20px;padding:15px 18px;color:var(--encre);background:var(--banquise)}
+.nuit-bas{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.nuit .lien{color:var(--banquise)}
+.client{gap:12px}.client>svg{width:58%;margin:0 auto}
+
+/* les mouvements */
+.jeu{gap:20px}.jeu>.bouton{align-self:flex-start}
+.arrivee{--loin:210;flex:1;min-height:0;width:78%;margin:auto;overflow:visible}
+.arrivee.joue path{animation:var(--a) var(--long) var(--d) var(--pose) backwards}
+.courbe svg{flex:1 1 80px;width:100%;height:80px;min-height:80px}
+.salle{position:relative;overflow:hidden;container-type:size}
+#passage{height:50cqw}
+.salle .ecran{position:absolute;inset:0;--h:calc(var(--e)*.208333);--cx:50cqw;--cy:50cqh}
+.salle i{position:absolute;background:var(--f)}
+.salle .h{inset:0 0 auto;height:calc(var(--cy) - var(--h))}.salle .d{inset:0 0 0 auto;left:calc(var(--cx) + var(--h))}.salle .b{inset:auto 0 0;top:calc(var(--cy) + var(--h))}.salle .g{inset:0 auto 0 0;width:calc(var(--cx) - var(--h))}
+.salle .emb,.attend{width:var(--e);height:var(--e);transform:none}
+.salle .emb{left:calc(var(--cx) - var(--e)/2);top:calc(var(--cy) - var(--e)/2)}
+.salle .emb svg,.attend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* l'écran d'après est lu par la fenêtre : son texte est posé là où elle s'ouvre */
+#passage .ecran{--e:round(down,min(97cqh,60cqw),24px);--cx:round(72cqw,1px);--cy:round(47cqh,1px);--tx:round(28cqw,1px);--ty:var(--cy)}
+#passage .pair{--cx:round(28cqw,1px);--tx:round(72cqw,1px)}
+#passage .ecran:not(.actif) .emb{visibility:hidden}
+#passage .dit{position:absolute;left:calc(var(--tx) - var(--e)*.18);top:var(--ty);width:calc(var(--e)*.36);transform:translateY(-50%)}
+#passage .titre{font-size:calc(var(--e)*.0833)}
+#passage .dit p:last-child{margin-top:.8em;font-size:clamp(1rem,var(--e)*.0232,1.25rem);text-wrap:balance}
+#passage .bouton{position:absolute;z-index:9;left:var(--bord);bottom:var(--bord)}
+.charge-case{display:flex;flex-direction:column}
+#chargement{flex:1;min-height:34cqw}
+#chargement .ecran{--e:round(down,min(190cqh,130cqw),24px)}
+#chargement .mots{position:absolute;color:var(--encre);left:3cqw;bottom:2cqw;font:600 27cqw/.8 var(--titres);letter-spacing:-.035em}
+.mots span{display:inline-block}
+.cases{position:absolute;left:calc(var(--cx) - var(--h));top:calc(var(--cy) - var(--h));width:calc(var(--h)*2);height:calc(var(--h)*2);overflow:hidden;color:var(--pivoine);background:var(--encre);shape-rendering:crispEdges}
+.cases rect{transform:translate(var(--x),var(--y));transition:transform var(--court) var(--pose)}
+.cases .la{transform:none}
+.sous{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.sous>p{grid-column:1}.sous>.bouton{grid-column:2;grid-row:1/3}
+.charge-case .sous{padding:var(--bord);background:var(--fusain)} /* le panneau de nuit : la coupe des signes a un bord visible */
+.jauge{font:600 var(--t-inter)/1 var(--titres)}.jauge b{font-weight:600;font-variant-numeric:tabular-nums}
+.attend{--e:round(down,36cqw,24px);position:relative;left:auto;top:auto;margin:auto}
+.attend svg{animation:2.4s infinite}
+.p-haut{animation-name:part-haut!important}.p-droite{animation-name:part-droite!important;animation-delay:.6s!important}.p-bas{animation-name:part-bas!important;animation-delay:1.2s!important}.p-gauche{animation-name:part-gauche!important;animation-delay:1.8s!important}
+.attend.fini svg{animation-name:none!important}
+.dort .attend svg{animation-play-state:paused}
+@keyframes part-haut{0%,25%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateY(-12.5%)}50%{transform:none}}
+@keyframes part-droite{0%,25%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateX(12.5%)}50%{transform:none}}
+@keyframes part-bas{0%,25%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateY(12.5%)}50%{transform:none}}
+@keyframes part-gauche{0%,25%{animation-timing-function:cubic-bezier(.16,.84,.28,1)}25%{transform:translateX(-12.5%)}50%{transform:none}}
+
+/* la voix */
+.paroles{display:grid;grid-template-columns:1fr 1fr}
+.paroles>:not(.vh){display:flex;align-items:center;min-height:6.6cqw;padding:18px var(--bord);font-size:var(--t-chapo);line-height:1.2}
+.paroles.tete>*{min-height:0;padding-bottom:0;font:600 var(--t-inter)/1.08 var(--titres)}
+
+/* avant de livrer : un signe avance d'un tiers par case cochée */
+.quai{display:grid;grid-template:"w c d" minmax(25cqw,auto) "g c b" minmax(25cqw,auto)/1fr 37.5cqw 1fr}
+.q-w{grid-area:w}.q-d{grid-area:d}.q-b{grid-area:b}.q-g{grid-area:g}
+.quai .case{container-type:normal}
+.centre{grid-area:c;position:relative;overflow:hidden}
+.centre svg{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;overflow:visible;transform:translateY(-50%)}
+.centre use{--r:3;transition:transform var(--long) var(--pose)}
+.q-haut{transform:translateY(calc(var(--r)*-30px))}.q-droite{transform:translateX(calc(var(--r)*30px))}.q-bas{transform:translateY(calc(var(--r)*30px))}.q-gauche{transform:translateX(calc(var(--r)*-30px))}
+.centre p{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;justify-content:space-between;width:15.625cqw;height:15.625cqw;padding:1cqw;transform:translate(-50%,-50%)}
+.centre b{font:500 8cqw/.8 var(--titres);letter-spacing:-.04em}
+.plein .centre b{font-weight:600;font-size:5.4cqw;line-height:.92}
+.coche{position:relative;display:flex;gap:14px;align-items:center;min-height:52px;cursor:pointer;line-height:1.2}
+.coche input{flex:none;color:inherit;width:28px;height:28px;margin:0;appearance:none;border:3px solid currentColor;border-radius:0;background:transparent;cursor:pointer;transition:border-width var(--court) var(--pose)}
+.coche input:checked{border-width:14px}
+.coche input:focus-visible{outline:4px solid currentColor;outline-offset:3px}
+.coche:hover span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.09em}
+
+.fin{grid-auto-rows:auto}
+.fin .case{justify-content:flex-start;gap:12px;padding-block:calc(1.4*var(--bord))}
+.fichiers{display:grid;grid-template-columns:repeat(2,max-content);gap:0 64px}
+.fin li a{display:inline-flex;align-items:center;min-height:44px}
+@container (max-width:1079px){
+  .rang{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(50cqw,auto)}
+  .l3{grid-column:span 2}
+  .partie{--v:72cqw;height:150cqw;max-height:1100px}
+  .bascule>.geant{grid-column:1/-1;grid-row:auto}
+  .geant{min-height:100cqw}
+  .geant h3{font-size:14.8cqw}
+  .usages{grid-auto-rows:auto}
+  .usages .case:first-child{grid-column:1/-1;min-height:40cqw}
+  .usages .case:nth-child(2){grid-column:1/-1}
+  .usages .case:nth-child(2) .trou{width:62.5cqw;margin-top:18.75cqw}
+  .trou{width:31.25cqw;margin-top:9.375cqw}
+  .trou.libre{font-size:5.4cqw}
+  .usages .case:first-child{background:var(--banquise)}.usages h2{font-size:var(--t-chapitre)}
+  .nombres{height:50cqw}.nombres>div{grid-template:9.375cqw repeat(5,6.25cqw) 9.375cqw/9.375cqw repeat(5,6.25cqw) 9.375cqw;font-size:max(14px,2.6cqw)}.nombres .pris{clip-path:inset(9.375cqw)}
+  .som .coin h3{font-size:5.8cqw}
+  #logo .quatre{order:1} /* deux cases encre ne se suivent pas */
+  .usages .case>div:last-child{min-height:0}
+  .series li{height:calc(var(--k)*2cqw)}
+  .paire{min-height:50cqw}
+  .paire h3,.paire.haute h3{font-size:9.2cqw}
+  .paire.haute>svg{top:9%;bottom:auto;height:82%}
+  .f-haut{grid-template-columns:100cqw}
+  .s-barre{gap:20px}.s-barre ul{gap:16px;font-size:1.125rem;white-space:nowrap}
+  .r-main{gap:8px}.r-main li{margin-top:.9cqw}.r-main i{height:1.9cqw}
+  .d-table{grid-template-columns:100cqw}
+  .d-cote{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .d-cote .paire{grid-column:1/-1;min-height:50cqw}
+  .diapo.l2{grid-column:1/-1}
+  .cartes{--m:.53cqw;height:88cqw}
+  .carton{font-size:max(14px,2cqw)}
+  .cartes .bouton{bottom:auto;top:calc(100% - 56px - var(--bord))}
+  .faux{min-height:62cqw}
+  .regles{grid-auto-rows:minmax(30cqw,auto)}
+  .maquette{order:0}
+  .images>.nu{grid-column:1/-1;height:100cqw}.images>.pivoine{background:var(--banquise)}
+  .version>svg,.version.l2>svg{max-height:44cqw}
+  .lettre{min-height:80cqw}.lettre span{font-size:118cqw}
+  .echelle li{grid-template-columns:minmax(0,1fr) 13em}
+  .centieme{grid-column:1/-1;min-height:100cqw;font-size:max(14px,2.6cqw)}.centieme b{font-size:max(1.25rem,6cqw)}
+  .lisible{grid-template-columns:1fr 1fr}.lisible li{min-height:20cqw}
+  .voisins{grid-auto-rows:minmax(24cqw,auto)}
+  .salle{--marge:var(--bord)}
+  #passage{height:min(216cqw,1000px)}
+  #passage .ecran{--e:round(down,min(124cqw,57cqh),24px);--cx:round(51cqw,1px);--cy:round(30cqh,1px);--tx:var(--cx);--ty:round(67.5cqh,1px)}
+  #passage .pair{--cy:round(67.5cqh,1px);--ty:round(30cqh,1px)}
+  #chargement{flex:1 0 70cqw;height:70cqw;min-height:0}
+  .attend{--e:round(down,66cqw,24px)}
+  .quai{grid-template:"c c" 70cqw "w d" auto "g b" auto/1fr 1fr}
+  .centre{position:sticky;top:0;z-index:2;height:70cqw;max-height:62svh}
+  .centre svg{left:50%;width:auto;height:96%;transform:translate(-50%,-50%)}
+  .centre p{width:auto;height:40%;aspect-ratio:1;padding:2cqw}
+  .centre b{font-size:min(16cqw,14svh)}.plein .centre b{font-size:min(11.4cqw,9svh)}
+}
+/* sous 760 px, un rapport en 16:9 ne se lit plus : il se déplie */
+@container (max-width:759px){
+  .s-barre ul{display:none}
+  .rap{display:block;font-size:1rem}
+  .rap>*{padding:20px}
+  .r-cote .marque{--h:88px}
+  .r-cent{width:min(100%,360px)}
+  .r-titre{font-size:1.75rem;min-height:150px}
+  .r-cle b{font-size:2.75rem}.r-cle{gap:14px}
+  .r-graphe{gap:28px}
+  .r-cols{gap:6px}.r-cols i{height:calc(var(--n)*1.5px);padding-top:4px}
+  .r-cles{gap:20px}
+  .r-main{gap:20px}.r-main li{margin-top:18px}.r-main i{height:28px;width:calc(var(--n)*1%)}
+}
+@container (max-width:640px){
+  .rang{grid-auto-rows:auto}
+  .rang>.case:not(.l2,.nu){min-height:50cqw}
+  .som .case{grid-column:1/-1}
+  .som .case{padding-block:var(--bord)}
+  .coin{position:static;aspect-ratio:auto;margin:0}
+  .coin svg{inset:0 0 auto auto;width:46cqw;height:46cqw}
+  .som .coin h3{position:static;margin-bottom:20px;font-size:var(--t-chapitre)}
+  .usages .case{grid-column:1/-1!important;min-height:0!important}
+  .usages .trou.libre{width:62.5cqw;margin-top:18.75cqw;font-size:10.8cqw}
+  .nombres{height:100cqw}.nombres>div{grid-template:18.75cqw repeat(5,12.5cqw) 18.75cqw/18.75cqw repeat(5,12.5cqw) 18.75cqw;font-size:5.2cqw}.nombres .pris{clip-path:inset(18.75cqw)}
+  .un>.case:not(.geant,.nu){grid-column:1/-1;min-height:0;gap:20px}
+  .series{grid-template-columns:repeat(3,1fr);margin-bottom:calc(-1*var(--bord))}
+  .series li{height:112px}
+  .etapes{gap:12px}
+
+  .s-barre ul,.s-barre .bouton{display:none}
+  .s-tete{--v:64cqw;height:auto;padding:var(--bord);padding-bottom:0}
+  .s-tete .dire{position:static;width:auto;gap:20px}
+  .s-tete .champ{position:relative;height:128cqw;margin:0 calc(-1*var(--bord))}
+  .s-tete .emb,.s-tete .vide{left:50%}
+  .s-metier{grid-column:span 2;height:auto;min-height:64cqw}
+  .s-projet{grid-column:1/-1;min-height:80cqw}
+
+  .f-bas{flex-wrap:wrap}
+  .fmt.f916,.fmt.f45,.fmt.f11{flex:0 0 100%}
+  .f169 .t,.f169 .marque{left:103cqh}
+  .s-metier.donnees svg{height:auto;aspect-ratio:1}
+  .d-cote{grid-template-columns:1fr}
+  .d-cote .case{gap:20px}
+  .a4{min-height:0}
+  .a-tete{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}
+  .a-tete p{text-align:left}
+  .a-tete .marque{--h:88px;width:290px}
+  .a-qui{grid-template-columns:1fr;gap:16px;padding:20px}
+  .a4{font-size:1rem}
+  .a-lignes li{grid-template-columns:44px 1fr auto;gap:12px;padding:16px 20px}
+  .a-lignes svg{width:44px;height:44px}
+  .a-lignes b{font-size:1.375rem}.a-lignes span{font-size:1.0625rem}
+  .a-bas{grid-template-columns:1fr}
+  .a-gauche{padding:20px;gap:20px}.a-gauche dl{gap:8px}.a-signe{min-height:90px;padding:12px}
+  .a-total{padding:20px}.a-total b{font-size:23cqw}
+  .metiers{grid-template-columns:1fr 1fr}
+  .metiers label:nth-child(3) input:not(:checked)+span{background:var(--banquise)}.metiers label:nth-child(4) input:not(:checked)+span{background:var(--blanc)}
+  .registre td:last-child,.registre th:last-child{width:6em}
+  .cartes{--m:.56cqw;height:104cqw}
+  .c1,.c2{bottom:calc(56% - .6px)}.c3,.c4{top:44%}
+  .carton{font-size:.875rem;line-height:1.25}
+  .carton b{font-size:1.2em}
+  .c1 p,.c2 p{left:calc(5*var(--m));top:calc(3*var(--m))}.c3 p,.c4 p{left:calc(5*var(--m));bottom:calc(3*var(--m))}
+  .loin .c1{transform:translate(-2cqw,-4cqw)}.loin .c2{transform:translate(2cqw,-4cqw)}.loin .c3{transform:translate(2cqw,4cqw)}.loin .c4{transform:translate(-2cqw,4cqw)}
+  .bascules button{min-height:132px}
+  .verso svg{width:86%}
+  .solo{font-size:1.25rem;gap:8px}.solo svg{width:44px;height:44px}
+  .interdits .faux{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;gap:20px}
+  .interdits .faux>*{flex:1 1 50%;margin:0;width:50%}
+  .interdits .charge{padding:0}.interdits .charge .fond{width:calc(50% + 2px)}
+  .interdits .charge>svg:not(.fond){margin:20px 0 20px 20px;flex:0 0 40%}
+  .interdits .charge p{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0;padding:20px}
+  .interdits .solo{flex-direction:column;align-items:flex-start}
+  .rang>.version:not(.l2){min-height:60cqw}
+  .interdits>.l4{min-height:0!important}
+  .lettre{min-height:calc(66cqw + 130px)}.lettre span{bottom:134px}
+  .zone{min-height:0}.zone>p{max-width:none}.zone>svg{position:static;width:100%;height:auto}
+  .echelle li{grid-template-columns:1fr;gap:14px;padding-block:24px}
+  .codes th,.codes td{padding:7px 10px 7px 0}
+  #couleurs .codes td:nth-child(3),#couleurs .codes th:nth-child(3){display:none}
+  .lisible .faux p{padding:12px 20px}
+  .sous{grid-template-columns:1fr}.sous>.bouton{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+  #passage .titre{font-size:calc(var(--e)*.075)}#passage .dit p:last-child{line-height:1.3}
+  #chargement{flex:none;height:92cqw}
+  .attend{--e:round(down,80cqw,24px)}
+  .paroles>:not(.vh){min-height:112px;padding:16px 20px;font-size:1.25rem}
+  .paroles.tete>*{min-height:0;padding:22px 20px 0;font-size:var(--t-inter)}
+  .quai{display:block} /* le carré reste en haut pendant qu'on coche */
+  .centre{height:78cqw;max-height:46svh}
+  .fichiers{gap:0 40px}
+}
+/* les plus petits écrans, ou un zoom à 400 % : le carré grandit pour garder son texte */
+@container (max-width:359px){
+  .couv{--v:93cqw}
+  .couv h1{font-size:calc(.135*var(--v))}
+  .couv .chapo{font-size:1.25rem}
+  .couv .pied{gap:10px}
+  .partie{--v:89cqw}
+  .partie h2{font-size:calc(.14*var(--v))}
+  .partie .vide p{font-size:1.125rem;line-height:1.35}
+  .f169 .marque{--h:42px;left:101cqh}
+  .coin svg{width:34cqw;height:34cqw}
+  .mel{display:none} /* sur la carte réduite, l'adresse toucherait le signe */
+  .codes td:not(:first-child){white-space:nowrap}
+  #passage .titre{font-size:calc(var(--e)*.065)}
+  #passage .dit p:last-child{margin-top:.5em;font-size:.875rem;line-height:1.3}
+}
+/* la tablette : les cases suivent leur texte */
+@container (min-width:641px) and (max-width:1079px){
+  .rang:not(.regles,.voisins){grid-auto-rows:auto}
+  .rang>.case:not(.l2,.l4){min-height:40cqw}
+  .rang>.l2:not(.h2,.paire,.geant,.version,.diapo){min-height:29cqw}
+  .rang>.h2:not(.geant,.nu,.centieme){min-height:92cqw}
+  #idee>.h2,#logo>.h2{min-height:56cqw}
+  .fin>.case{min-height:0!important}
+  /* à deux cases de front, les voisines changent : on garde des couleurs différentes */
+  .usages .case:nth-child(3){order:1}
+  .interdits>:nth-child(4){background:var(--banquise)}.interdits>:nth-child(5){background:var(--buvard)}
+}
+@media (max-width:640px){
+  .repere{width:76px;padding:7px 4px 8px;font-size:.875rem}
+  .repere svg{width:48px;height:48px}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  .repere,.jeu .bouton,.sous .bouton,.jauge,#ouvrir,#bouger-cartes{display:none}
+  .case,.fmt,.diapo,.carton,.partie,.cartes,.salle,.a4,.rap,.tel,.echelle li,.lisible li,.bandeau{break-inside:avoid}
+  .bandeau{break-after:avoid}
+  .couv{height:100vh;min-height:0}
+  .cases rect{transform:none}
+  .centre use{--r:0!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s1" viewBox="0 0 240 240"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/></symbol>
+  <symbol id="s2" viewBox="0 0 240 240"><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/></symbol>
+  <symbol id="s3" viewBox="0 0 240 240"><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/></symbol>
+  <symbol id="s4" viewBox="0 0 240 240"><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></symbol>
+  <symbol id="e" viewBox="0 0 240 240"><path style="fill:var(--e1,currentColor)" d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path style="fill:var(--e2,currentColor)" d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path style="fill:var(--e3,currentColor)" d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path style="fill:var(--e4,currentColor)" d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></symbol>
+  <symbol id="p" viewBox="0 0 16 16"><path d="M5 5V8Q2 4.4 .3 .3Q4.4 2 8 5ZM8 3H10V5H8ZM11 2H13V8H11ZM14 1H16V8H14ZM11 8L16 13V16H13L8 11H11ZM5 8C2.4 8.5 .5 10.8 .5 13.2C.5 15 1.9 16 4 16C6.7 16 7.9 14 8 11H5Z"/></symbol>
+
+  <symbol id="i-table" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <path fill="#BBD8E3" d="M-400-400H800V800H-400Z"/>
+    <g transform="translate(180 130)">
+      <path fill="#FFFFFF" d="M-46-108H46V-60H-46Z"/>
+      <path fill="#1C1819" d="M-46 8C-58-8-70-26-70-46C-70-68-48-78 0-78S70-68 70-46C70-26 58-8 46 8H16C22-8 22-18 16-28H-16C-22-18-22-8-16 8Z"/>
+      <path fill="#E26C94" d="M2-82C20-82 30-69 29-52C28-34 16-24 0-25C-17-26-28-37-28-54C-28-71-15-82 2-82Z"/>
+      <path fill="#E26C94" d="M-12-98C-2-102 9-97 11-87C13-77 6-69-4-68C-14-68-21-74-21-83C-21-90-18-96-12-98Z"/>
+    </g>
+    <g transform="translate(270 184) rotate(90)">
+      <path fill="#0C4F66" d="M-46-108H46V-60H-46Z"/>
+      <path fill="#E26C94" d="M-42 8C-52-8-64-26-64-46C-64-68-44-78 0-78S64-68 64-46C64-26 52-8 42 8H14C20-8 20-18 14-28H-14C-20-18-20-8-14 8Z"/>
+      <path fill="#1C1819" d="M0-80C18-80 28-68 27-52C26-35 15-24-1-25C-17-26-27-37-27-53C-27-69-16-80 0-80Z"/>
+    </g>
+    <g transform="translate(222 270) rotate(180)">
+      <path fill="#1C1819" d="M-46-108H46V-60H-46Z"/>
+      <path fill="#0C4F66" d="M-48 8C-60-8-74-26-74-46C-74-68-50-78 0-78S74-68 74-46C74-26 60-8 48 8H18C24-8 24-18 18-28H-18C-24-18-24-8-18 8Z"/>
+      <path fill="#FFFFFF" d="M-8-84C0-90 12-88 16-80C26-80 32-71 29-62C35-54 32-43 23-40C20-30 8-26 0-31C-9-25-21-29-23-39C-32-42-35-54-29-61C-32-71-25-80-16-80C-14-82-11-83-8-84Z"/>
+    </g>
+    <g transform="translate(130 218) rotate(-90)">
+      <path fill="#1C1819" d="M-46-108H46V-60H-46Z"/>
+      <path fill="#FBE3EA" d="M-42 8C-52-8-64-26-64-46C-64-68-44-78 0-78S64-68 64-46C64-26 52-8 42 8H14C20-8 20-18 14-28H-14C-20-18-20-8-14 8Z"/>
+      <path fill="#E26C94" d="M0-26C-16-26-27-36-28-52C-29-66-24-82-30-92C-14-98 14-98 30-92C24-82 29-66 28-52C27-36 16-26 0-26Z"/>
+    </g>
+    <path fill="#FFFFFF" d="M129 129H271V271H129Z"/>
+  </symbol>
+  <symbol id="i-fenetre" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <path fill="#E26C94" d="M-400-400H800V800H-400Z"/>
+    <path fill="#BBD8E3" d="M130 96H290V256H130Z"/>
+    <path fill="#FFFFFF" d="M130 256V226C150 208 168 220 184 210C204 196 226 206 238 222C254 216 276 222 290 234V256Z"/>
+    <path fill="#1C1819" d="M238 126L266 154V256H238Z"/><path fill="#E26C94" d="M196 126H238V256H196Z"/>
+    <path fill="#FFFFFF" d="M60 266H800V292H60Z"/>
+    <path fill="#1C1819" d="M-400-400H260C250-200 236-80 214 0C206 36 188 70 168 96H130V256C122 300 100 340 62 362C42 374 20 380 0 382H-400Z"/>
+    <path fill="#0C4F66" d="M290 256V176C296 140 318 112 356 98C372 130 366 168 344 196C362 190 392 188 416 200C404 238 382 256 354 260L352 266H298L296 256Z"/>
+    <path fill="#FBE3EA" d="M286 266H366L352 344H300Z"/>
+  </symbol>
+  <symbol id="i-bureau" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <path fill="#1C1819" d="M-400-400H800V400H-400Z"/><path fill="#E26C94" d="M-400 340H800V800H-400Z"/>
+    <path fill="#BBD8E3" d="M44 116C22 180 22 256 40 326H62C46 256 48 190 70 128Z"/>
+    <path fill="#BBD8E3" d="M10 340C10 322 26 314 52 314S94 322 94 340Z"/>
+    <path fill="#E26C94" d="M132 132V212L32 116C48 66 96 28 150 32C176 34 196 44 208 58L216 132Z"/>
+    <path fill="#BBD8E3" d="M272 272V214H350V312C350 330 340 340 322 340H242C224 340 214 330 214 312V272Z"/>
+    <path fill="#BBD8E3" d="M350 230H362C384 230 396 244 396 264S384 298 362 298H350V280H360C372 280 378 274 378 264S372 248 360 248H350Z"/>
+    <path fill="#FFFFFF" d="M131 131H273V273H131Z"/>
+  </symbol>
+  <symbol id="i-quartier" viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid slice">
+    <path fill="#BBD8E3" d="M0-400H1280V1000H0Z"/>
+    <g fill="#1C1819"><path d="M150-60l60 60v150l-60-60z"/><path d="M430-60l90 90v120l-90-90z"/><path d="M680-80l50 50v180l-50-50z"/><path d="M910-60l130 130v80l-130-130z"/><path d="M1240-60l60 60v150l-60-60z"/></g>
+    <g fill="#FFFFFF"><path d="M-30 90h180l60 60h-180z"/><path d="M250 60h180l90 90h-180z"/><path d="M570 100h110l50 50h-110z"/><path d="M770 20h140l130 130h-140z"/><path d="M1090 90h150l60 60h-150z"/></g>
+    <path fill="#BBD8E3" d="M250 190h140v160h-140zM870 190h150v140h-150zM1140 190h110v170h-110z"/>
+    <g fill="#1C1819"><path d="M120 190l80 80v130l-80-80z"/><path d="M390 190l50 50v160l-50-50z"/><path d="M680 190l120 120v180l-120-120z"/><path d="M1020 190l70 70v140l-70-70z"/><path d="M1250 190l40 40v170l-40-40z"/></g>
+    <g fill="#FFFFFF"><path d="M-50 320h170l80 80h-170z"/><path d="M250 350h140l50 50h-140z"/><path d="M500 370h180l120 120h-180z"/><path d="M870 330h150l70 70h-150z"/><path d="M1140 360h110l40 40h-110z"/></g>
+    <path fill="#E26C94" d="M500 190h180v180h-180z"/>
+    <g fill="none" stroke-width="10" stroke-dasharray="16 14"><path stroke="#BBD8E3" transform="translate(680 190) skewY(45)" d="M20 18v150M46 18v150M72 18v150M98 18v150"/><path stroke="#1C1819" transform="translate(500 370) skewX(45)" d="M18 20h150M18 46h150M18 72h150M18 98h150"/></g>
+    <g fill="#1C1819"><path d="M200 450l60 60v130l-60-60z"/><path d="M430 450l100 100v140l-100-100z"/><path d="M1040 450l70 70v120l-70-70z"/></g>
+    <g fill="#FFFFFF"><path d="M30 580h170l60 60h-170z"/><path d="M310 590h120l100 100h-120z"/><path d="M860 570h180l70 70h-180z"/><path d="M1160 570h140l70 70h-140z"/></g>
+  </symbol>
+</svg>
+
+<a class="repere" id="repere" href="#sommaire" data-n="0"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/></svg><span>Sommaire</span></a>
+
+<main>
+<header class="scene couv pivoine" id="debut">
+  <svg class="emb" viewBox="0 0 240 240" aria-hidden="true"><use class="v1" href="#s1"/><use class="v2" href="#s2"/><use class="v3" href="#s3"/><use class="v4" href="#s4"/></svg>
+  <div class="vide">
+    <h1 class="titre">Personne n’a dessiné ce&nbsp;carré</h1>
+    <div class="pied"><p class="chapo">Les cents billions,<br>charte d’identité</p><a class="bouton" href="#idee">Voir qui le tient</a></div>
+  </div>
+</header>
+
+<section class="rang" id="idee" aria-labelledby="t-idee">
+  <div class="case l2 h2 blanc" style="justify-content:center"><div class="marque" style="--h:clamp(190px,29cqw,520px);margin-inline:auto;width:calc(1.52*var(--h))"><svg role="img" aria-label="Emblème"><use href="#e"/></svg><span>Les<br>cents<br>billions</span></div></div>
+  <div class="case l2 encre"><h2 class="chapitre" id="t-idee">Le carré, c’est l’équipe</h2><p class="large">Dehors, chaque signe garde son contour. Dedans, les quatre ont la même entaille à angle droit. Face à face, ils font voir une place que personne n’a tracée.</p></div>
+  <div class="case buvard"><h3 class="inter">Une agence à&nbsp;distance</h3><p>Un expert par domaine&nbsp;: sites web, plans 3D, automatisation et Power&nbsp;BI, visuels. Une seule équipe.</p></div>
+  <div class="case pivoine"><h3 class="inter">Cent est un&nbsp;carré</h3><p>Dix fois dix font cent. Cent billions font aussi un carré&nbsp;: <a href="https://fr.wikipedia.org/wiki/%C3%89chelles_longue_et_courte">dix millions multipliés par dix millions</a>.</p></div>
+</section>
+
+<section class="rang usages" id="usages" aria-labelledby="t-usages">
+  <div class="case pivoine"><h2 class="chapitre" id="t-usages">Il ouvre, <br>il cadre, <br>il&nbsp;accueille</h2><p>Toute l’identité part de ce carré. Un seul par écran, et toujours au travail. Ici, trois, pour comparer.</p></div>
+  <div class="case fjord"><div class="trou"><svg viewBox="470 160 330 330" aria-hidden="true"><use href="#i-quartier" width="1280" height="640"/></svg></div><div><h3 class="inter">Fenêtre</h3><p>Derrière, la suite attend.</p></div></div>
+  <div class="case banquise"><div class="nombres" aria-hidden="true"><div>
+<span>41</span><span>18</span><span>27</span><span>63</span><span>35</span><span>12</span><span>50</span>
+<span>72</span><span>25</span><span>4</span><span>64</span><span>81</span><span>9</span><span>38</span>
+<span>54</span><span>49</span><span>100</span><span>16</span><span>1</span><span>36</span><span>21</span>
+<span>47</span><span>9</span><span>81</span><span>25</span><span>64</span><span>4</span><span>33</span>
+<span>60</span><span>16</span><span>36</span><span>49</span><span>100</span><span>25</span><span>14</span>
+<span>58</span><span>64</span><span>1</span><span>81</span><span>9</span><span>49</span><span>67</span>
+<span>30</span><span>42</span><span>23</span><span>13</span><span>55</span><span>70</span><span>46</span></div><div class="pris">
+<span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+<span></span><span>25</span><span>4</span><span>64</span><span>81</span><span>9</span><span></span>
+<span></span><span>49</span><span>100</span><span>16</span><span>1</span><span>36</span><span></span>
+<span></span><span>9</span><span>81</span><span>25</span><span>64</span><span>4</span><span></span>
+<span></span><span>16</span><span>36</span><span>49</span><span>100</span><span>25</span><span></span>
+<span></span><span>64</span><span>1</span><span>81</span><span>9</span><span>49</span><span></span></div></div><div><h3 class="inter">Cadre</h3><p>Il isole ce qu’il faut lire&nbsp;: ici, les nombres carrés.</p></div></div>
+  <div class="case buvard"><div class="trou libre">Votre idée</div><div><h3 class="inter">Place</h3><p>Un mot, une couleur, un objet.</p></div></div>
+</section>
+
+<nav class="rang som" id="sommaire" aria-labelledby="t-sommaire">
+  <h2 class="vh" id="t-sommaire">Sommaire</h2>
+  <div class="case banquise"><div class="coin"><svg viewBox="22 30 196 196" aria-hidden="true"><use href="#s1" width="240" height="240"/></svg><h3 class="chapitre">Seul</h3></div><ul>
+    <li><a href="#je-publie">Je publie</a></li><li><a href="#site">La page de site</a></li><li><a href="#je-calcule">Je calcule</a></li><li><a href="#rapport">Le rapport Power&nbsp;BI</a></li><li><a href="#je-construis">Je construis</a></li><li><a href="#je-montre">Je montre</a></li></ul></div>
+  <div class="case encre"><div class="coin"><svg viewBox="22 30 196 196" aria-hidden="true"><use href="#s1" width="240" height="240"/><use href="#s2" width="240" height="240"/></svg><h3 class="chapitre">À deux</h3></div><ul>
+    <li><a href="#formats">Quatre formats</a></li><li><a href="#formulaire">Le formulaire</a></li><li><a href="#visite">La visite 3D</a></li><li><a href="#devis">Le devis</a></li><li><a href="#presentation">La présentation</a></li><li><a href="#carte">La carte</a></li></ul></div>
+  <div class="case buvard"><div class="coin"><svg viewBox="22 30 196 196" aria-hidden="true"><use href="#s1" width="240" height="240"/><use href="#s2" width="240" height="240"/><use href="#s3" width="240" height="240"/></svg><h3 class="chapitre">À trois</h3></div><ul>
+    <li><a href="#test">Enlever un signe</a></li><li><a href="#interdits">Les usages interdits</a></li><li><a href="#manque">Ce qui manque encore</a></li></ul></div>
+  <div class="case pivoine"><div class="coin"><svg viewBox="22 30 196 196" aria-hidden="true"><use href="#e" width="240" height="240"/></svg><h3 class="chapitre">À quatre</h3></div><ul>
+    <li><a href="#logo">Le logo et ses versions</a></li><li><a href="#tailles">La zone libre, les tailles</a></li><li><a href="#polices">Les polices</a></li><li><a href="#couleurs">Les couleurs</a></li><li><a href="#papier">Le papier</a></li><li><a href="#mouvement">Le mouvement</a></li><li><a href="#voix">La voix</a></li></ul></div>
+  <a class="bande blanc" href="#livrer"><b class="inter">Avant de livrer</b><span>Les règles à retenir, et quatre signes à remettre en place</span></a>
+</nav>
+
+<div data-part="1">
+<section class="scene partie banquise" id="seul" aria-labelledby="t-seul">
+  <svg class="emb" viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/></svg>
+  <div class="vide"><h2 class="titre" id="t-seul">Seul, chacun fait son métier</h2><p>Un signe seul se montre en grand, coupé, ou avec son mot. Jamais comme une icône.</p></div>
+</section>
+
+<section class="rang un" id="je-publie" aria-labelledby="t-publie">
+  <div class="case geant g-web l2 h2 pivoine"><svg viewBox="26 26 130 130" aria-hidden="true"><use href="#s1" width="240" height="240"/></svg><h3 class="titre" id="t-publie">Je publie</h3></div>
+  <div class="case l2 blanc"><h4 class="inter">Sites web</h4><p class="large">Mon signe est la pointe d’un curseur. Il dit où agir. Mon entaille se retrouve au coin de chaque bouton, et le survol la remplit.</p></div>
+  <div class="case banquise"><h4 class="inter">Le bouton</h4><div style="display:grid;gap:12px;justify-items:start"><span class="bouton">Au repos</span><span class="bouton plein">Survolé, choisi</span></div></div>
+  <div class="case encre"><h4 class="inter">Le lien</h4><p>Il est toujours souligné. <span class="lien">Banquise sur encre</span>, ou fjord sur fond clair. La couleur ne suffit jamais.</p></div>
+</section>
+
+<figure class="support" id="site" aria-labelledby="l-site">
+  <div class="site" inert>
+    <div class="s-barre"><div class="marque ligne"><svg aria-hidden="true"><use href="#e"/></svg><span>Les cents billions</span></div><ul><li>Sites web</li><li>Plans 3D</li><li>Automatisation</li><li>Visuels</li></ul><span class="bouton">Écrire</span></div>
+    <div class="s-tete pivoine">
+      <div class="dire"><p class="titre">Posez votre problème au&nbsp;milieu</p><p class="chapo">Quatre métiers se placent autour. Une seule équipe répond.</p></div>
+      <div class="champ"><svg class="emb" viewBox="0 0 240 240"><use href="#e"/></svg>
+      <div class="vide"><p class="inter">Le tableau met trop de temps à&nbsp;s’ouvrir<span class="curseur"></span></p><p><span class="bouton">Envoyer</span></p></div></div>
+    </div>
+    <div class="s-metier banquise"><p class="inter">Je publie</p><p>Sites web</p><svg style="left:32%;top:30%;width:190%;height:190%" viewBox="16 16 240 240"><use href="#s1" width="240" height="240"/></svg></div>
+    <div class="s-metier donnees blanc"><p class="inter">Je calcule</p><p>Automatisation, Power&nbsp;BI</p><svg viewBox="125 22 85 85" preserveAspectRatio="xMaxYMax slice"><use href="#s2" width="240" height="240"/></svg></div>
+    <div class="s-metier encre"><p class="inter">Je construis</p><p>Plans 3D</p><svg style="right:0;bottom:0;width:78%;height:78%" viewBox="112 112 85 85" preserveAspectRatio="xMaxYMax slice"><use href="#s3" width="240" height="240"/></svg></div>
+    <div class="s-metier buvard"><p class="inter">Je montre</p><p>Visuels</p><svg style="left:24%;bottom:-24%;width:88%;height:88%" viewBox="22 122 94 94" preserveAspectRatio="xMinYMin slice"><use href="#s4" width="240" height="240"/></svg></div>
+    <div class="s-projet"><svg viewBox="300 120 640 460" preserveAspectRatio="xMidYMid slice"><use href="#i-quartier" width="1280" height="640"/></svg></div>
+    <div class="s-projet case fjord"><p class="chapitre">Visiter l’entrepôt avant de le&nbsp;construire</p><div><p style="margin-bottom:20px">Je construis le volume. Je publie la visite. C’est ouvert.</p><p class="lien">Voir ce projet d’exemple</p></div></div>
+    <div class="s-pied blanc petit"><span>Les cents billions</span><span>prenom@exemple.fr</span><span>Mentions légales</span></div>
+  </div>
+</figure>
+<section class="rang un" aria-label="Le site au téléphone">
+  <div class="case l2 h2 nu banquise" style="align-items:center;justify-content:center;padding:var(--bord) 0 0">
+    <div class="tel" inert>
+      <div class="haut"><div class="marque ligne" style="--h:60px"><svg aria-hidden="true"><use href="#e"/></svg><span>Les cents billions</span></div><span class="inter" style="font-size:1.25rem">Menu</span></div>
+      <div class="grand pivoine"><p class="chapitre" style="font-size:52px">Je calcule</p><svg style="right:0;bottom:0;width:300px;height:215px" viewBox="125 30 85 61"><use href="#s2" width="240" height="240"/></svg></div>
+      <div><p class="chapo" style="font-size:1.5rem">Un même chiffre, recopié dans trois tableaux&nbsp;?</p><p style="margin-top:12px">Je le range à un seul endroit. Les trois tableaux le lisent.</p></div>
+      <span class="bouton">Poser un problème</span>
+    </div>
+  </div>
+  <div class="case l2 buvard"><h4 class="inter" id="l-site">Le site, à sa taille réelle</h4><p class="large">Le carré vide est le premier champ de la page&nbsp;: le problème du visiteur s’écrit au milieu des quatre métiers. Les textes et le projet sont des exemples.</p></div>
+  <div class="case pivoine"><h4 class="inter">La grille</h4><p>Quatre cases de front, deux sur tablette et téléphone. Une case peut en réunir deux ou quatre.</p></div>
+  <div class="case encre"><h4 class="inter">Le joint</h4><p>Aucun filet, aucune gouttière. Les couleurs se touchent.</p></div>
+</section>
+
+<section class="rang un bascule" id="je-calcule" aria-labelledby="t-calcule">
+  <div class="case geant g-don l2 h2 banquise"><svg viewBox="74 24 130 130" aria-hidden="true"><use href="#s2" width="240" height="240"/></svg><h3 class="titre" id="t-calcule">Je calcule</h3></div>
+  <div class="case l2 encre"><h4 class="inter">Automatisation et Power&nbsp;BI</h4><p class="large">Je compte, puis je fais faire à la machine ce qui se répète. Mes barres montent, et la plus haute tient le côté du carré.</p></div>
+  <div class="case l2 blanc"><h4 class="inter">Six couleurs, toujours dans cet&nbsp;ordre</h4>
+    <ol class="series">
+      <li style="--k:16;color:#fff;background:var(--encre)"><b>1</b><span>Encre<br>1C1819</span></li><li style="--k:14;background:var(--pivoine)"><b>2</b><span>Pivoine<br>E26C94</span></li><li style="--k:12;color:#fff;background:var(--fjord)"><b>3</b><span>Fjord<br>0C4F66</span></li><li style="--k:10.4;background:var(--banquise)"><b>4</b><span>Banquise<br>BBD8E3</span></li><li style="--k:8.8;color:#fff;background:var(--galet)"><b>5</b><span>Galet<br>685F62</span></li><li style="--k:7.4;background:var(--degel)"><b>6</b><span>Dégel<br>74B8DB</span></li>
+    </ol></div>
+</section>
+
+<figure class="support" id="rapport" aria-labelledby="l-rapport">
+  <div class="rap">
+    <div class="r-cote encre"><div class="marque ligne"><svg aria-hidden="true"><use href="#e"/></svg><span>Les cents billions</span></div>
+      <p>Demandes traitées,<br>janvier à juin</p>
+      <div><div class="r-cent"><svg viewBox="0 0 10 10" role="img" aria-label="Sur cent demandes, 70 sont traitées seules et 30 à la main"><path fill="#FFFFFF" d="M0 0H10V7H0Z"/><path fill="#E26C94" d="M0 7H10V10H0Z"/><path fill="none" stroke="#1C1819" stroke-width=".08" d="M0 1H10M0 2H10M0 3H10M0 4H10M0 5H10M0 6H10M0 7H10M0 8H10M0 9H10M1 0V10M2 0V10M3 0V10M4 0V10M5 0V10M6 0V10M7 0V10M8 0V10M9 0V10"/></svg></div>
+      <p style="margin-top:12px"><b>70&nbsp;%</b> sans ressaisie, <b>30&nbsp;%</b> à la main</p></div></div>
+    <p class="r-titre pivoine">En juin, 114 demandes sur 130 se traitent sans ressaisie</p>
+    <p class="r-cle blanc"><b>640</b> demandes<br>reçues</p><p class="r-cle banquise"><b>448</b> traitées sans<br>ressaisie</p><p class="r-cle encre"><b>192</b> encore<br>à la main</p>
+    <div class="r-graphe"><p class="r-cles"><span style="--c:var(--encre)">Sans ressaisie</span><span style="--c:var(--pivoine)">À la main, à regarder</span></p>
+      <ol class="r-cols">
+        <li>84<i style="--n:42;background:var(--pivoine)">42</i><i style="--n:42;color:#fff;background:var(--encre)">42</i>janv.</li>
+        <li>92<i style="--n:40;background:var(--pivoine)">40</i><i style="--n:52;color:#fff;background:var(--encre)">52</i>févr.</li>
+        <li>110<i style="--n:39;background:var(--pivoine)">39</i><i style="--n:71;color:#fff;background:var(--encre)">71</i>mars</li>
+        <li>98<i style="--n:29;background:var(--pivoine)">29</i><i style="--n:69;color:#fff;background:var(--encre)">69</i>avril</li>
+        <li>126<i style="--n:26;background:var(--pivoine)">26</i><i style="--n:100;color:#fff;background:var(--encre)">100</i>mai</li>
+        <li>130<i style="--n:16;background:var(--pivoine)">16</i><i style="--n:114;color:#fff;background:var(--encre)">114</i>juin</li>
+      </ol></div>
+    <div class="r-main"><b style="font-size:1.35em;line-height:1.15">Où la main reste nécessaire</b><ul><li><span>Livraisons <span>84</span></span><i style="--n:84"></i></li><li><span>Factures <span>61</span></span><i style="--n:61"></i></li><li><span>Stocks <span>47</span></span><i style="--n:47"></i></li></ul><p>Données d’exemple</p></div>
+  </div>
+</figure>
+<section class="rang un regles" aria-label="Règles du rapport" style="grid-auto-rows:minmax(20cqw,auto)">
+  <div class="case blanc"><h4 class="inter" id="l-rapport">Le rapport Power&nbsp;BI, en&nbsp;16:9</h4><p>Le titre donne la réponse, pas le sujet. Une seule phrase.</p></div>
+  <div class="case banquise"><h4 class="inter">Nom et nombre</h4><p>Ils s’écrivent dans la forme ou à côté. La teinte seule n’informe pas.</p></div>
+  <div class="case pivoine"><h4 class="inter">À regarder</h4><p>La pivoine montre ce qui mérite un regard. Elle ne veut pas dire «&nbsp;mauvais&nbsp;».</p></div>
+  <div class="case buvard"><h4 class="inter">Polices de Windows</h4><p>Franklin Gothic et Calibri, car <a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-pdf">l’export en PDF remplace les nôtres</a>. Deux thèmes à importer, pas encore essayés : <a href="theme-power-bi-jour.json" download>jour</a> et <a href="theme-power-bi-nuit.json" download>nuit</a>.</p></div>
+</section>
+
+<section class="rang un bascule" id="je-construis" aria-labelledby="t-construis">
+  <div class="case geant g-vol l2 h2 encre"><svg viewBox="72 84 130 130" aria-hidden="true"><use href="#s3" width="240" height="240"/></svg><h3 class="titre" id="t-construis">Je construis</h3></div>
+  <div class="case l2 pivoine"><h4 class="inter">Plans 3D</h4><p class="large">Je montre deux faces. La troisième reste vide&nbsp;: c’est le toit, vu du ciel. L’œil le ferme tout seul.</p></div>
+  <div class="case l2 blanc"><h4 class="inter">Du plan au volume</h4>
+    <ol class="etapes petit">
+      <li><svg viewBox="0 0 120 110" aria-hidden="true"><path fill="#1C1819" d="M4 4H74V74H4Z"/></svg>Le plan, à plat</li>
+      <li><svg viewBox="0 0 120 110" aria-hidden="true"><path fill="#1C1819" d="M4 4H74V74H4Z"/><path fill="#E26C94" d="M77 4L107 34V104L77 74Z"/></svg>Un mur, à 45°</li>
+      <li><svg viewBox="0 0 120 110" aria-hidden="true"><path fill="#1C1819" d="M77 4L107 34V104L77 74Z"/><path fill="#E26C94" d="M4 77H74L104 107H34Z"/></svg>Deux murs, et le toit disparaît</li>
+    </ol></div>
+</section>
+<figure class="scene" style="height:50cqw" aria-labelledby="l-quartier"><svg style="width:100%;height:100%" role="img" aria-label="Un quartier vu du ciel, en aplats. Seul un toit rose est dessiné."><use href="#i-quartier"/></svg></figure>
+<section class="rang un regles" aria-label="Règles du volume" style="grid-auto-rows:minmax(18cqw,auto)">
+  <div class="case l2 pivoine"><p class="chapitre" id="l-quartier">Treize toits ne sont pas&nbsp;dessinés</p><p class="chapo">Le quatorzième est le projet.</p></div>
+  <div class="case fjord"><h4 class="inter">Une seule pente</h4><p>Toujours 45°, vers le bas et la droite, comme dans l’emblème.</p></div>
+  <div class="case buvard"><h4 class="inter">Pas d’ombre</h4><p>Un mur clair et un mur foncé donnent le volume. Aucun reflet.</p></div>
+</section>
+
+<section class="rang un" id="je-montre" aria-labelledby="t-montre">
+  <div class="case geant g-vis l2 h2 blanc"><svg viewBox="34 88 130 130" aria-hidden="true"><use href="#s4" width="240" height="240"/></svg><h3 class="titre" id="t-montre">Je montre</h3></div>
+  <div class="case l2 encre"><h4 class="inter">Visuels</h4><p class="large">Je découpe des formes à main levée et je les pose à plat. Chacune reçoit une seule entaille à angle droit, là où elle touche la place.</p></div>
+  <div class="case banquise" style="gap:16px"><svg style="width:62%;margin:auto" viewBox="30 30 100 100" aria-hidden="true"><path d="M100 100V128C60 128 34 104 36 74C38 48 62 34 88 38C116 42 130 66 128 100Z"/></svg><p class="petit"><strong>Juste&nbsp;:</strong> un contour libre, un angle droit</p></div>
+  <div class="case buvard" style="gap:16px"><svg style="width:62%;margin:auto" viewBox="30 30 100 100" aria-hidden="true"><path d="M52 38H112C120 38 126 44 126 52V112C126 120 120 126 112 126H52C44 126 38 120 38 112V52C38 44 44 38 52 38Z"/></svg><p class="petit"><strong>Faux&nbsp;:</strong> un contour régulier, sans entaille</p></div>
+</section>
+<section class="rang un images" aria-label="Trois images">
+  <div class="case l2 h2 nu"><svg role="img" aria-label="Quatre personnes autour d’une table carrée, vues de haut"><use href="#i-table"/></svg></div>
+  <div class="case l2 h2 nu"><svg role="img" aria-label="Une fenêtre carrée, un rideau sombre et une plante"><use href="#i-fenetre"/></svg></div>
+  <div class="case pivoine"><h4 class="inter">Le sujet</h4><p>Une scène ordinaire, réduite à cinq ou six formes. Le carré y joue un vrai rôle&nbsp;: la table, la fenêtre, la feuille.</p></div>
+  <div class="case blanc"><h4 class="inter">Les couleurs</h4><p>Celles de la palette, à plat. Ni trame, ni dégradé, ni transparence.</p></div>
+  <div class="case l2 h2 nu"><svg role="img" aria-label="Un bureau le soir : une lampe, une tasse, une feuille blanche"><use href="#i-bureau"/></svg></div>
+  <div class="case l2 buvard"><h4 class="inter">La photo</h4><p class="large">Elle entre dans le carré, entière et sans filtre. Elle montre une vraie personne ou un vrai projet, sinon une découpe la remplace.</p></div>
+</section>
+</div>
+
+<div data-part="2">
+<section class="scene partie encre" id="deux" aria-labelledby="t-deux">
+  <svg class="emb" viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/><use href="#s2"/></svg>
+  <div class="vide"><h2 class="titre" id="t-deux">À deux, un bord apparaît</h2><p>Quatre signes font six paires. Chacune livre un support, à ses vraies proportions.</p></div>
+</section>
+
+<section id="formats" aria-labelledby="t-formats">
+  <div class="f-haut">
+    <div class="case paire haute buvard"><h3 class="titre" id="t-formats"><span>Je publie</span> <span>Je montre</span> <span>C’est vu</span></h3><svg viewBox="10 10 110 206" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#s1" width="240" height="240"/><use href="#s4" width="240" height="240"/></svg></div>
+    <div class="fmt f169 pivoine"><svg class="carre" viewBox="390 130 460 460" aria-hidden="true"><use href="#i-quartier" width="1280" height="640"/></svg><p class="t">Le plan se visite avant le&nbsp;chantier</p><div class="marque ligne"><svg aria-hidden="true"><use href="#e"/></svg><span>Les cents billions</span></div></div>
+  </div>
+  <div class="f-bas">
+    <div class="fmt f916 banquise"><svg viewBox="122 24 96 96" aria-hidden="true"><use href="#s2" width="240" height="240"/></svg><p class="t">Un chiffre recopié trois fois, c’est deux de&nbsp;trop</p><div class="marque ligne"><svg aria-hidden="true"><use href="#e"/></svg><span>Les cents billions</span></div></div>
+    <div class="fmt f45"><svg aria-hidden="true"><use href="#i-bureau"/></svg><p class="t">Montrer évite d’expliquer</p></div>
+    <div class="fmt f11 encre"><svg viewBox="0 0 240 240" aria-hidden="true" style="--e1:var(--pivoine);--e2:var(--blanc);--e3:var(--banquise);--e4:var(--buvard)"><use href="#e"/></svg><p class="t">C’est livré</p></div>
+  </div>
+  <div class="rang un regles">
+    <div class="case buvard"><h4 class="inter">16:9</h4><p>L’image occupe un carré entier, contre un bord. Le texte prend le reste.</p></div>
+    <div class="case blanc"><h4 class="inter">4:5</h4><p>Le texte entre dans la place. Il ne passe jamais sur une forme.</p></div>
+    <div class="case pivoine"><h4 class="inter">9:16</h4><p>Le signe entre par le haut. Pas de texte tout en haut ni tout en bas&nbsp;: les applications y posent leurs boutons.</p></div>
+    <div class="case banquise"><h4 class="inter">1:1</h4><p>L’emblème en quatre couleurs, toujours sur encre. Textes d’exemple.</p></div>
+  </div>
+</section>
+
+<section class="rang" id="formulaire" aria-labelledby="t-formulaire">
+  <div class="case paire l2 encre"><h3 class="titre" id="t-formulaire"><span>Je publie</span> <span>Je calcule</span> <span>C’est rangé</span></h3><svg viewBox="10 10 206 110" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#s1" width="240" height="240"/><use href="#s2" width="240" height="240"/></svg></div>
+  <div class="case l2 blanc"><h4 class="inter">Le formulaire</h4><p class="large">Un champ est une place claire. La réponse se range toute seule dans le tableau. Essayez&nbsp;: rien n’est envoyé.</p></div>
+  <form class="case l2 pivoine champs" id="demande" novalidate>
+    <fieldset><legend>Votre problème concerne</legend>
+      <div class="metiers">
+        <label><input type="radio" name="metier" value="Site web" checked><span>Un site</span></label>
+        <label><input type="radio" name="metier" value="Données"><span>Un calcul</span></label>
+        <label><input type="radio" name="metier" value="Plan 3D"><span>Un plan</span></label>
+        <label><input type="radio" name="metier" value="Visuel"><span>Un visuel</span></label>
+      </div></fieldset>
+    <div><label for="objet">En une phrase</label><input class="saisie" id="objet" name="objet" type="text" maxlength="60" autocomplete="off" aria-describedby="objet-aide"><p class="aide petit" id="objet-aide">Par exemple&nbsp;: le tableau est trop lent.</p></div>
+    <div><button class="bouton" type="submit">Ranger la demande</button></div>
+  </form>
+  <div class="case l2 banquise" style="justify-content:flex-start">
+    <h4 class="inter" id="t-demandes">Demandes, exemple</h4>
+    <div class="registre"><table aria-labelledby="t-demandes"><thead><tr><th scope="col">Demande</th><th scope="col">Métier</th></tr></thead>
+      <tbody id="demandes"><tr><td>La page s’affiche mal au téléphone</td><td>Site web</td></tr><tr><td>Deux tableaux donnent deux totaux</td><td>Données</td></tr><tr><td>Le hall manque de lumière sur le plan</td><td>Plan 3D</td></tr></tbody></table></div>
+    <p class="vh" role="status" id="demande-dite"></p>
+  </div>
+</section>
+
+<section class="rang" id="visite" aria-labelledby="t-visite">
+  <div class="case paire l2 buvard"><h3 class="titre" id="t-visite"><span>Je publie</span> <span>Je construis</span> <span>C’est ouvert</span></h3><svg viewBox="10 10 206 206" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#s1" width="240" height="240"/><use href="#s3" width="240" height="240"/></svg></div>
+  <div class="case l2 h2 nu banquise maquette"><svg id="plan" viewBox="310 -84 530 530" role="img" aria-label="Quatre pièces autour d’une cour carrée, en volume">
+    <g data-p="430 40 270 110 1"><path fill="#1C1819" d="M640-20l60 60v110l-60-60z"/><path fill="#E26C94" d="M370 90h270l60 60h-270z"/><g transform="translate(-60 -60)"><path fill="#fff" d="M430 40h270v110h-270z"/><text x="446" y="72">Accueil</text></g></g>
+    <g data-p="430 150 110 270 .8"><path fill="#1C1819" d="M492 102l48 48v270l-48-48z"/><path fill="#E26C94" d="M382 372h110l48 48h-110z"/><g transform="translate(-48 -48)"><path fill="#fff" d="M430 150h110v270h-110z"/><text x="446" y="182">Atelier</text></g></g>
+    <g data-p="700 40 110 270 .55"><path fill="#1C1819" d="M777 7l33 33v270l-33-33z"/><path fill="#E26C94" d="M667 277h110l33 33h-110z"/><g transform="translate(-33 -33)"><path fill="#fff" d="M700 40h110v270h-110z"/><text x="716" y="72">Bureau</text></g></g>
+    <g data-p="540 310 270 110 .35"><path fill="#1C1819" d="M789 289l21 21v110l-21-21z"/><path fill="#E26C94" d="M519 399h270l21 21h-270z"/><g transform="translate(-21 -21)"><path fill="#fff" d="M540 310h270v110h-270z"/><text x="556" y="342">Réserve</text></g></g>
+  </svg></div>
+  <div class="case l2 pivoine"><div><h4 class="inter">La visite 3D, dans la page</h4><p style="margin-top:12px">La cour au milieu n’est pas dessinée. Tirez les murs&nbsp;: du plan au volume. Local d’exemple.</p></div>
+    <div><label for="murs" class="etiquette">Hauteur des murs <output id="murs-dit" for="murs">60&nbsp;%</output></label><input class="glisse" type="range" id="murs" min="0" max="100" value="60" autocomplete="off" style="--n:.6"></div></div>
+</section>
+
+<section id="devis" aria-labelledby="t-devis">
+  <div class="d-table">
+    <div class="d-cote">
+      <div class="case paire haute encre"><h3 class="titre" id="t-devis"><span>Je calcule</span> <span>Je construis</span> <span>C’est chiffré</span></h3><svg viewBox="120 24 96 192" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#s2" width="240" height="240"/><use href="#s3" width="240" height="240"/></svg></div>
+      <div class="case banquise"><h4 class="inter">Une ligne par métier</h4><p>Chacun dit ce qu’il fait, puis son prix. Pas de ligne «&nbsp;divers&nbsp;».</p></div>
+      <div class="case buvard"><h4 class="inter">Le total prend la&nbsp;place</h4><p>Le carré ne porte qu’un nombre&nbsp;: celui qu’il faudra payer. Montants et noms d’exemple.</p></div>
+    </div>
+    <div class="feuille"><div class="a4">
+      <div class="a-tete"><div class="marque ligne"><svg role="img" aria-label="Emblème"><use href="#e"/></svg><span>Les cents billions</span></div><p>Devis n°&nbsp;2027-004<br>5&nbsp;janvier 2027</p></div>
+      <div class="a-qui"><div><p><strong>De</strong><br>Les cents billions<br>Adresse, SIRET et n°&nbsp;de&nbsp;TVA&nbsp;: à compléter</p></div><div><p><strong>Pour</strong><br>Société Exemple<br>12, rue de l’Essai<br>00000 Ville</p></div><div><p><strong>Projet</strong><br>Suivre un entrepôt à distance, du plan aux stocks</p></div></div>
+      <ol class="a-lignes">
+        <li><svg viewBox="120 120 95 92" aria-hidden="true"><use href="#s3" width="240" height="240"/></svg><div><b>Je construis</b><p>Le plan 3D de l’entrepôt, visitable</p></div><span>1&nbsp;200,00&nbsp;€</span></li>
+        <li><svg viewBox="120 26 95 92" aria-hidden="true"><use href="#s2" width="240" height="240"/></svg><div><b>Je calcule</b><p>Le rapport Power&nbsp;BI des stocks, mis à jour seul</p></div><span>1&nbsp;800,00&nbsp;€</span></li>
+        <li><svg viewBox="14 14 104 104" aria-hidden="true"><use href="#s1" width="240" height="240"/></svg><div><b>Je publie</b><p>Le site de cinq pages, où plan et rapport s’ouvrent</p></div><span>2&nbsp;400,00&nbsp;€</span></li>
+        <li><svg viewBox="24 121 95 95" aria-hidden="true"><use href="#s4" width="240" height="240"/></svg><div><b>Je montre</b><p>Six visuels, pour le site et les réseaux</p></div><span>600,00&nbsp;€</span></li>
+      </ol>
+      <div class="a-bas">
+        <div class="a-gauche"><dl><dt>Total hors taxe</dt><dd>6&nbsp;000,00&nbsp;€</dd><dt>TVA 20&nbsp;%</dt><dd>1&nbsp;200,00&nbsp;€</dd><dt>Acompte 30&nbsp;%</dt><dd>2&nbsp;160,00&nbsp;€</dd><dt>Solde à la livraison</dt><dd>5&nbsp;040,00&nbsp;€</dd></dl><div class="a-signe">Date et signature</div><p>Valable jusqu’au 4&nbsp;février 2027</p></div>
+        <div class="a-total pivoine"><p>À payer,<br>toutes taxes comprises</p><p><b>7&nbsp;200&nbsp;€</b></p></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="rang" id="presentation" aria-labelledby="t-presentation">
+  <div class="case paire l2 banquise"><h3 class="titre" id="t-presentation"><span>Je calcule</span> <span>Je montre</span> <span>C’est clair</span></h3><svg viewBox="22 24 194 194" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#s2" width="240" height="240"/><use href="#s4" width="240" height="240"/></svg></div>
+  <div class="case l2 encre"><h4 class="inter">La présentation, en&nbsp;16:9</h4><p class="large">Chaque écran répond à une question, et son titre est la réponse. Aucun texte sous 70&nbsp;px sur un écran de 1&nbsp;920. Contenu d’exemple.</p></div>
+  <div class="l2 diapo d1 pivoine"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="t">L’entrepôt est prêt à visiter</p></div>
+  <div class="l2 diapo d2 banquise"><p class="n">70&nbsp;%</p><p class="t">des demandes se traitent sans&nbsp;ressaisie</p><svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C1819" d="M0 3H10V10H0Z"/><path fill="#E26C94" d="M0 0H10V3H0Z"/></svg></div>
+  <div class="l2 diapo d3 fjord"><svg aria-hidden="true"><use href="#i-table"/></svg><p class="t">Quatre métiers, un&nbsp;dossier</p><p class="q">Je publie le site. Je calcule les stocks. Je construis le plan. Je montre le lieu.</p></div>
+  <div class="l2 diapo d4 blanc"><p class="t">La suite tient en trois dates</p><ol><li class="banquise"><b>12</b> janvier<br>Le plan</li><li class="fjord"><b>26</b> janvier<br>Le rapport</li><li class="encre"><b>9</b> février<br>Le site</li></ol></div>
+</section>
+
+<section id="carte" aria-labelledby="t-carte">
+  <div class="rang">
+    <div class="case paire court l2 pivoine"><h3 class="titre" id="t-carte"><span>Je construis</span> <span>Je montre</span> <span>C’est en main</span></h3><svg viewBox="22 120 194 98" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#s3" width="240" height="240"/><use href="#s4" width="240" height="240"/></svg></div>
+    <div class="case l2 blanc"><h4 class="inter">La carte de visite</h4><p class="large">À chacun sa carte, avec un coin en moins. Posées ensemble, les quatre cartes font l’emblème, et la table apparaît au milieu.</p></div>
+  </div>
+  <div class="cartes fjord" id="cartes">
+    <div class="carton c1 pivoine"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/></svg><p><b>Prénom Nom</b><br>Je publie<span class="mel"><br>nom@exemple.fr</span></p></div>
+    <div class="carton c2 blanc"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s2"/></svg><p><b>Prénom Nom</b><br>Je calcule<span class="mel"><br>nom@exemple.fr</span></p></div>
+    <div class="carton c3 encre"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s3"/></svg><p><b>Prénom Nom</b><br>Je construis<span class="mel"><br>nom@exemple.fr</span></p></div>
+    <div class="carton c4 banquise"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#s4"/></svg><p><b>Prénom Nom</b><br>Je montre<span class="mel"><br>nom@exemple.fr</span></p></div>
+    <button class="bouton rose" type="button" id="bouger-cartes" aria-pressed="false">Écarter les cartes</button>
+  </div>
+  <div class="rang un regles">
+    <div class="case l2 encre verso"><svg viewBox="0 0 850 550" role="img" aria-label="Le dos de la carte : le logo, encre sur pivoine, et le coin en moins, passé de l’autre côté"><path fill="#E26C94" d="M0 0H850V550H140V410H0Z"/><g style="color:var(--encre)" transform="translate(281 131) scale(1.2)"><use href="#e" width="240" height="240"/></g></svg><p class="petit">Le dos porte l’emblème entier. Le coin passe de l’autre côté.</p></div>
+    <div class="case pivoine"><h4 class="inter">Le format</h4><p>85&nbsp;×&nbsp;55&nbsp;mm. Un coin carré de 14&nbsp;mm est découpé, jamais imprimé.</p></div>
+    <div class="case banquise"><h4 class="inter">Le carton</h4><p>Épais, mat, blanc neutre. L’imprimeur confirme la découpe avant le tirage.</p></div>
+  </div>
+</section>
+</div>
+
+<div data-part="3">
+<section class="scene partie buvard" id="trois" aria-labelledby="t-trois">
+  <svg class="emb" viewBox="0 0 240 240" aria-hidden="true"><use href="#s1"/><use href="#s2"/><use href="#s3"/></svg>
+  <div class="vide"><h2 class="titre" id="t-trois">À trois, il manque un&nbsp;coin</h2><p>Le carré fuit par l’angle libre. Voici ce qui le défait, et ce que cette charte n’a pas encore vérifié.</p></div>
+</section>
+
+<section class="rang" id="test" aria-labelledby="t-test">
+  <div class="case l2 h2 blanc essai" id="essai"><svg viewBox="0 0 240 240" role="img" aria-label="Emblème"><use href="#s1"/><use href="#s2"/><use href="#s4"/><use href="#s3"/></svg></div>
+  <div class="case l2 encre"><h3 class="chapitre" id="t-test">Enlevez un signe</h3><p class="chapo" role="status" id="essai-dit">Les quatre sont là. Le carré aussi.</p></div>
+  <div class="l2 bascules" role="group" aria-label="Signes présents">
+    <button type="button" aria-pressed="true" data-s="0">Je publie</button><button type="button" aria-pressed="true" data-s="1">Je calcule</button><button type="button" aria-pressed="true" data-s="2">Je montre</button><button type="button" aria-pressed="true" data-s="3">Je construis</button>
+  </div>
+</section>
+
+<section class="rang interdits" id="interdits" aria-labelledby="t-interdits">
+  <div class="case l4 encre"><h3 class="chapitre" id="t-interdits">Ce qui défait le&nbsp;carré</h3></div>
+  <div class="case blanc faux"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/><path fill="none" stroke="#1C1819" stroke-width="3" d="M70 70H170V170H70Z"/></svg><p><strong>Le tracer.</strong> Un contour tue la surprise.</p></div>
+  <div class="case banquise faux"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="rotate(90 120 120)"><use href="#e"/></g></svg><p><strong>Le tourner.</strong> Chaque signe a son coin.</p></div>
+  <div class="case blanc faux"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-34 50) scale(1.28 .58)"><use href="#e"/></g></svg><p><strong>L’étirer.</strong> Un rectangle n’est plus la place.</p></div>
+  <div class="case banquise faux"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(24 24) scale(.8)"><use href="#s1" width="240" height="240" x="-24" y="-24"/><use href="#s2" width="240" height="240" x="24" y="-24"/><use href="#s3" width="240" height="240" x="24" y="24"/><use href="#s4" width="240" height="240" x="-24" y="24"/></g></svg><p><strong>L’écarter.</strong> Une case entre deux signes, pas plus.</p></div>
+  <div class="case pivoine faux" style="--e1:var(--fjord);--e2:var(--banquise);--e3:var(--buvard);--e4:var(--encre)"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p><strong>Le colorer sur la pivoine.</strong> Le contraste tombe sous&nbsp;3.</p></div>
+  <div class="case blanc faux"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="non"><stop stop-color="#E26C94"/><stop offset="1" stop-color="#74B8DB"/></linearGradient></defs><g fill="url(#non)"><path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/><path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/><path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></g></svg><p><strong>Le dégrader.</strong> Les couleurs restent à plat.</p></div>
+  <div class="case banquise faux charge"><svg class="fond" aria-hidden="true"><use href="#i-quartier"/></svg><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="fjord"><strong>Le poser sur une image.</strong> Il lui faut un aplat.</p></div>
+  <div class="case buvard faux"><div class="solo"><svg viewBox="10 10 110 110" aria-hidden="true"><use href="#s1" width="240" height="240"/></svg><span>Les cents billions</span></div><p><strong>Signer avec un seul.</strong> Ce n’est qu’un curseur.</p></div>
+</section>
+
+<section class="rang un" id="manque" aria-labelledby="t-manque">
+  <div class="case l2 encre"><h3 class="chapitre" id="t-manque">Ce qui manque encore</h3><p class="large">Quatre points à régler avant le lancement, et des limites à connaître.</p></div>
+  <div class="case banquise"><h4 class="inter">Le droit</h4><p>Six recherches par mots n’ont rien trouvé de semblable. Restent l’INPI et la recherche par image, avant tout dépôt.</p></div>
+  <div class="case pivoine"><h4 class="inter">Le rose</h4><p>Dribbble en a <a href="https://colorfyi.com/brands/dribbble">un voisin</a>. L’encre, la banquise et le carré font la différence.</p></div>
+  <div class="case blanc"><h4 class="inter">Le papier</h4><p>Les mélanges d’encre sont calculés. Aucune épreuve n’a été tirée, aucune découpe essayée.</p></div>
+  <div class="case buvard"><h4 class="inter">Les logiciels</h4><p>Le thème n’a pas été ouvert dans Power&nbsp;BI. La page n’a été vue que dans Chromium.</p></div>
+  <div class="case l2 fjord"><h4 class="inter">Les limites du dessin</h4><p style="max-width:31em">Seules, les barres rappellent le réseau d’un téléphone, et la pointe un curseur. En petit, la pointe devient grise. Sous 12&nbsp;mm, huit morceaux, c’est beaucoup. En quatre couleurs, le carré se voit moins.</p></div>
+</section>
+</div>
+
+<div data-part="4">
+<section class="scene partie pivoine" id="quatre" aria-labelledby="t-quatre">
+  <svg class="emb" viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg>
+  <div class="vide"><h2 class="titre" id="t-quatre">À quatre, le carré est&nbsp;là</h2><p>Rien n’a été ajouté. Voici de quoi le garder&nbsp;: logo, polices, couleurs, papier, mouvement et voix.</p></div>
+</section>
+
+<section class="rang" id="logo" aria-labelledby="t-logo">
+  <div class="case l2 encre"><h3 class="chapitre" id="t-logo">Le logo et ses versions</h3><p class="large">En signature, toujours les quatre signes et le nom. L’emblème suffit quand le nom est écrit juste à côté, comme sur un profil.</p></div>
+  <div class="case version banquise"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Encre sur banquise, second fond</p></div>
+  <div class="case version blanc"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Encre sur blanc, documents et site</p></div>
+  <div class="case version l2 h2 pivoine"><div class="marque" style="--h:clamp(190px,29cqw,520px);width:calc(1.52*var(--h));margin:auto"><svg role="img" aria-label="Emblème"><use href="#e"/></svg><span>Les<br>cents<br>billions</span></div><p class="petit">Encre sur pivoine, la version principale</p></div>
+  <div class="case version buvard"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Encre sur buvard, encadrés</p></div>
+  <div class="case version encre"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Blanc sur encre, la nuit</p></div>
+  <div class="case version encre" style="color:var(--pivoine)"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Pivoine sur encre, affiches</p></div>
+  <div class="case version blanc" style="color:#000"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#e"/></svg><p class="petit">Noir sur blanc, une seule encre</p></div>
+  <div class="case version l2 encre quatre"><svg viewBox="0 0 240 240" aria-hidden="true" style="--e1:var(--pivoine);--e2:var(--blanc);--e3:var(--banquise);--e4:var(--buvard)"><use href="#e"/></svg><p class="petit">Quatre couleurs, grandes images seulement</p></div>
+  <div class="case version l2 banquise"><div class="marque ligne" style="--h:clamp(84px,13.2cqw,220px);width:calc(3.72*var(--h));margin:auto"><svg role="img" aria-label="Emblème"><use href="#e"/></svg><span>Les cents billions</span></div><p class="petit">Sur une ligne, quand la hauteur manque</p></div>
+</section>
+
+<section class="rang" id="tailles" aria-labelledby="t-tailles">
+  <div class="case l2 h2 nu blanc"><svg viewBox="0 0 240 240" role="img" aria-label="Le logo posé sur sa grille de 24 cases, avec un vide de dix cases sur dix"><defs><pattern id="damier" width="20" height="20" patternUnits="userSpaceOnUse"><path fill="#FBE3EA" d="M0 0H10V10H0ZM10 10H20V20H10Z"/></pattern></defs><path fill="url(#damier)" d="M0 0H240V240H0Z"/><path fill="#E26C94" d="M70 70H170V170H70Z"/><use href="#e"/><text x="120" y="126" text-anchor="middle" class="mesure">10 × 10</text></svg></div>
+  <div class="case l2 encre"><h3 class="chapitre" id="t-tailles">Dix cases de&nbsp;vide</h3><p class="large">La grille compte 24&nbsp;cases de côté. Le vide en prend dix sur dix. Une case sépare deux signes voisins.</p></div>
+  <div class="case l2 banquise zone"><h4 class="inter">La zone libre</h4><p>La moitié du carré, tout autour&nbsp;: cinq cases. Un texte ou un bord de page s’arrête avant.</p><svg viewBox="-44 -44 316 316" aria-hidden="true"><path fill="#fff" d="M-34-34H262V262H-34Z"/><path fill="#E26C94" d="M70-34H170V16H70ZM70 212H170V262H70ZM-34 70H16V170H-34ZM212 70H262V170H212Z"/><use href="#e" width="240" height="240"/></svg></div>
+  <div class="case l2 encre"><h4 class="inter">Le grand dessin, dès 48&nbsp;px ou 12&nbsp;mm</h4><ul class="pixels"><li><svg viewBox="0 0 240 240" width="96" height="96" aria-hidden="true"><use href="#e"/></svg>96</li><li><svg viewBox="0 0 240 240" width="72" height="72" aria-hidden="true"><use href="#e"/></svg>72</li><li><svg viewBox="0 0 240 240" width="48" height="48" aria-hidden="true"><use href="#e"/></svg>48</li></ul></div>
+  <div class="case l2 pivoine"><h4 class="inter">Le petit dessin, sous 48&nbsp;px</h4><ul class="pixels"><li><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true"><use href="#p"/></svg>32</li><li><svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><use href="#p"/></svg>24</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><use href="#p"/></svg>16</li><li class="dit">Trois barres au lieu de quatre, et plus de fente.</li></ul></div>
+</section>
+
+<section id="polices" aria-labelledby="t-polices">
+  <div class="rang">
+    <div class="case l2 h2 banquise lettre"><span aria-hidden="true">n</span><p>L’arche du «&nbsp;n&nbsp;» rejoint sa jambe par une entaille à angle droit, comme les quatre signes.</p></div>
+    <div class="case l2 encre"><h3 class="chapitre" id="t-polices">La lettre a la même entaille</h3><p class="large">Familjen Grotesk fait les titres, les boutons et les chiffres. Afacad Flux fait les phrases. En suédois, «&nbsp;<a href="https://en.wiktionary.org/wiki/familj">familjen</a>&nbsp;» veut dire «&nbsp;la famille&nbsp;».</p></div>
+    <div class="case l2 blanc"><h4 class="inter">Quand nos polices manquent</h4><div><p><strong>Word, PowerPoint</strong>&nbsp;: Franklin Gothic Medium et Tw&nbsp;Cen&nbsp;MT.<br><strong>Power&nbsp;BI</strong>&nbsp;: Franklin Gothic Medium et Calibri.</p><p style="margin-top:12px">Licence libre SIL OFL&nbsp;1.1&nbsp;: site, logo et travail payé sont permis (<a href="https://raw.githubusercontent.com/google/fonts/main/ofl/familjengrotesk/OFL.txt">Familjen</a>, <a href="https://raw.githubusercontent.com/google/fonts/main/ofl/afacadflux/OFL.txt">Afacad</a>, <a href="https://openfontlicense.org/ofl-faq/">questions fréquentes</a>).</p></div></div>
+  </div>
+  <ul class="echelle">
+    <li><p class="titre">Le site est en&nbsp;ligne</p><p class="petit"><strong>Titre</strong>, Familjen 600<br>48 à 124&nbsp;px, interligne 0,95</p></li>
+    <li><p class="chapitre">Le total est juste</p><p class="petit"><strong>Chapitre</strong>, Familjen 600<br>36 à 72&nbsp;px, interligne 1</p></li>
+    <li><p class="inter">Le plan se visite</p><p class="petit"><strong>Intertitre</strong>, Familjen 600<br>26 à 36&nbsp;px, interligne 1,08</p></li>
+    <li><p class="chiffre">100</p><p class="petit"><strong>Chiffre</strong>, Familjen 500<br>72 à 144&nbsp;px, interligne 0,8</p></li>
+    <li><p><span class="bouton">Ouvrir le plan</span></p><p class="petit"><strong>Bouton</strong>, Familjen 600<br>20&nbsp;px, interligne 1</p></li>
+    <li><p class="chapo">La visite s’ouvre dans la page, sans rien installer.</p><p class="petit"><strong>Chapô</strong>, Afacad 400<br>24 à 32&nbsp;px, interligne 1,3</p></li>
+    <li><p style="max-width:21.75em">Quinze lignes de texte font un carré&nbsp;: la colonne est aussi large que haute. Une ligne compte environ cinquante signes.</p><p class="petit"><strong>Texte</strong>, Afacad 400<br>20&nbsp;px, interligne 1,45</p></li>
+    <li><p class="petit">Exemple, mis à jour le 5&nbsp;janvier 2027</p><p class="petit"><strong>Petit texte</strong>, Afacad 500<br>16&nbsp;px, interligne 1,35</p></li>
+  </ul>
+</section>
+
+<section id="couleurs" aria-labelledby="t-couleurs">
+  <div class="rang">
+    <div class="l2 h2 centieme" role="img" aria-label="Cent cases : 40 pivoine, 18 blanc, 16 encre, 12 banquise, 8 buvard, 4 fjord, 2 fusain">
+      <div class="buvard" style="grid-area:1/1/3/5">Buvard<b>8</b></div><div class="fusain" style="grid-area:1/5/3/6"><span>Fusain</span><b>2</b></div><div class="banquise" style="grid-area:1/6/5/9">Banquise<b>12</b></div><div class="fjord" style="grid-area:1/9/3/11">Fjord<b>4</b></div>
+      <div class="pivoine" style="grid-area:3/1/11/6">Pivoine<b>40</b></div><div class="blanc" style="grid-area:5/6/11/9">Blanc<b>18</b></div><div class="encre" style="grid-area:3/9/11/11">Encre<b>16</b></div>
+    </div>
+    <div class="case l2 banquise"><h3 class="chapitre" id="t-couleurs">Cent cases, sept&nbsp;couleurs</h3><p class="large">Le vide du logo compte dix cases sur dix. Chacune vaut un centième de la surface. C’est un repère, pas un calcul.</p></div>
+    <div class="case l2 buvard" style="justify-content:flex-start"><table class="codes"><caption class="vh">Codes des sept couleurs</caption><thead><tr><th scope="col">Couleur</th><th scope="col">Code</th><th scope="col">RVB</th><th scope="col">Rôle</th></tr></thead><tbody>
+      <tr><th scope="row">Pivoine</th><td>#E26C94</td><td>226 108 148</td><td>Fonds, premier écran</td></tr>
+      <tr><th scope="row">Blanc</th><td>#FFFFFF</td><td>255 255 255</td><td>Lecture, champs</td></tr>
+      <tr><th scope="row">Encre</th><td>#1C1819</td><td>28 24 25</td><td>Emblème, textes</td></tr>
+      <tr><th scope="row">Banquise</th><td>#BBD8E3</td><td>187 216 227</td><td>Second fond</td></tr>
+      <tr><th scope="row">Buvard</th><td>#FBE3EA</td><td>251 227 234</td><td>Encadrés</td></tr>
+      <tr><th scope="row">Fjord</th><td>#0C4F66</td><td>12 79 102</td><td>Liens, notes</td></tr>
+      <tr><th scope="row">Fusain</th><td>#362E30</td><td>54 46 48</td><td>Panneaux, la nuit</td></tr></tbody></table></div>
+  </div>
+  <div class="bandeau banquise"><h4 class="chapitre">Qui se lit sur&nbsp;qui</h4><p>Il faut un contraste de 4,5 pour un texte, de 3 pour un gros titre.</p></div>
+  <ul class="lisible">
+    <li class="pivoine"><b>5,7</b>Encre sur pivoine</li><li class="blanc"><b>17,6</b>Encre sur blanc</li><li class="buvard"><b>14,5</b>Encre sur buvard</li><li class="encre"><b>17,6</b>Blanc sur encre</li>
+    <li class="blanc" style="color:var(--fjord)"><b>9,0</b>Fjord sur blanc</li><li class="fjord"><b>9,0</b>Blanc sur fjord</li><li class="encre" style="color:var(--pivoine)"><b>5,7</b>Pivoine sur encre</li><li class="banquise"><b>11,8</b>Encre sur banquise</li>
+    <li class="faux banquise" style="color:var(--pivoine)"><b aria-hidden="true">Pivoine</b><p class="encre">Non&nbsp;: 2,1. Prendre l’encre.</p></li><li class="faux pivoine" style="color:var(--fjord)"><b aria-hidden="true">Fjord</b><p class="encre">Non&nbsp;: 2,9. Prendre l’encre.</p></li><li class="faux buvard" style="color:var(--pivoine)"><b aria-hidden="true">Pivoine</b><p class="encre">Non&nbsp;: 2,5. Prendre l’encre.</p></li><li class="faux blanc" style="color:var(--banquise)"><b aria-hidden="true">Banquise</b><p class="encre">Non&nbsp;: 1,5. Prendre le fjord.</p></li>
+  </ul>
+  <div class="bandeau pivoine"><h4 class="chapitre">Un rose se juge à ses&nbsp;voisins</h4></div>
+  <div class="rang voisins">
+    <div class="case encre"><p><strong>Avec l’encre</strong>, il s’allume. C’est le couple de tous les jours.</p></div><div class="case banquise"><p><strong>Avec la banquise</strong>, il reste froid et franc.</p></div><div class="case blanc"><p><strong>Avec le blanc</strong>, il se découpe, sans ombre ni contour.</p></div><div class="case buvard"><p><strong>Avec le buvard seul</strong>, il devient cosmétique. À éviter.</p></div>
+  </div>
+  <div class="rang">
+    <div class="case l2 pivoine"><h4 class="chapitre">La nuit, l’encre prend la place du&nbsp;blanc</h4><p class="large">Sur cent cases&nbsp;: encre 50, fusain 20, pivoine 15, blanc 10, banquise 5.</p></div>
+    <div class="case l2 encre nuit"><div class="fusain"><p>Votre adresse électronique</p><p class="faux-champ">prenom@exemple.fr</p><p class="nuit-bas"><span class="bouton rose">Écrire</span> <span class="lien">Voir un projet</span></p></div></div>
+  </div>
+</section>
+
+<section class="rang" id="papier" aria-labelledby="t-papier">
+  <div class="case l2 h2 nu fjord"><svg viewBox="0 0 640 640" role="img" aria-label="Une feuille rose au carré découpé, posée sur un crayon"><path fill="none" stroke="#BBD8E3" stroke-width="44" d="M24 616L552 88"/><path fill="#FBE3EA" d="M536.4 72.4L567.6 103.6L604 36Z"/><path fill="#1C1819" d="M584 58L596 70L604 36Z"/><path fill="#E26C94" fill-rule="evenodd" d="M150 80H490V560H150ZM260 260V380H380V260Z"/><g style="color:var(--encre)" transform="translate(176 176) scale(1.2)"><use href="#e" width="240" height="240"/></g></svg></div>
+  <div class="case l2 blanc"><div><h3 class="chapitre" id="t-papier">Deux encres et un&nbsp;trou</h3><p style="margin-top:16px;max-width:27em">Un rose, un noir. Le carré est découpé&nbsp;: il prend la couleur de ce qui se trouve dessous.</p></div></div>
+  <div class="case l2 buvard" style="justify-content:flex-start"><table class="codes"><caption>Mélanges calculés, jamais imprimés. À valider sur épreuve.</caption><thead><tr><th scope="col">Couleur</th><th scope="col">Papier couché</th><th scope="col">Non couché</th></tr></thead><tbody>
+    <tr><th scope="row">Pivoine</th><td>0 / 73 / 13 / 0</td><td>0 / 84 / 3 / 0</td></tr><tr><th scope="row">Buvard</th><td>0 / 16 / 3 / 0</td><td>0 / 12 / 1 / 0</td></tr><tr><th scope="row">Banquise</th><td>31 / 6 / 10 / 0</td><td>à calculer</td></tr><tr><th scope="row">Fjord</th><td>90 / 35 / 20 / 55</td><td>à calculer</td></tr><tr><th scope="row">Encre, textes</th><td>0 / 0 / 0 / 100</td><td>0 / 0 / 0 / 100</td></tr></tbody></table></div>
+  <div class="case blanc client"><svg viewBox="0 0 240 240" aria-hidden="true"><path fill="#1F6B4A" d="M70 70H170V170H70Z"/><use href="#e"/></svg><div><h4 class="inter">Le client</h4><p>Sa couleur entre dans le carré, jamais sur les signes.</p></div></div>
+  <div class="case pivoine"><h4 class="inter">Le ton direct</h4><p>Aucune référence n’est donnée&nbsp;: elle se choisit sur un vrai nuancier, en plein jour. Entre deux roses, prendre le plus froid.</p></div>
+  <div class="case banquise"><h4 class="inter">Le papier</h4><p>Blanc neutre et mat, jamais crème. Le gaufrage à sec est permis. La dorure et le vernis brillant, non.</p></div>
+  <div class="case encre"><h4 class="inter">Une seule encre</h4><p>Noir sur blanc, ou l’inverse, sans gris. Sous 12&nbsp;mm, le petit dessin prend le relais.</p></div>
+</section>
+
+<section id="mouvement" aria-labelledby="t-mouvement">
+  <div class="rang">
+    <div class="case l2 fjord"><h3 class="chapitre" id="t-mouvement">Chacun arrive de son&nbsp;côté</h3><p class="large">Du haut, de droite, d’en bas, de gauche. Quand le dernier se pose, le carré est là. Tout glisse, ralentit et se pose, sans rebond.</p></div>
+    <div class="case l2 h2 pivoine jeu"><svg class="arrivee" id="arrivee" viewBox="0 0 240 240" role="img" aria-label="L’entrée du logo"><path style="--a:haut;--d:0ms" d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/><path style="--a:droite;--d:90ms" d="M125 57H142.5V70H125Z"/><path style="--a:droite;--d:120ms" d="M147.5 48H165V70H147.5Z"/><path style="--a:droite;--d:150ms" d="M170 39H187.5V115H170Z"/><path style="--a:droite;--d:180ms" d="M192.5 30H210V115H192.5Z"/><path style="--a:bas;--d:180ms" d="M170 125L210 165V206.4L170 166.4Z"/><path style="--a:bas;--d:225ms" d="M166.4 170H125L165 210H206.4Z"/><path style="--a:gauche;--d:270ms" d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/></svg><button class="bouton" type="button" id="rejouer-arrivee">Rejouer l’entrée</button></div>
+    <div class="case blanc"><h4 class="inter">Les durées</h4><p><strong>900&nbsp;ms</strong>, un signe<br><strong>200&nbsp;ms</strong>, un bouton<br><strong>90&nbsp;ms</strong>, d’un signe à l’autre</p></div>
+    <div class="case buvard courbe"><h4 class="inter">Une seule courbe</h4><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C16 16 28 0 100 0V100Z"/></svg><p class="petit">cubic-bezier(<wbr>.16,.84,.28,1)</p></div>
+  </div>
+  <div class="salle" id="passage" role="group" aria-label="Passer d’un écran à l’autre">
+    <div class="ecran" style="--f:var(--banquise)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i><div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div><div class="dit"><p class="titre">La suite est dans le carré</p><p>L’écran suivant attend dessous, à sa vraie taille.</p></div></div>
+    <div class="ecran pair" style="--f:var(--blanc)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i><div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div><div class="dit"><p class="titre">Il grandit et pousse ses coins</p><p>Les signes partent avec lui. Il reste carré jusqu’au bout.</p></div></div>
+    <div class="ecran" style="--f:var(--pivoine)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i><div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div><div class="dit"><p class="titre">Quatre autres arrivent</p><p>Chacun a son coin. Ils cadrent déjà l’écran d’après.</p></div></div>
+    <div class="ecran pair" style="--f:var(--buvard)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i><div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div><div class="dit"><p class="titre">Pour les grands départs</p><p>Un nouveau projet, une nouvelle partie. Jamais un simple lien.</p></div></div>
+    <button class="bouton" type="button" id="ouvrir">Ouvrir le carré</button><p class="vh" role="status" id="passage-dit"></p>
+  </div>
+  <div class="rang">
+    <div class="l2 h2 encre charge-case"><div class="salle" id="chargement"><div class="ecran livre pivoine" id="livre"><p class="mots"><span>C’est</span><br><span>livré</span></p></div><div class="ecran" id="charge" style="--f:var(--encre)"><i class="h"></i><i class="d"></i><i class="b"></i><i class="g"></i><svg class="cases" id="cases" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="emb" aria-hidden="true"><svg><use href="#s1"/></svg><svg><use href="#s2"/></svg><svg><use href="#s3"/></svg><svg><use href="#s4"/></svg></div></div></div>
+      <div class="sous"><p class="jauge" id="jauge" role="progressbar" aria-label="Chargement, exemple" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b id="nombre">0</b>&nbsp;%</p><p>Une case par centième. Chaque signe en apporte&nbsp;25.</p><button class="bouton rose" type="button" id="recharger">Rejouer</button></div></div>
+    <div class="case l2 h2 buvard jeu" id="attente"><div class="emb attend" id="signe-attente" role="img" aria-label="Attente en cours"><svg class="p-haut"><use href="#s1"/></svg><svg class="p-droite"><use href="#s2"/></svg><svg class="p-bas"><use href="#s3"/></svg><svg class="p-gauche"><use href="#s4"/></svg></div>
+      <div class="sous"><p class="inter" id="attente-dit">Je calcule le total</p><p>Tant qu’un signe manque, on attend. Une phrase dit toujours quoi.</p><button class="bouton" type="button" id="arreter">Arrêter l’attente</button></div></div>
+  </div>
+</section>
+
+<section id="voix" aria-labelledby="t-voix">
+  <div class="rang un">
+    <div class="case l2 banquise"><h3 class="chapitre" id="t-voix">Je le fais, puis c’est&nbsp;fait</h3><p class="large">Chaque métier dit «&nbsp;je&nbsp;», avec un verbe et un objet. L’équipe conclut par «&nbsp;c’est&nbsp;».</p></div>
+    <div class="case blanc"><h4 class="inter">Une phrase</h4><p>Un verbe, un objet, une date. Douze mots suffisent presque toujours.</p></div>
+    <div class="case fjord"><h4 class="inter">Une promesse</h4><p>Aucun superlatif. Un chiffre sans source ne s’écrit pas.</p></div>
+  </div>
+  <div class="paroles tete" aria-hidden="true"><p class="pivoine inter">Je le dis</p><p class="encre inter">Je le laisse</p></div>
+  <dl class="paroles">
+    <dt class="vh">Site web</dt><dd class="pivoine"><span class="vh">Je le dis&nbsp;: </span>Je publie la page vendredi.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Des solutions digitales sur mesure.</dd>
+    <dt class="vh">Données</dt><dd class="banquise"><span class="vh">Je le dis&nbsp;: </span>Je calcule le total une fois. Il sert partout.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Boostez vos performances grâce à la data.</dd>
+    <dt class="vh">Plan 3D</dt><dd class="pivoine"><span class="vh">Je le dis&nbsp;: </span>Je construis le hall avant le chantier.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Une expérience immersive inoubliable.</dd>
+    <dt class="vh">Visuel</dt><dd class="banquise"><span class="vh">Je le dis&nbsp;: </span>Je montre la salle, vide puis pleine.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Des visuels qui cartonnent.</dd>
+    <dt class="vh">Erreur</dt><dd class="pivoine"><span class="vh">Je le dis&nbsp;: </span>Le fichier n’est pas parti. Je le renvoie.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Oups&nbsp;! Une erreur est survenue.</dd>
+    <dt class="vh">Équipe</dt><dd class="banquise"><span class="vh">Je le dis&nbsp;: </span>C’est livré.</dd><dd class="encre"><span class="vh">Je le laisse&nbsp;: </span>Toute l’équipe est ravie d’annoncer…</dd>
+  </dl>
+</section>
+
+<section id="livrer" aria-labelledby="t-livrer">
+  <div class="bandeau buvard"><h2 class="chapitre" id="t-livrer">Avant de livrer</h2><p>Douze règles à retenir. Chaque case cochée rapproche un signe.</p></div>
+  <div class="quai" id="quai">
+    <div class="centre blanc"><svg viewBox="0 0 240 240" aria-hidden="true"><use class="q-haut" href="#s1"/><use class="q-droite" href="#s2"/><use class="q-bas" href="#s3"/><use class="q-gauche" href="#s4"/></svg><p id="compte" role="status"><b>0</b><span>sur 12</span></p></div>
+    <div class="case pivoine q-w" role="group" aria-labelledby="q1"><h3 class="inter" id="q1">Je publie</h3><div><label class="coche"><input type="checkbox"><span>Aucun texte ne passe sous 14&nbsp;px</span></label><label class="coche"><input type="checkbox"><span>Un lien se voit sans sa couleur</span></label><label class="coche"><input type="checkbox"><span>Tout se fait au clavier</span></label></div></div>
+    <div class="case banquise q-d" role="group" aria-labelledby="q2"><h3 class="inter" id="q2">Je calcule</h3><div><label class="coche"><input type="checkbox"><span>Le total est recalculé</span></label><label class="coche"><input type="checkbox"><span>Chaque nombre a son nom à côté</span></label><label class="coche"><input type="checkbox"><span>Un exemple est écrit «&nbsp;exemple&nbsp;»</span></label></div></div>
+    <div class="case pivoine q-b" role="group" aria-labelledby="q3"><h3 class="inter" id="q3">Je construis</h3><div><label class="coche"><input type="checkbox"><span>Les quatre signes sont dans leur coin</span></label><label class="coche"><input type="checkbox"><span>Cinq cases restent libres autour</span></label><label class="coche"><input type="checkbox"><span>Sous 48&nbsp;px, le petit dessin sert</span></label></div></div>
+    <div class="case banquise q-g" role="group" aria-labelledby="q4"><h3 class="inter" id="q4">Je montre</h3><div><label class="coche"><input type="checkbox"><span>Un seul carré vide, et il sert</span></label><label class="coche"><input type="checkbox"><span>L’encre ou la banquise suit le rose</span></label><label class="coche"><input type="checkbox"><span>Les couleurs sont à plat et se touchent</span></label></div></div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="encre">
+  <div class="rang un fin">
+    <div class="case l2"><h2 class="inter">Les fichiers</h2><ul class="fichiers"><li><a href="logo.svg">Le logo</a></li><li><a href="petit.svg">Le petit dessin</a></li><li><a href="signe-web.svg">Signe web</a></li><li><a href="signe-donnees.svg">Signe données</a></li><li><a href="signe-3d.svg">Signe volume</a></li><li><a href="signe-visuel.svg">Signe visuel</a></li></ul></div>
+    <div class="case"><h2 class="inter">Pour aller plus loin</h2><ul><li><a href="specimen.html">Les polices</a></li><li><a href="nuancier.html">Les couleurs</a></li><li><a href="animations.html">Les mouvements</a></li></ul></div>
+    <div class="case"><h2 class="inter">Les exemples</h2><p>Noms, prix, dates et résultats sont inventés pour montrer les supports.</p></div>
+  </div>
+</footer>
+<script>
+/* le repère compte les signes déjà vus */
+const repere=document.getElementById('repere');
+const vues=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting)repere.dataset.n=x.target.dataset.part}),{rootMargin:'-50% 0px -50% 0px'});
+document.querySelectorAll('[data-part],#debut,#idee,#usages').forEach(n=>{n.dataset.part??=0;vues.observe(n)});
+
+/* le formulaire : la demande se range en tête du tableau, sans quitter la page */
+const demande=document.getElementById('demande'),objet=document.getElementById('objet'),aide=document.getElementById('objet-aide'),liste=document.getElementById('demandes'),AIDE=aide.textContent;
+const erreur=oui=>{oui?objet.setAttribute('aria-invalid','true'):objet.removeAttribute('aria-invalid');aide.textContent=oui?'Écrivez d’abord le problème, en quelques mots.':AIDE};
+objet.addEventListener('input',()=>erreur(false));
+demande.addEventListener('submit',e=>{
+  e.preventDefault();
+  const texte=objet.value.trim(),metier=demande.elements.metier.value;
+  if(!texte){erreur(true);objet.focus();return}
+  const rang=document.createElement('tr');rang.className='neuve';
+  for(const v of [texte,metier]){const c=document.createElement('td');c.textContent=v;rang.append(c)}
+  liste.querySelector('.neuve')?.classList.remove('neuve');
+  liste.prepend(rang);if(liste.rows.length>5)liste.rows[5].remove();
+  document.getElementById('demande-dite').textContent='Demande rangée : '+texte;
+  objet.value='';
+});
+
+/* la visite : les toits montent, les murs suivent à 45° */
+const murs=document.getElementById('murs'),pieces=[...document.querySelectorAll('#plan>g')].map(g=>[g,...g.dataset.p.split(' ').map(Number)]);
+murs.addEventListener('input',()=>{
+  for(const [g,x,y,l,p,part] of pieces){
+    const h=murs.value*part,[est,sud,toit]=g.children;
+    est.setAttribute('d',`M${x+l-h} ${y-h}l${h} ${h}v${p}l${-h} ${-h}z`);
+    sud.setAttribute('d',`M${x-h} ${y+p-h}h${l}l${h} ${h}h${-l}z`);
+    toit.setAttribute('transform',`translate(${-h} ${-h})`);
+  }
+  murs.style.setProperty('--n',murs.value/100);
+  document.getElementById('murs-dit').textContent=murs.value+'\u00a0%';
+});
+
+/* les cartes s'écartent, puis se rejoignent */
+const cartes=document.getElementById('cartes');
+document.getElementById('bouger-cartes').addEventListener('click',e=>{
+  const loin=cartes.classList.toggle('loin');
+  e.currentTarget.setAttribute('aria-pressed',loin);e.currentTarget.textContent=loin?'Réunir les cartes':'Écarter les cartes';
+});
+
+/* enlever un signe */
+const essai=document.querySelectorAll('#essai use'),boutons=[...document.querySelectorAll('.bascules button')];
+boutons.forEach((b,i)=>b.addEventListener('click',()=>{
+  const la=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',la);
+  essai[i].classList.toggle('p'+i,!la);
+  const n=boutons.filter(x=>x.getAttribute('aria-pressed')==='true').length;
+  document.getElementById('essai-dit').textContent=['Plus personne, plus rien.','Un signe reste. Il fait son métier, seul.','Deux signes restent. On devine à peine la place.','Il manque un signe. Le carré s’ouvre et s’en va.','Les quatre sont là. Le carré aussi.'][n];
+}));
+
+/* les mouvements : une courbe, trois durées */
+const $=id=>document.getElementById(id),LONG=900,COURT=200,PAS=90,POSE='cubic-bezier(.16,.84,.28,1)';
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),pause=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* l'entrée ; sans mouvement, les signes se posent l'un après l'autre */
+$('rejouer-arrivee').addEventListener('click',async()=>{
+  const logo=$('arrivee');
+  if(calme.matches){const s=[...logo.children];s.forEach(n=>n.style.visibility='hidden');for(const n of s){await pause(150);n.style.visibility=''}return}
+  logo.classList.remove('joue');logo.getBoundingClientRect();logo.classList.add('joue');
+});
+
+/* le carré grandit en gardant ses proportions, les bords et les signes le suivent */
+const courbe=t=>{let a=0,b=1;for(let i=0;i<22;i++){const m=(a+b)/2;3*m*(1-m)**2*.16+3*m*m*(1-m)*.28+m**3<t?a=m:b=m}return 3*a*(1-a)**2*.84+3*a*a*(1-a)+a**3};
+const RYTHME=Array.from({length:61},(_,i)=>courbe(i/60)),SENS={h:[0,-1],d:[1,0],b:[0,1],g:[-1,0]},COINS=[[-1,-1],[1,-1],[1,1],[-1,1]];
+function geometrie(ecran){
+  const s=ecran.parentElement.getBoundingClientRect(),r=ecran.querySelector('.emb').getBoundingClientRect(),k=r.width/240;
+  return{k,s,g:r.left+70*k-s.left,h:r.top+70*k-s.top,d:s.right-r.right+70*k,b:s.bottom-r.bottom+70*k};
+}
+const chemins=({k,g,h,d,b})=>[Math.min(g,h),Math.min(d,h),Math.min(d,b),Math.min(g,b)].map(v=>v+46*k);
+const portee=ecran=>{const m=geometrie(ecran);return Math.max(m.g,m.h,m.d,m.b,...chemins(m))};
+function ouverture(ecran){ /* où en est le carré, même en plein mouvement */
+  const a=ecran.mouvement;if(!a)return 0;
+  const i=(a.anims[0].effect.getComputedTiming().progress??1)*60,j=Math.min(59,Math.floor(i));
+  return a.pas[j]+(a.pas[j+1]-a.pas[j])*(i-j);
+}
+function bouger(ecran,vers){
+  const {k,s,g,h}=geometrie(ecran),demi=50*k,de=ouverture(ecran),rapport=(demi+vers)/(demi+de),large=100*k;
+  const pas=RYTHME.map(p=>(demi+de)*rapport**p-demi),textes=[...ecran.querySelectorAll('.dit>*')];
+  ecran.cotes??=textes.map(n=>{const t=n.getBoundingClientRect();return t.right-s.left<=g+1?SENS.g:t.left-s.left>=g+large-1?SENS.d:t.top-s.top>=h+large-1?SENS.b:SENS.h});
+  const suivent=[...ecran.querySelectorAll(':scope>i')].map(n=>[n,SENS[n.className]]);
+  ecran.querySelectorAll('.emb svg').forEach((n,i)=>suivent.push([n,COINS[i]]));
+  textes.forEach((n,i)=>suivent.push([n,ecran.cotes[i]]));
+  const avant=ecran.mouvement,anims=suivent.map(([n,[x,y]])=>n.animate({transform:pas.map(p=>`translate(${x*p}px,${y*p}px)`)},{duration:LONG,fill:'forwards'}));
+  avant?.anims.forEach(a=>a.cancel());ecran.mouvement={anims,pas};
+  return Promise.all(anims.map(a=>a.finished)).catch(()=>{});
+}
+const reposer=ecran=>{ecran.mouvement?.anims.forEach(a=>a.cancel());ecran.mouvement=ecran.cotes=null};
+
+/* le passage d'un écran à l'autre */
+const pile=[...document.querySelectorAll('#passage .ecran')];let passage=null;
+const empiler=()=>pile.forEach((e,i)=>{e.style.zIndex=pile.length-i;e.classList.toggle('actif',!i);e.inert=!!i});
+const finir=()=>{passage=null;reposer(pile[0]);pile.push(pile.shift());empiler()};
+empiler();
+$('ouvrir').addEventListener('click',()=>{
+  if(passage)finir();
+  const [a,b]=pile;$('passage-dit').textContent=b.querySelector('.titre').textContent;
+  if(calme.matches)return finir();
+  b.classList.add('actif');
+  const m=geometrie(b),d=chemins(m),sens=[...COINS];
+  if(b.classList.contains('pair')){sens[3]=SENS.g;d[3]=m.g+46*m.k}
+  b.querySelectorAll('.emb svg').forEach((n,i)=>n.animate({transform:[`translate(${sens[i][0]*d[i]}px,${sens[i][1]*d[i]}px)`,'none']},{duration:LONG,delay:PAS*(2+i),easing:POSE,fill:'backwards'}));
+  const moi=passage={};bouger(a,portee(a)).then(()=>{if(passage===moi)finir()});
+});
+addEventListener('resize',()=>passage?finir():reposer(pile[0]));
+
+/* le chargement : cent cases, vingt-cinq par signe */
+const boite=$('cases'),cases=[],charge=$('charge'),livre=$('livre'),ordre=[];
+for(let d=0;d<9;d++)for(let i=0;i<=d;i++)if(i<5&&d-i<5)ordre.push([i,d-i]);
+for(const [i,j] of ordre)for(const [x,y,sx,sy] of [[i,j,-1,-1],[9-j,i,1,-1],[9-i,9-j,1,1],[j,9-i,-1,1]]){
+  const n=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  for(const [a,v] of Object.entries({x:x*10,y:y*10,width:10,height:10}))n.setAttribute(a,v);
+  n.style.setProperty('--x',(sx<0?-x-1:10-x)*10+'px');n.style.setProperty('--y',(sy<0?-y-1:10-y)*10+'px');
+  boite.append(n);cases.push(n);
+}
+let valeur=0,tour=0;
+function placer(p){valeur=p=Math.round(p);cases.forEach((n,i)=>n.classList.toggle('la',i<p));$('nombre').textContent=p;$('jauge').setAttribute('aria-valuenow',p)}
+async function charger(){
+  const moi=++tour,suis=()=>moi===tour;
+  if(boite.style.visibility){
+    charge.style.visibility='';
+    if(!calme.matches){await bouger(charge,0);if(!suis())return}
+    reposer(charge);boite.style.visibility='';
+  }
+  placer(0);await pause(COURT*2);
+  for(const cible of [9,23,38,46,71,88,100]){ /* exemple : ici arrivent les vraies valeurs */
+    while(valeur<cible){if(!suis())return;placer(calme.matches?cible:valeur+1);await pause(calme.matches?LONG:24)}
+    await pause(COURT);if(!suis())return;
+  }
+  boite.style.visibility='hidden';
+  if(!calme.matches){await bouger(charge,portee(charge));if(!suis())return}
+  charge.style.visibility='hidden';
+}
+$('recharger').addEventListener('click',charger);
+new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){o.disconnect();charger()}},{threshold:.5}).observe($('chargement'));
+
+/* l'attente : à l'arrêt, chacun rentre d'où il est ; hors de l'écran, tout dort */
+const attente=$('attente'),attend=$('signe-attente');
+$('arreter').addEventListener('click',e=>{
+  const s=[...attend.children],de=s.map(n=>getComputedStyle(n).transform),fini=attend.classList.toggle('fini');
+  if(fini&&!calme.matches)s.forEach((n,i)=>n.animate({transform:[de[i],'none']},{duration:LONG,easing:POSE}));
+  $('attente-dit').textContent=fini?'Le total est juste':'Je calcule le total';
+  attend.setAttribute('aria-label',fini?'Attente terminée':'Attente en cours');
+  e.currentTarget.textContent=fini?'Reprendre l’attente':'Arrêter l’attente';
+});
+new IntersectionObserver(l=>attente.classList.toggle('dort',!l.at(-1).isIntersecting)).observe(attente);
+
+/* avant de livrer : douze cases, quatre signes, un carré */
+const quai=$('quai'),arrivants=quai.querySelectorAll('use'),compte=$('compte');
+const compter=()=>{
+  let total=0;
+  quai.querySelectorAll('[role=group]').forEach((g,i)=>{const n=g.querySelectorAll(':checked').length;total+=n;arrivants[i].style.setProperty('--r',3-n)});
+  quai.classList.toggle('plein',total===12);
+  compte.firstElementChild.textContent=total===12?'C’est livré':total;compte.lastElementChild.textContent=total===12?'':'sur 12';
+};
+quai.addEventListener('change',compter);compter();
+</script>
+</body>
+</html>

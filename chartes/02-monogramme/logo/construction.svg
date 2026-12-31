@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-210 -130 1500 1270" font-family="Segoe UI, sans-serif" font-size="19" fill="#0A1730" role="img" aria-labelledby="c-titre">
+<title id="c-titre">Construction du monogramme : module, axes, tangentes, épaisseurs</title>
+<defs>
+<pattern id="module" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#D3DAE8" stroke-width="1"/></pattern>
+</defs>
+<rect x="-210" y="-130" width="1500" height="1270" fill="#fff"/>
+<!-- grille : module de 28, 36 modules de haut -->
+<rect id="grille" x="0" y="0" width="805" height="1008" fill="url(#module)" stroke="#D3DAE8"/>
+<!-- le logo, tel que livré -->
+<g id="logo" fill="#0A1730" fill-opacity=".2" fill-rule="evenodd">
+<path d="M203 0H476V21C417.2 21 392 33.6 392 84V315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H392V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/>
+<path d="M392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/>
+<path d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55Z"/>
+<path d="M742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/>
+</g>
+<!-- parties cachées par la tresse -->
+<g id="cache" fill="none" stroke="#50628A" stroke-width="1.5" stroke-dasharray="7 6">
+<path d="M259 164.55C306.3 148.67 358.3 140 413 140L420 140.04M259 211.23C303.8 183.5 357.5 168 413 168L420 168.06"/>
+<path d="M287 734.93V870.91M392 771.63V887.91"/>
+</g>
+<!-- axes et lignes de hauteur -->
+<g id="axes" stroke="#50628A" stroke-width="1.2" fill="none">
+<path d="M-30 0H835M-30 140H770M-30 315H630M-30 486.5H630M-30 686H630M-30 861H790M-30 1008H835"/>
+<path d="M0 -30V1038M287 -30V1038M392 -30V1038M574 300V500M602 480V700M805 840V1038"/>
+</g>
+<!-- courbes du C : nœuds et tangentes réellement utilisés -->
+<g id="tangentes" stroke="#8A4B2B" stroke-width="1.6" fill="none">
+<path d="M742 217L658 171M532 140H179.66M0 297.08V700.84M185.75 861H615.65M742 750.12L770 630"/>
+<path d="M721 385L693 280M593 168H241.43M112 309.68V666.4M259.49 805H596.96M696 710.5L728 630"/>
+</g>
+<g id="noeuds" fill="#8A4B2B">
+<path d="M737 212h10v10h-10zM408 135h10v10h-10zM-5 492h10v10h-10zM422 856h10v10h-10zM765 625h10v10h-10zM716 380h10v10h-10zM408 163h10v10h-10zM107 485h10v10h-10zM450 800h10v10h-10zM723 625h10v10h-10z"/>
+<g fill="#fff" stroke="#8A4B2B" stroke-width="1.6"><circle cx="658" cy="171" r="4.5"/><circle cx="532" cy="140" r="4.5"/><circle cx="179.66" cy="140" r="4.5"/><circle cx="0" cy="297.08" r="4.5"/><circle cx="0" cy="700.84" r="4.5"/><circle cx="185.75" cy="861" r="4.5"/><circle cx="615.65" cy="861" r="4.5"/><circle cx="742" cy="750.12" r="4.5"/><circle cx="693" cy="280" r="4.5"/><circle cx="593" cy="168" r="4.5"/><circle cx="241.43" cy="168" r="4.5"/><circle cx="112" cy="309.68" r="4.5"/><circle cx="112" cy="666.4" r="4.5"/><circle cx="259.49" cy="805" r="4.5"/><circle cx="596.96" cy="805" r="4.5"/><circle cx="696" cy="710.5" r="4.5"/></g>
+</g>
+<!-- calibres : ronds posés pour mesurer, pas pour dessiner -->
+<g id="calibres" fill="#C9875F" fill-opacity=".35" stroke="#8A4B2B" stroke-width="1.6">
+<circle cx="56" cy="493.5" r="56"/><circle cx="441" cy="833" r="28"/>
+<circle cx="273" cy="188" r="14"/><circle cx="406" cy="154" r="14"/><circle cx="323.9" cy="767.5" r="14"/><circle cx="319.8" cy="864.3" r="14"/>
+</g>
+<g id="cotes-hauteur" text-anchor="end">
+<text x="-42" y="6">0</text><text x="-42" y="146">C, haut : 140</text><text x="-42" y="321">B, haut : 315</text><text x="-42" y="493">B, taille : 476 à 497</text><text x="-42" y="692">B, bas : 686</text><text x="-42" y="867">C, bas : 861</text><text x="-42" y="1014">1008</text>
+</g>
+<g id="cotes-largeur" text-anchor="middle"><text x="0" y="-44">0</text><text x="287" y="-44">287</text><text x="392" y="-44">392</text><text x="574" y="290">574</text><text x="630" y="470">602</text><text x="805" y="1066">805</text></g>
+<g id="legende" transform="translate(880 20)">
+<text font-size="30" font-weight="600">Construction</text>
+<text y="52" font-size="19"><tspan x="0">Module : 28. Hauteur : 36 modules.</tspan><tspan x="0" dy="28">Les cotes sont des multiples de 7,</tspan><tspan x="0" dy="28">un quart de module.</tspan></text>
+<text y="176" font-weight="600">Épaisseurs</text>
+<text y="206"><tspan x="0">Dos du C : 112, soit 4 modules</tspan><tspan x="0" dy="28">Fût du L : 105</tspan><tspan x="0" dy="28">Pleins du B : 63 et 70</tspan><tspan x="0" dy="28">Bas du C : 56, la moitié du dos</tspan><tspan x="0" dy="28">Bout du C : 42</tspan><tspan x="0" dy="28">Haut du C : 28</tspan><tspan x="0" dy="28">Empattements, déliés du B : 21</tspan></text>
+<text y="432" font-weight="600">Blancs</text>
+<text y="462"><tspan x="0">Aux quatre croisements : 28</tspan><tspan x="0" dy="28">Du B au C, au plus près : 112</tspan><tspan x="0" dy="28">Du C au bout du pied : 140</tspan></text>
+<g transform="translate(0 580)">
+<path d="M0 0H34" stroke="#50628A" stroke-width="1.6"/><text x="48" y="6">Axes et lignes de hauteur</text>
+<path d="M0 36H34" stroke="#50628A" stroke-width="1.6" stroke-dasharray="7 6"/><text x="48" y="42">Partie cachée par la tresse</text>
+<path d="M0 72H34" stroke="#8A4B2B" stroke-width="1.6"/><rect x="-5" y="67" width="10" height="10" fill="#8A4B2B"/><circle cx="34" cy="72" r="4.5" fill="#fff" stroke="#8A4B2B" stroke-width="1.6"/><text x="48" y="78">Points et tangentes du C</text>
+<circle cx="17" cy="110" r="14" fill="#C9875F" fill-opacity=".35" stroke="#8A4B2B" stroke-width="1.6"/><text x="48" y="116">Calibre : 28, 56 ou 112</text>
+</g>
+<text y="760"><tspan x="0">Aucun cercle n’a servi à dessiner le C :</tspan><tspan x="0" dy="28">ses courbes sont réglées par leurs</tspan><tspan x="0" dy="28">tangentes. Les ronds ne font que</tspan><tspan x="0" dy="28">mesurer les épaisseurs et les blancs.</tspan></text>
+</g>
+</svg>

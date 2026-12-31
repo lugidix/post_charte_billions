@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -130 1720 1290" font-family="Arial, sans-serif" font-size="22" fill="#111">
+<title>Construction de la variante ronde : un cercle, un œil ovale décalé, un seul vide</title>
+<rect x="-250" y="-130" width="1720" height="1290" fill="#fff"/>
+<g fill="#C4C4C4">
+<path d="M968.7 326A500 500 0 1 0 968.7 674H869.4A382 402 0 1 1 869.4 326Z"/>
+<g id="z1"><path id="petit-zero" d="M304.5 237C304.5 196.7 329.4 172 370 172S435.5 196.7 435.5 237S410.6 302 370 302S304.5 277.3 304.5 237ZM346.4 237C346.4 263.6 355.4 279.9 370 279.9S393.6 263.6 393.6 237S384.6 194.1 370 194.1S346.4 210.4 346.4 237Z"/><use href="#petit-zero" x="155"/><use href="#petit-zero" x="310"/></g><use href="#z1" y="526"/>
+<g id="z2"><path id="grand-zero" d="M181.5 407C181.5 356.8 222 326 288 326S394.5 356.8 394.5 407S354 488 288 488S181.5 457.2 181.5 407ZM246.5 407C246.5 441.7 262.2 462.9 288 462.9S329.5 441.7 329.5 407S313.8 351.1 288 351.1S246.5 372.3 246.5 407Z"/><use href="#grand-zero" x="237"/><use href="#grand-zero" x="474"/></g><use href="#z2" y="186"/>
+</g>
+<g id="traces" fill="none" stroke="#111" stroke-width="2">
+<circle cx="500" cy="500" r="500"/><ellipse cx="525" cy="500" rx="382" ry="402"/>
+<ellipse cx="525" cy="500" rx="358" ry="378" stroke-dasharray="9 7"/>
+<path d="M-20 500H1040M500 -20V1020M525 80V920" stroke-width="1.4" stroke-dasharray="3 7"/>
+<path d="M150 326H1100M150 674H1100M150 172H900M150 302H900M150 488H900M150 512H900M150 698H900M150 828H900" stroke-width="1.2"/>
+</g>
+<g id="noeuds" fill="#fff" stroke="#111" stroke-width="2.4">
+<circle cx="968.7" cy="326" r="7"/><circle cx="968.7" cy="674" r="7"/><circle cx="869.4" cy="326" r="7"/><circle cx="869.4" cy="674" r="7"/>
+<circle cx="181.5" cy="407" r="5"/><circle cx="288" cy="326" r="5"/><circle cx="394.5" cy="407" r="5"/><circle cx="288" cy="488" r="5"/><circle cx="246.5" cy="407" r="5"/><circle cx="329.5" cy="407" r="5"/><circle cx="288" cy="351.1" r="5"/><circle cx="288" cy="462.9" r="5"/>
+<circle cx="500" cy="500" r="5" fill="#111"/><circle cx="525" cy="500" r="5" fill="#111"/>
+</g>
+<g id="cotes" fill="none" stroke="#111" stroke-width="1.6">
+<path d="M0 -50H1000M0 -62V-38M1000 -62V-38M0 1050H143M0 1038V1062M143 1038V1062M1070 326V674M1058 326H1082M1058 674H1082"/>
+<path d="M906 302H926V326H906M906 488H926V512H906M906 674H926V698H906"/>
+<path d="M906 172H940M906 302H940M932 172V302" stroke-dasharray="3 3"/>
+</g>
+<g id="legendes">
+<text x="500" y="-64" text-anchor="middle">Diamètre 1000. Sur l’insigne : 18 mm</text>
+<text x="0" y="1092">Plein à gauche : 143, soit 0,286 R</text>
+<text x="1100" y="60">En haut et en bas : 98, soit 0,196 R</text><text x="1100" y="90">Aux lèvres : 99</text>
+<text x="1100" y="180">Petit zéro : 131 × 130</text><text x="1100" y="210">Plein 42, délié 22</text>
+<text x="1100" y="250">Grand zéro : 213 × 162</text><text x="1100" y="280">Plein 65, délié 25</text>
+<text x="1100" y="490">Ouverture : 348, soit 40,7°.</text><text x="1100" y="520">Ses lèvres suivent le haut et le bas</text><text x="1100" y="550">des deux grandes lignes.</text>
+<text x="1100" y="640">Un seul vide : 24, soit 0,048 R.</text><text x="1100" y="670">Entre deux zéros, entre deux lignes,</text><text x="1100" y="700">et du zéro au cadre (ovale en tirets).</text>
+<text x="1100" y="790">Œil du C : ovale de 764 × 804,</text><text x="1100" y="820">décalé de 25 vers la droite.</text>
+<text x="1100" y="910">Quatre lignes de trois zéros.</text><text x="1100" y="940">Douze zéros : un billion.</text><text x="1100" y="970">Le C vaut cent.</text>
+</g>
+</svg>

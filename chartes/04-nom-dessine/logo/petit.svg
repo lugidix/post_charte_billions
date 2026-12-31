@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 30 32" fill="currentColor" role="img" aria-labelledby="titre-petit">
+  <title id="titre-petit">Les cents billions</title>
+  <g id="signe-b">
+    <path id="signe-l" d="M8 32V0L0 3.1V4.3C1.6 4.5 2 5.1 2 6.7V28.5C2 30 1.5 30.5 0 30.7V32Z"/>
+    <path id="signe-c-retourne" d="M7.5 17.4C9.7 14.4 12.5 12 16.4 12C21.9 12 26.4 16.5 26.4 22C26.4 27.5 21.9 32 16.4 32C12.2 32 8.8 29.8 8.8 27.2C8.8 25.8 9.9 24.7 11.3 24.7C12.7 24.7 13.8 25.8 13.8 27.2C13.8 28.4 14.6 29 16 29C19.4 29 21 26.4 21 22.2C21 18.2 18.7 15.8 15.2 15.8C12.8 15.8 9.6 18.7 7.5 20Z"/>
+  </g>
+</svg>
