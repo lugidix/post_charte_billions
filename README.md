@@ -29,12 +29,12 @@ De gauche à droite, ligne par ligne :
 
 | Besoin | Où aller |
 | --- | --- |
-| Un style complet avec un logo | Chartes 02 à 06 |
-| Un style avec devis Word, présentation, carte et thème Power BI prêts | Chartes 07 à 10, dossier `kit` |
-| Un style avec plusieurs jeux de couleurs au choix | Chartes 11 à 16 |
-| Une palette seule | Dossier `22-palettes-et-idees` de la branche `chartes` |
+| Un style complet avec un logo | Chartes 01 à 05 |
+| Un style avec devis Word, présentation, carte et thème Power BI prêts | Chartes 06 à 09, dossier `kit` |
+| Un style avec plusieurs jeux de couleurs au choix | Chartes 10 à 15 |
+| Une palette seule | Dossier `palettes-et-idees` de la branche `chartes` |
 | Un symbole de départ | Branche `logos-sans-charte` |
-| Un système de badges ou de niveaux | `7-insignes-ronds/r10-badges-de-rang`, branche `logos-sans-charte` |
+| Un système de badges ou de niveaux | `7-insignes-ronds/67-badges-de-rang`, branche `logos-sans-charte` |
 
 ## Réutiliser pour un autre projet
 
@@ -42,7 +42,7 @@ De gauche à droite, ligne par ligne :
 2. Copier le dossier dans le nouveau projet.
 3. Remplacer le nom « Les cents billions », les textes et les prix d'exemple.
 4. Dessiner ou adapter le logo pour le client, puis chercher s'il ressemble à une marque connue. Aucune recherche officielle de marque n'a été faite.
-5. Garder les fichiers de licence des polices, et les noms des photographes pour la charte 10.
+5. Garder les fichiers de licence des polices, et les noms des photographes pour la charte 09.
 
 « Le fil », l'identité choisie par l'agence, n'est pas dans ce répertoire.
 
