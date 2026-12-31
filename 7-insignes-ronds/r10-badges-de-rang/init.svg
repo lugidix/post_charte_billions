@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Init">
+  <!-- Init, 64 px et plus. « signe » contient le motif d'essai : y coller les tracés du logo choisi (1000 × 1000), sans toucher à l'échelle. -->
+  <path id="bord" fill="#4F555C" d="M0 500a500 500 0 1 1 1000 0a500 500 0 1 1 -1000 0Z"/>
+  <path id="champ" fill="#767C83" d="M20 500a480 480 0 1 1 960 0a480 480 0 1 1 -960 0Z"/>
+  <g id="signe" fill="#B8BEC4" fill-rule="evenodd" transform="translate(130 130) scale(.74)">
+    <path d="M196 500A304 304 0 1 1 804 500A304 304 0 1 1 196 500ZM212 500A288 288 0 1 0 788 500A288 288 0 1 0 212 500Z"/>
+    <path d="M478 20L522 20L506 268L494 268Z"/>
+    <path d="M926.7 721L904.7 759.1L695.9 621.2L701.9 610.8Z"/>
+    <path d="M95.3 759.1L73.3 721L298.1 610.8L304.1 621.2Z"/>
+  </g>
+</svg>

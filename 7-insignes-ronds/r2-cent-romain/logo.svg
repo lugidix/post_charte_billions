@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" fill="currentColor" role="img" aria-labelledby="titre-sceau">
+<title id="titre-sceau">Les cents billions</title>
+<path id="plaque" d="M0 0H600V80H80V120H600V160H80V200H600V240H80V280H600V320H80V360H600V434C531.6 410.8 467.8 394 372 394C207.4 394 74 513.1 74 660S207.4 926 372 926C467.8 926 531.6 909.2 600 886V1000H0Z"/>
+<path id="ilot" d="M600 554V766C537.6 837.8 479.4 886 392 886C305.8 886 236 784.8 236 660S305.8 434 392 434C479.4 434 537.6 482.2 600 554Z"/>
+</svg>

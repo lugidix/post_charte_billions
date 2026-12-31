@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-330 -150 1420 1290" font-family="Arial, sans-serif" font-size="22" fill="#111">
+<title>Construction du sceau : grille de 15 sur 25 unités</title>
+<defs>
+<pattern id="u" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9a9a9a" stroke-width="1"/></pattern>
+<pattern id="t" width="120" height="200" patternUnits="userSpaceOnUse"><path d="M120 0H0V200" fill="none" stroke="#555" stroke-width="1.6"/></pattern>
+</defs>
+<rect x="-330" y="-150" width="1420" height="1290" fill="#fff"/>
+<g fill="#C4C4C4">
+<path d="M0 0H600V80H80V120H600V160H80V200H600V240H80V280H600V320H80V360H600V434C531.6 410.8 467.8 394 372 394C207.4 394 74 513.1 74 660S207.4 926 372 926C467.8 926 531.6 909.2 600 886V1000H0Z"/>
+<path d="M600 554V766C537.6 837.8 479.4 886 392 886C305.8 886 236 784.8 236 660S305.8 434 392 434C479.4 434 537.6 482.2 600 554Z"/>
+</g>
+<rect width="600" height="1000" fill="url(#u)"/><rect width="600" height="1000" fill="url(#t)"/><rect width="600" height="1000" fill="none" stroke="#111" stroke-width="2.4"/>
+<g fill="none" stroke="#111" stroke-width="2">
+<path d="M0 0H600V80H80V120H600V160H80V200H600V240H80V280H600V320H80V360H600V434C531.6 410.8 467.8 394 372 394C207.4 394 74 513.1 74 660S207.4 926 372 926C467.8 926 531.6 909.2 600 886V1000H0Z"/>
+<path d="M600 554V766C537.6 837.8 479.4 886 392 886C305.8 886 236 784.8 236 660S305.8 434 392 434C479.4 434 537.6 482.2 600 554Z"/>
+<path d="M80 400H600V920H80Z" stroke-dasharray="9 7" stroke-width="2.4"/>
+<path d="M-20 660H620" stroke-dasharray="3 7"/>
+</g>
+<g id="noeuds" fill="#fff" stroke="#111" stroke-width="2.4">
+<circle cx="372" cy="394" r="7"/><circle cx="74" cy="660" r="7"/><circle cx="372" cy="926" r="7"/><circle cx="600" cy="434" r="7"/><circle cx="600" cy="886" r="7"/>
+<circle cx="392" cy="434" r="7"/><circle cx="236" cy="660" r="7"/><circle cx="392" cy="886" r="7"/><circle cx="600" cy="554" r="7"/><circle cx="600" cy="766" r="7"/>
+</g>
+<g id="cotes" fill="none" stroke="#111" stroke-width="1.6">
+<path d="M0 -40H600M0 -52V-28M600 -52V-28M-50 0V1000M-62 0H-38M-62 1000H-38"/>
+<path d="M0 1040H80M0 1028V1052M80 1028V1052M74 640H236M74 628V652M236 628V652"/>
+<path d="M630 80H650V120H630M630 120H650V160H630M630 434H650V554H630M630 400H790V920H630"/>
+</g>
+<g id="legendes">
+<text x="300" y="-62" text-anchor="middle">15 unités : autant que de chiffres dans 100 000 000 000 000</text>
+<text x="-70" y="500" text-anchor="end">25 unités</text>
+<text x="40" y="1080" text-anchor="middle">2</text>
+<text x="155" y="620" text-anchor="middle">4</text>
+<text x="664" y="107">trait : 1</text><text x="664" y="147">vide : 1</text>
+<text x="664" y="187">Quatre traits, quatre métiers.</text><text x="664" y="217">Chacun multiplie par mille.</text>
+<text x="664" y="502">bout : 3</text>
+<text x="806" y="640">C inscrit dans</text><text x="806" y="668">un carré de 13 sur 13.</text>
+<text x="806" y="712">Il dépasse de 0,15 unité</text><text x="806" y="740">à gauche, en haut</text><text x="806" y="768">et en bas, comme tout rond.</text>
+<text x="806" y="812">Délié : 1, comme les traits.</text>
+<text x="0" y="1120">Unité = 40. Points ronds : les seuls points de courbe, tous aux extrêmes ou au bord droit.</text>
+</g>
+</svg>

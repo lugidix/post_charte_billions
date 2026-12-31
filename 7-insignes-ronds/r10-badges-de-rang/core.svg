@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Core">
+  <!-- Core, 64 px et plus. Le signe est écrit une seule fois : il sort noir hors du cœur, clair dedans. Y coller les tracés du logo choisi.
+       Rayon du cœur, à changer aux deux « clipPath » et à « coeur » : 300 pour le motif d'essai, 260 La fibule, 315 L'axe, 282.5 Le signe. -->
+  <defs>
+    <g id="signe" fill-rule="evenodd" transform="translate(90 90) scale(.82)">
+      <path d="M196 500A304 304 0 1 1 804 500A304 304 0 1 1 196 500ZM212 500A288 288 0 1 0 788 500A288 288 0 1 0 212 500Z"/>
+      <path d="M478 20L522 20L506 268L494 268Z"/>
+      <path d="M926.7 721L904.7 759.1L695.9 621.2L701.9 610.8Z"/>
+      <path d="M95.3 759.1L73.3 721L298.1 610.8L304.1 621.2Z"/>
+    </g>
+    <clipPath id="dedans"><path d="M200 500a300 300 0 1 0 600 0a300 300 0 1 0 -600 0Z"/></clipPath>
+    <clipPath id="dehors"><path clip-rule="evenodd" d="M0 0H1000V1000H0ZM200 500a300 300 0 1 0 600 0a300 300 0 1 0 -600 0Z"/></clipPath>
+  </defs>
+  <path id="bord" fill="#8E8470" d="M0 500a500 500 0 1 1 1000 0a500 500 0 1 1 -1000 0Z"/>
+  <path id="champ" fill="#E9E0CD" d="M20 500a480 480 0 1 1 960 0a480 480 0 1 1 -960 0Z"/>
+  <path id="coeur" fill="#0B0B0D" d="M200 500a300 300 0 1 0 600 0a300 300 0 1 0 -600 0Z"/>
+  <g clip-path="url(#dehors)"><use href="#signe" fill="#0B0B0D"/></g>
+  <g clip-path="url(#dedans)"><use href="#signe" fill="#E9E0CD"/></g>
+</svg>
