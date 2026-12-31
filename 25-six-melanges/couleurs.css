@@ -1,0 +1,54 @@
+/* Argile & Ivoire */
+.jeu-argile-ivoire {
+  --ivoire: #F0EDE4;
+  --argile: #D97757;
+  --kraft: #D4A27F;
+  --olive: #7D8B5F;
+  --ciel-p-le: #B9C9D9;
+  --encre: #1F1E1B;
+}
+/* Surimpression */
+.jeu-surimpression {
+  --papier: #F6F1E7;
+  --rose-fluo: #FF48B0;
+  --bleu: #0078BF;
+  --jaune: #FFE800;
+  --violet-1-2: #5A2E8C;
+  --noir: #16151A;
+}
+/* Aube chromatique */
+.jeu-aube-chromatique {
+  --coquille: #FBEFE6;
+  --peche: #FFB38A;
+  --lilas: #C9A7FF;
+  --menthe: #7FD6C8;
+  --rose: #FF8FB1;
+  --prune: #2A1E3A;
+}
+/* Phosphore */
+.jeu-phosphore {
+  --nuit: #0B0A16;
+  --phosphore: #C6FF3D;
+  --ultraviolet: #6E4BFF;
+  --magenta: #FF3DCB;
+  --brume: #9A96C2;
+  --lait: #EDEBFF;
+}
+/* Pigments */
+.jeu-pigments {
+  --velin: #F2EDE1;
+  --indigo: #2F4B7C;
+  --ocre: #C8963E;
+  --garance: #A33B3B;
+  --sauge: #9DAA8C;
+  --sepia: #1E1C18;
+}
+/* Géométrie primaire */
+.jeu-geometrie-primaire {
+  --creme: #EFE9DD;
+  --bleu: #1F4FD8;
+  --jaune: #F2C230;
+  --rouge: #E8442E;
+  --vert-b-j: #2E7D4F;
+  --noir: #111111;
+}

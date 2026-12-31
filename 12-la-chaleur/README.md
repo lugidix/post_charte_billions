@@ -26,6 +26,6 @@ Schibsted Grotesk. Polices libres, usage commercial permis.
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://claude.ai/artifact/GgDmgxzRTQX1isna6t6HoS
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/12-la-chaleur/page/
 
 Cette charte n'a pas de logo : la place est réservée. En choisir un sur la branche `logos-sans-charte`.

@@ -1,8 +1,10 @@
 # Les chartes
 
-21 chartes, une par dossier. Chaque dossier contient toujours un `README.md`, un `apercu.jpg`, `couleurs.svg` et `couleurs.css`.
+24 chartes, une par dossier (le numéro 22 est réservé aux palettes). Chaque dossier contient toujours un `README.md`, un `apercu.jpg`, `couleurs.svg` et `couleurs.css`.
 
 Accueil du dépôt : [branche main](../../tree/main) · Logos seuls : [branche logos-sans-charte](../../tree/logos-sans-charte)
+
+Toutes les pages en ligne : https://lugidix.github.io/post_charte_billions/
 
 ## Toutes les chartes en images
 
@@ -14,9 +16,10 @@ Accueil du dépôt : [branche main](../../tree/main) · Logos seuls : [branche l
 <tr><td width="33%" valign="top"><a href="13-la-rature"><img src="13-la-rature/apercu.jpg" width="100%"></a><br><b><a href="13-la-rature">13. La rature</a></b><br>Le mot faux est barré, le mot juste est écrit au-dessus.</td><td width="33%" valign="top"><a href="14-le-quartier"><img src="14-le-quartier/apercu.jpg" width="100%"></a><br><b><a href="14-le-quartier">14. Le quartier</a></b><br>Une ville en 3D isométrique, un bâtiment par service : « Tout se construit ici.</td><td width="33%" valign="top"><a href="15-la-tenue"><img src="15-la-tenue/apercu.jpg" width="100%"></a><br><b><a href="15-la-tenue">15. La tenue</a></b><br>Le pli devient le revers d&#x27;une veste, avec une doublure de couleur : « Dit, tenu.</td></tr>
 <tr><td width="33%" valign="top"><a href="16-cest-plie"><img src="16-cest-plie/apercu.jpg" width="100%"></a><br><b><a href="16-cest-plie">16. C&#x27;est plié</a></b><br>Une feuille de papier à deux faces : le problème est à plat, la réponse est pliée.</td><td width="33%" valign="top"><a href="17-cent-tiges"><img src="17-cent-tiges/apercu.jpg" width="100%"></a><br><b><a href="17-cent-tiges">17. Cent tiges</a></b><br>Cent tiges d&#x27;acier en 3D qui se lèvent pour former chaque service.</td><td width="33%" valign="top"><a href="18-le-tissu"><img src="18-le-tissu/apercu.jpg" width="100%"></a><br><b><a href="18-le-tissu">18. Le tissu</a></b><br>Cent fils blancs sur du noir.</td></tr>
 <tr><td width="33%" valign="top"><a href="19-la-gravure"><img src="19-la-gravure/apercu.jpg" width="100%"></a><br><b><a href="19-la-gravure">19. La gravure</a></b><br>Des objets informatiques gravés comme des monuments, dans le style d&#x27;un billet de banque.</td><td width="33%" valign="top"><a href="20-les-lettres-entrelacees"><img src="20-les-lettres-entrelacees/apercu.jpg" width="100%"></a><br><b><a href="20-les-lettres-entrelacees">20. Les lettres entrelacées</a></b><br>Des lettres qui passent dessus, puis dessous.</td><td width="33%" valign="top"><a href="21-quinze-cases"><img src="21-quinze-cases/apercu.jpg" width="100%"></a><br><b><a href="21-quinze-cases">21. Quinze cases</a></b><br>Une grille de 15 cases : 1 et 14 zéros, soit cent billions.</td></tr>
+<tr><td width="33%" valign="top"><a href="23-billions-code"><img src="23-billions-code/apercu.jpg" width="100%"></a><br><b><a href="23-billions-code">23. Billions Code</a></b><br>Le nom sur deux lignes de même largeur. Charte de l’application.</td><td width="33%" valign="top"><a href="24-ferrum"><img src="24-ferrum/apercu.jpg" width="100%"></a><br><b><a href="24-ferrum">24. Ferrum</a></b><br>Une barre chargée comme logo, une seule couleur vive sur le noir.</td><td width="33%" valign="top"><a href="25-six-melanges"><img src="25-six-melanges/apercu.jpg" width="100%"></a><br><b><a href="25-six-melanges">25. Six mélanges de couleurs</a></b><br>Six petites chartes autour des couleurs qui se mélangent.</td></tr>
 </table>
 
-Et aussi : [douze palettes et quatre idées de départ](22-palettes-et-idees)
+Et aussi : [palettes et idées de départ](22-palettes-et-idees)
 
 ## Ce que contient chaque charte
 
@@ -38,11 +41,14 @@ Et aussi : [douze palettes et quatre idées de départ](22-palettes-et-idees)
 | [14. Le quartier](14-le-quartier) | non | [polices](14-le-quartier/polices) | [image](14-le-quartier/supports/de.png) | [image](14-le-quartier/supports/ca1.png) | non | non | [page](14-le-quartier/page) |
 | [15. La tenue](15-la-tenue) | non | [polices](15-la-tenue/polices) | [image](15-la-tenue/supports/de.png) | [image](15-la-tenue/supports/ca1.png) | non | non | [page](15-la-tenue/page) |
 | [16. C'est plié](16-cest-plie) | non | [polices](16-cest-plie/polices) | non | [image](16-cest-plie/supports/ca1.png) | non | non | [page](16-cest-plie/page) |
-| [17. Cent tiges](17-cent-tiges) | non | [polices](17-cent-tiges/polices) | [image](17-cent-tiges/supports/devis.png) | [image](17-cent-tiges/supports/carte1.png) | [image](17-cent-tiges/supports/slide.png) | non | [en ligne](https://claude.ai/artifact/BnaHo4tAa8ZAYEVFPPPSrh) |
-| [18. Le tissu](18-le-tissu) | non | [polices](18-le-tissu/polices) | non | non | non | non | [en ligne](https://claude.ai/artifact/KGjxdp8iJ8rKwxzsWE8oTv) |
-| [19. La gravure](19-la-gravure) | non | [polices](19-la-gravure/polices) | non | non | non | non | [en ligne](https://claude.ai/artifact/KGjxdp8iJ8rKwxzsWE8oTv) |
-| [20. Les lettres entrelacées](20-les-lettres-entrelacees) | non | [polices](20-les-lettres-entrelacees/polices) | non | non | non | non | [en ligne](https://claude.ai/artifact/KGjxdp8iJ8rKwxzsWE8oTv) |
-| [21. Quinze cases](21-quinze-cases) | non | [polices](21-quinze-cases/polices) | [image](21-quinze-cases/papier/devis.svg) | [fichier](21-quinze-cases/papier/carte-recto.svg) | non | non | [en ligne](https://claude.ai/artifact/QaeDQvvYGz5QU2cxBVwJd1) |
+| [17. Cent tiges](17-cent-tiges) | non | [polices](17-cent-tiges/polices) | [image](17-cent-tiges/supports/devis.png) | [image](17-cent-tiges/supports/carte1.png) | [image](17-cent-tiges/supports/slide.png) | non | [page](17-cent-tiges/page) |
+| [18. Le tissu](18-le-tissu) | non | [polices](18-le-tissu/polices) | non | non | non | non | [page](18-le-tissu/page) |
+| [19. La gravure](19-la-gravure) | non | [polices](19-la-gravure/polices) | non | non | non | non | [page](18-le-tissu/page) |
+| [20. Les lettres entrelacées](20-les-lettres-entrelacees) | non | [polices](20-les-lettres-entrelacees/polices) | non | non | non | non | [page](18-le-tissu/page) |
+| [21. Quinze cases](21-quinze-cases) | non | [polices](21-quinze-cases/polices) | [image](21-quinze-cases/papier/devis.svg) | [fichier](21-quinze-cases/papier/carte-recto.svg) | non | non | [page](21-quinze-cases/page) |
+| [23. Billions Code](23-billions-code) | [logo](23-billions-code/logo) | [polices](23-billions-code/polices) | non | non | non | non | [page](23-billions-code/page) |
+| [24. Ferrum](24-ferrum) | [logo](24-ferrum/logo) | Google Fonts | non | non | non | non | [page](24-ferrum/page) |
+| [25. Six mélanges de couleurs](25-six-melanges) | non | Google Fonts | non | non | non | non | [page](25-six-melanges/page) |
 
 « fichier » : modifiable ou prêt à imprimer. « image » : un exemple à regarder, à refaire.
 

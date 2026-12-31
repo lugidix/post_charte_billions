@@ -28,4 +28,4 @@ Familjen Grotesk (titres), Afacad Flux (texte). Polices libres, usage commercial
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://lugidix.github.io/les-cents-billions/6-reunir/
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/06-reunir/page/

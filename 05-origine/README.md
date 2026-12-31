@@ -27,7 +27,7 @@ STIX Two Text (titres, nombres), Libre Franklin (texte). Polices libres, usage c
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://lugidix.github.io/les-cents-billions/5-origine/
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/05-origine/page/
 
 > Attention : proche de l'emblème d'une œuvre existante. Ne pas la vendre à un client telle quelle.
 

@@ -26,6 +26,6 @@ Red Hat Display (titres), Red Hat Text (texte). Polices libres, usage commercial
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://claude.ai/artifact/KJ5XfP4mH7959etLP5hHFM
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/14-le-quartier/page/
 
 Cette charte n'a pas de logo : la place est réservée. En choisir un sur la branche `logos-sans-charte`.

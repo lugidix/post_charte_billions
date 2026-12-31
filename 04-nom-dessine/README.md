@@ -27,4 +27,4 @@ Young Serif (titres), EB Garamond (texte). Polices libres, usage commercial perm
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://lugidix.github.io/les-cents-billions/3-nom-dessine/
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/04-nom-dessine/page/

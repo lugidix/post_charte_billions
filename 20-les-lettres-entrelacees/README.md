@@ -24,7 +24,7 @@ Abril Fatface. Polices libres, usage commercial permis.
 | [sources](sources) | le code qui a fabriqué les images |
 | [supports](supports) | des exemples : cartes, devis, publications, site |
 
-La page de présentation est en ligne seulement : https://claude.ai/artifact/KGjxdp8iJ8rKwxzsWE8oTv
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/18-le-tissu/page/
 
 C'est une direction de style (affiche, publication, site), moins complète que les autres chartes.
 

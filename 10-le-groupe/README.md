@@ -25,7 +25,7 @@ Jost. Polices libres, usage commercial permis.
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://claude.ai/artifact/CVCr1GS1WnXUrz38R7otJE
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/10-le-groupe/page/
 
 Cette charte n'a pas de logo : la place est réservée. En choisir un sur la branche `logos-sans-charte`.
 

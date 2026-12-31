@@ -20,12 +20,13 @@ Archivo. Polices libres, usage commercial permis.
 
 | Dossier | Contenu |
 | --- | --- |
+| [page](page) | la page de présentation |
 | [animation](animation) | l'animation d'ouverture |
 | [formats](formats) | affiches et publications |
 | [motifs](motifs) | les motifs de fond |
 | [papier](papier) | carte de visite et devis |
 | [polices](polices) | les polices à installer, avec leur licence |
 
-La page de présentation est en ligne seulement : https://claude.ai/artifact/QaeDQvvYGz5QU2cxBVwJd1
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/21-quinze-cases/page/
 
 Cette charte n'a pas de logo : la place est réservée. En choisir un sur la branche `logos-sans-charte`.

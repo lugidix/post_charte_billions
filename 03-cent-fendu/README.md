@@ -27,4 +27,4 @@ Geologica. Polices libres, usage commercial permis.
 
 Pour lire la charte : télécharger le dépôt, puis ouvrir `page/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
-Page en ligne : https://lugidix.github.io/les-cents-billions/2-cent-fendu/
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/03-cent-fendu/page/

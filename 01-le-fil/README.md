@@ -32,3 +32,5 @@ Josefin Sans (titres), Azeret Mono (texte). Polices libres, usage commercial per
 Pour lire la charte : télécharger le dépôt, puis ouvrir `charte/index.html` dans un navigateur. Il faut Internet pour charger certaines polices.
 
 > Réservée à l'agence : ne pas la donner à un client. On peut reprendre les modèles, les animations et la façon de ranger les fichiers.
+
+Page en ligne : https://lugidix.github.io/post_charte_billions/chartes/01-le-fil/charte/
