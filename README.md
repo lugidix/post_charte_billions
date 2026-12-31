@@ -1,6 +1,6 @@
 # Les logos sans charte
 
-67 logos ou séries, rangés en 7 familles. Aucun n'a été retenu pour l'agence : ils peuvent servir de base à un autre projet.
+70 logos ou séries, rangés en 8 familles. Aucun n'a été retenu pour l'agence : ils peuvent servir de base à un autre projet.
 
 Accueil du dépôt : [branche main](../../tree/main) · Chartes complètes : [branche chartes](../../tree/chartes)
 
@@ -70,6 +70,14 @@ Recherches faites autour de la charte 05. Plusieurs sont proches de l'emblème d
 <tr><td width="25%" valign="top"><a href="7-insignes-ronds/r1-cinq-tours"><img src="7-insignes-ronds/r1-cinq-tours/apercu.png" width="100%"></a><br><b>r1</b> Cinq tours</td><td width="25%" valign="top"><a href="7-insignes-ronds/r2-cent-romain"><img src="7-insignes-ronds/r2-cent-romain/apercu.png" width="100%"></a><br><b>r2</b> Cent romain sur plaque</td><td width="25%" valign="top"><a href="7-insignes-ronds/r3-rond-douze-zeros"><img src="7-insignes-ronds/r3-rond-douze-zeros/apercu.png" width="100%"></a><br><b>r3</b> Rond aux douze zéros</td><td width="25%" valign="top"><a href="7-insignes-ronds/r4-trois-anneaux"><img src="7-insignes-ronds/r4-trois-anneaux/apercu.png" width="100%"></a><br><b>r4</b> Trois anneaux L, C, B</td></tr>
 <tr><td width="25%" valign="top"><a href="7-insignes-ronds/r5-fibule"><img src="7-insignes-ronds/r5-fibule/apercu.png" width="100%"></a><br><b>r5</b> La fibule</td><td width="25%" valign="top"><a href="7-insignes-ronds/r6-axe"><img src="7-insignes-ronds/r6-axe/apercu.png" width="100%"></a><br><b>r6</b> L’axe</td><td width="25%" valign="top"><a href="7-insignes-ronds/r7-signe"><img src="7-insignes-ronds/r7-signe/apercu.png" width="100%"></a><br><b>r7</b> Le signe</td><td width="25%" valign="top"><a href="7-insignes-ronds/r8-insigne-a"><img src="7-insignes-ronds/r8-insigne-a/apercu.png" width="100%"></a><br><b>r8</b> Insigne A</td></tr>
 <tr><td width="25%" valign="top"><a href="7-insignes-ronds/r9-insigne-c"><img src="7-insignes-ronds/r9-insigne-c/apercu.png" width="100%"></a><br><b>r9</b> Insigne C</td><td width="25%" valign="top"><a href="7-insignes-ronds/r10-badges-de-rang"><img src="7-insignes-ronds/r10-badges-de-rang/apercu.png" width="100%"></a><br><b>r10</b> Badges de rang</td></tr>
+</table>
+
+## [Les logos d'autres projets](8-autres-projets)
+
+Petits symboles dessinés pour les sites de la galerie.
+
+<table>
+<tr><td width="25%" valign="top"><a href="8-autres-projets/lumen"><img src="8-autres-projets/lumen/apercu.png" width="100%"></a><br>Point de Lumen</td><td width="25%" valign="top"><a href="8-autres-projets/marge"><img src="8-autres-projets/marge/apercu.png" width="100%"></a><br>Livre de Marge</td><td width="25%" valign="top"><a href="8-autres-projets/grande-vague"><img src="8-autres-projets/grande-vague/apercu.png" width="100%"></a><br>Sceau de la Grande Vague</td></tr>
 </table>
 
 Le numéro est celui de l'essai d'origine, de 1 à 52. `00` : essais faits avant la numérotation. `r` : insignes ronds et badges.
