@@ -8,5 +8,5 @@ Un cube avec une lettre par face.
 
 | Fichier | Rôle |
 | --- | --- |
-| [6-cube-LCB.png](6-cube-LCB.png) | image |
-| [6-cube-LCB.svg](6-cube-LCB.svg) | dessin modifiable |
+| [cube-LCB.png](cube-LCB.png) | image |
+| [cube-LCB.svg](cube-LCB.svg) | dessin modifiable |

@@ -4,9 +4,9 @@
 
 | Aperçu | Logo | Idée | Avis |
 | --- | --- | --- | --- |
-| <img src="08-personnage/apercu.png" width="160"> | [08 Le personnage](08-personnage) | Une figure anonyme avec un chapeau. | Non retenu. |
-| <img src="46-le-groupe/apercu.png" width="160"> | [46 Le groupe](46-le-groupe) | Un groupe en manteaux, le chef au centre. | Direction aimée par lugidix, puis abandonnée. |
-| <img src="47-le-cercle/apercu.png" width="160"> | [47 Le cercle](47-le-cercle) | Cinq silhouettes sans visage. | Non retenu. |
-| <img src="48-les-cent/apercu.png" width="160"> | [48 Les cent](48-les-cent) | Une pyramide d’exactement 100 personnes. | Non retenu. |
-| <img src="49-les-manteaux/apercu.png" width="160"> | [49 Les manteaux](49-les-manteaux) | Cinq silhouettes en manteau. | Non retenu : « ça fait IA ». Peut servir en affiche. |
-| <img src="50-le-trio/apercu.png" width="160"> | [50 Le trio](50-le-trio) | Un chef de face et deux profils. | Non retenu : « ça fait IA ». |
+| <img src="40-personnage/apercu.png" width="160"> | [40 Le personnage](40-personnage) | Une figure anonyme avec un chapeau. | Non retenu. |
+| <img src="41-le-groupe/apercu.png" width="160"> | [41 Le groupe](41-le-groupe) | Un groupe en manteaux, le chef au centre. | Direction aimée par lugidix, puis abandonnée. |
+| <img src="42-le-cercle/apercu.png" width="160"> | [42 Le cercle](42-le-cercle) | Cinq silhouettes sans visage. | Non retenu. |
+| <img src="43-les-cent/apercu.png" width="160"> | [43 Les cent](43-les-cent) | Une pyramide d’exactement 100 personnes. | Non retenu. |
+| <img src="44-les-manteaux/apercu.png" width="160"> | [44 Les manteaux](44-les-manteaux) | Cinq silhouettes en manteau. | Non retenu : « ça fait IA ». Peut servir en affiche. |
+| <img src="45-le-trio/apercu.png" width="160"> | [45 Le trio](45-le-trio) | Un chef de face et deux profils. | Non retenu : « ça fait IA ». |

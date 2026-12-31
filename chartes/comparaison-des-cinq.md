@@ -6,7 +6,7 @@ Contrôle du 30 décembre 2026, chartes vues côte à côte.
 
 Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additionner ces lignes n'aurait pas de sens.
 
-| | 02 Le monogramme | 03 Le cent fendu | 04 Le nom dessiné | 05 L'origine | 06 Réunir |
+| | 01 Le monogramme | 02 Le cent fendu | 03 Le nom dessiné | 04 L'origine | 05 Réunir |
 |---|---|---|---|---|---|
 | **Lien au nom** | Fort | Moyen | Fort | Fort | Faible |
 | **Luxe** | Fort | Moyen | Moyen | Fort | Faible |
@@ -18,7 +18,7 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 | **Mouvement** | Fort | Fort | Fort | Moyen | Fort |
 | **Impression** | Moyen | Fort | Fort | Moyen | Moyen |
 
-## 02. Le monogramme
+## 01. Le monogramme
 
 **Fort.** Le L traverse le C et forme ¢, le B s'appuie sur la même barre : tout le nom tient dans un signe. L'étoffe dessinée fibre par fibre lui donne une matière à elle.
 **Faible.** Le monogramme à empattements est un genre connu : hôtel, maison de mode, étude notariale. Il dit la tradition avant l'informatique.
@@ -35,7 +35,7 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 
 **Choisis celle-ci si tu veux** une maison qui paraît installée depuis longtemps, et si tes clients attendent du soin avant de l'audace.
 
-## 03. Le cent fendu
+## 02. Le cent fendu
 
 **Fort.** Une seule forme massive, reconnue en un instant. Elle garde sa force à 16 px, en une couleur, de loin.
 **Faible.** Elle dit « cent » et oublie « billions ». Sans le nom à côté, c'est un C.
@@ -52,7 +52,7 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 
 **Choisis celle-ci si tu veux** être reconnu vite et partout, avec un ton direct, et si le nom écrit accompagne toujours le signe.
 
-## 04. Le nom dessiné
+## 03. Le nom dessiné
 
 **Fort.** Le nom est le logo : personne n'a rien à deviner. Le c de « cents », retourné, devient la panse du b de « billions ». L'idée se raconte en une phrase.
 **Faible.** Le geste disparaît sous 60 px de haut. Le signe réduit n'est alors qu'un b.
@@ -69,7 +69,7 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 
 **Choisis celle-ci si tu veux** que l'on retienne le nom avant le signe, avec un ton vif et proche. Confirme d'abord l'orthographe : l'usage courant écrit « cent billions », sans s.
 
-## 05. L'origine
+## 04. L'origine
 
 **Fort.** Trois ronds, un par mot, taillés en L, C et B : on ne pose pas les lettres, on les coupe. Le cadre lourd donne un vrai sceau, fait pour un insigne ou une plaque.
 **Faible.** Le lien avec l'œuvre d'origine attire les connaisseurs et expose la marque. On lit « LCB » avant le nom.
@@ -86,7 +86,7 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 
 **Choisis celle-ci si tu veux** un emblème de groupe, à porter et à graver, et si tu acceptes de consulter un conseil en marques avant tout dépôt.
 
-## 06. Réunir
+## 05. Réunir
 
 **Fort.** Quatre signes différents, un par métier, laissent apparaître un carré que personne n'a dessiné : l'équipe. C'est la seule qui explique l'agence sans texte.
 **Faible.** Rien n'y dit le nom. Le carré de dix sur dix vaut cent, mais il faut l'expliquer.
@@ -103,10 +103,10 @@ Les mots jugent chaque logo dans son usage réel. Il n'y a pas de total : additi
 
 **Choisis celle-ci si tu veux** montrer une équipe et ses quatre métiers, avec une présence joyeuse, et si le nom peut s'apprendre peu à peu.
 
-## Le risque de la charte 05, dit clairement
+## Le risque de la charte 04, dit clairement
 
 1. **L'emblème de l'œuvre d'origine : faible à moyen.** Quatre choses sont communes : le contour rond, les trois ronds en triangle, l'ordre de lecture et l'usage en insigne. Rien d'autre n'est repris : ni tracé, ni double cercle, ni anneau, ni point, ni écriture au pinceau, ni nom, ni texte. Son nom n'apparaît dans aucune page.
-2. **Le sigle LCB : le même que la charte 02**, donc la même marque britannique.
+2. **Le sigle LCB : le même que la charte 01**, donc la même marque britannique.
 3. **Ce qui ferait monter le risque** : l'or, un second cercle, des points, un texte autour du sceau, ou citer l'œuvre dans la communication.
 4. **Autres trois ronds connus** : les anneaux de [Krupp](https://en.wikipedia.org/wiki/Krupp) et ceux, entrelacés, de [Ballantine](https://en.wikipedia.org/wiki/P._Ballantine_and_Sons_Brewing_Company). Ici les ronds sont pleins, taillés et séparés.
 
