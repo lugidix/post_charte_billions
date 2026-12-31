@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : nuancier</title>
+<meta name="description" content="Les couleurs de la marque en situation : une seule pierre, huit tons, sans accent.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2">
+<style>
+/* ---------- 1. Police, reprise de police.md ---------- */
+@font-face{font-family:"Geologica";font-weight:100 900;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Secours Titre";font-weight:900;src:local("Segoe UI Black");size-adjust:102.4%;ascent-override:95.2%;descent-override:26.9%;line-gap-override:0%}
+@font-face{font-family:"Secours Texte";src:local("Segoe UI");size-adjust:107.7%;ascent-override:90.5%;descent-override:25.5%;line-gap-override:0%}
+
+/* ---------- 2. Couleurs : une pierre, huit tons ---------- */
+:root{
+  --malachite:#1F6A57;--profonde:#0A2A23;--poudre:#E1ECE5;--joint:#C3D6CB;
+  --veine:#9CC7B3;--eclat:#2E896E;--socle:#144B3E;--strate:#65A68D;
+  --papier:#FFFFFF;--encre-noire:#000000; /* supports, hors palette */
+  --annonce:"Geologica","Secours Titre",sans-serif;
+  --lecture:"Geologica","Secours Texte",sans-serif;
+  --t2:clamp(2.5rem,1.757rem + 3.05vw,5.25rem);
+  --t3:clamp(1.75rem,1.471rem + 1.143vw,2.75rem);
+  --chapeau:clamp(1.3125rem,1.196rem + .476vw,1.625rem);
+  --texte:1.0625rem;--petit:.875rem;
+  --trancher:cubic-bezier(.86,0,.07,1);
+}
+
+/* ---------- 3. Textes ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--joint);color:var(--profonde);font:350 var(--texte)/1.5 var(--lecture);font-variation-settings:"SHRP" 0;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.t2,.t3,.nom{margin:0;font-family:var(--annonce);font-weight:900;font-variation-settings:"SHRP" 100;text-transform:uppercase;text-align:center;text-wrap:balance}
+.t2{font-size:var(--t2);line-height:1.08;letter-spacing:-.005em}
+.t3{font-size:var(--t3);line-height:1.12}
+.chapeau{margin:0;font-size:var(--chapeau);line-height:1.35;text-align:center;text-wrap:balance}
+.texte{margin:0;max-width:20.5em;text-wrap:pretty}
+.petit{margin:0;font-size:var(--petit);line-height:1.4;font-weight:560;letter-spacing:.01em}
+.chiffre{margin:0;font-family:var(--annonce);font-weight:700;font-variation-settings:"SHRP" 100;font-variant-numeric:tabular-nums lining-nums}
+.nom{line-height:1;letter-spacing:-.01em;white-space:nowrap}
+
+/* ---------- 4. Composition : un axe, deux moitiés, un vide de 6 px ---------- */
+svg{display:block;fill:currentColor}
+main,.pile{display:grid;gap:6px}
+.pile.clair{background:var(--malachite)} /* entre deux blocs clairs, le vide passe en Malachite */
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bloc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;overflow:hidden}
+.m{background:var(--malachite);color:var(--poudre)}
+.p{background:var(--profonde);color:var(--poudre)}
+.c{background:var(--poudre);color:var(--profonde)}
+.j{background:var(--joint);color:var(--profonde)}
+.titre{min-height:288px;padding:72px 24px;gap:20px}
+
+/* Le nom et l'emblème, accord de police.md */
+.dessous{display:grid;justify-items:center}
+.dessous svg{width:var(--h);height:var(--h)}
+.dessous .nom{position:relative;left:-.03em;font-size:calc(var(--h)*.2223);margin-top:calc(var(--h)*.1875 - .147em)}
+
+/* Ouverture : une tranche de pierre. La surface de chaque ton est sa place : 60, 22, 8, puis 2 % pour chacun des cinq autres.
+   Les cinq strates alternent : rangées du sombre au clair, elles feraient un faux dégradé */
+.ouverture{height:864px;display:grid;grid-template-columns:5fr 4fr 11fr 60fr 11fr 4fr 5fr}
+.strates{display:grid;grid-template-rows:repeat(5,1fr)}
+.ouverture .coeur{display:grid;place-items:center}
+.ouverture .dessous{--h:min(320px,22.2vw)}
+
+/* Doser : la hauteur de chaque bande suit l'ordre d'importance */
+.bande{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center}
+.bande>:first-child,.bande>:first-child *{text-align:right}
+.bande>:last-child,.bande>:last-child *{text-align:left}
+.demi{min-height:192px;gap:6px;padding:24px}
+
+/* Lire : chaque ton écrit sur chaque ton */
+.table{display:grid;grid-template-columns:repeat(8,1fr)}
+.table span{display:grid;place-items:center;height:96px;font-size:30px;line-height:1}
+.table .n{font:560 var(--texte)/1.15 var(--lecture);font-variation-settings:"SHRP" 0}
+
+/* Poser l'emblème */
+.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.quatre .bloc{height:384px}
+.quatre .dessous{--h:min(136px,9.4vw)}
+
+/* Assombrir, éclaircir */
+.ecran{height:768px;grid-template-rows:96px 1fr;align-content:stretch;place-items:stretch}
+.ecran header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;font-weight:560}
+.ecran header span:last-child{text-align:right}
+.ecran header svg{width:48px;height:48px}
+.ecran .corps{display:grid;justify-items:center;align-content:center;gap:28px;padding:0 40px 56px}
+.ecran .texte{text-align:center;max-width:19em}
+.champ{width:min(400px,100%);display:grid;gap:10px;margin-top:12px}
+.champ input{appearance:none;width:100%;height:72px;border:0;border-radius:0;padding:0 24px;font:350 var(--texte)/1.5 var(--lecture)}
+.champ input::placeholder{color:inherit;opacity:1}
+.bouton{appearance:none;border:0;display:inline-grid;place-items:center;min-height:72px;padding:0 44px;font:560 var(--texte)/1 var(--lecture);cursor:pointer;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.sombre input,.sombre .bouton{background:var(--poudre);color:var(--profonde)}
+.sombre .texte{color:var(--veine)}
+.sombre input:focus{outline:6px solid var(--veine)}
+.claire .t3{color:var(--malachite)}
+.claire input{background:var(--malachite);color:var(--poudre)}
+.claire input:focus{outline:6px solid var(--profonde)}
+.claire .bouton{background:var(--profonde);color:var(--poudre)}
+.bouton:hover,.bouton:focus-visible{background:var(--malachite);color:var(--poudre);outline:0}
+
+/* Compter */
+.graphique{height:672px;align-content:space-between;justify-items:stretch;padding:64px 48px 48px}
+.marches{--k:33px;height:calc(var(--k)*12.66 + 40px);display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+.marches div{display:grid;justify-items:center;gap:12px}
+.marches b{width:100%;height:calc(var(--v)*var(--k))}
+.marches .chiffre{font-size:26px;line-height:1}
+.vues{background:var(--poudre)}
+.vues>div{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:96px;row-gap:6px}
+.vues .entier{grid-auto-rows:100%}
+.vues span{display:grid;place-items:center;padding:0 10px;text-align:center}
+
+/* Imprimer */
+.trois{display:grid;grid-template-columns:repeat(3,1fr)}
+.trois .bloc{height:288px;gap:10px;color:var(--poudre)}
+
+/* Toucher */
+.objet{min-height:672px}
+.carte{width:min(560px,100% - 48px);aspect-ratio:85/55;display:grid;place-items:center;position:relative;overflow:hidden}
+.carte .creux{position:absolute;width:112%;height:auto;aspect-ratio:1;left:-6%;top:50%;transform:translateY(-50%);color:var(--profonde)}
+.tranche{width:min(560px,100% - 48px);height:14px}
+.objet .t3{margin-top:56px}.objet .texte{margin-top:14px;text-align:center}
+
+/* Afficher */
+.affiche{height:960px}
+.affiche svg{position:absolute;width:1040px;height:1040px;left:50%;top:50%;transform:translate(-45%,-50%)}
+.pied{min-height:96px;display:grid;place-items:center;padding:0 24px;text-align:center}
+
+/* ---------- 5. Téléphone : le haut répond au bas ---------- */
+@media (max-width:820px){
+  .deux{grid-template-columns:1fr}
+  .ouverture{height:auto;grid-template-columns:1fr;grid-template-rows:32px 26px 70px 384px 70px 26px 32px}
+  .strates{grid-template-rows:1fr;grid-template-columns:repeat(5,1fr)}
+  .ouverture .dessous{--h:min(152px,39vw)}
+  .bande{grid-template-columns:1fr;align-content:center;row-gap:12px;padding:24px}
+  .bande>:first-child,.bande>:last-child,.bande>:first-child *,.bande>:last-child *{text-align:center}
+  .titre{min-height:240px;padding:64px 20px}.titre br{display:none}
+  .table span{height:64px;font-size:14px}.table .n{font-size:8.5px;letter-spacing:-.01em}
+  .quatre{grid-template-columns:1fr 1fr}.quatre .bloc{height:240px}.quatre .dessous{--h:min(76px,19.5vw)}
+  .ecran{height:704px}.ecran header{padding:0 24px}.ecran .corps{padding:0 24px 40px}
+  .graphique{height:520px;padding:48px 20px 40px}.marches{--k:25px}.marches .chiffre{font-size:17px}
+  .vues>div{grid-auto-rows:64px}.vues .entier{grid-auto-rows:128px}.vues span{padding:0 2px;font-size:10.5px;letter-spacing:0;line-height:1.15}
+  .trois{grid-template-columns:1fr}.trois .bloc{height:168px}
+  .objet{min-height:496px}.affiche{height:640px}.affiche svg{width:700px;height:700px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="embleme" viewBox="-640 -640 1280 1280"><path d="M-12 -640C-324 -532.6 -560 -355 -560 0C-560 355 -324 532.6 -12 640L-70 320C-174.7 312.7 -240 205 -240 0C-240 -205 -174.7 -312.7 -70 -320Z"/><path d="M12 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320Z"/><path d="M12 640L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 12 640Z"/></symbol>
+</svg>
+
+<main>
+<section class="ouverture" aria-label="Les cents billions : l’emblème et le nom, au cœur d’une tranche de pierre">
+  <div class="strates"><i style="background:var(--veine)"></i><i style="background:var(--socle)"></i><i style="background:var(--joint)"></i><i style="background:var(--eclat)"></i><i style="background:var(--strate)"></i></div><i style="background:var(--poudre)"></i><i style="background:var(--profonde)"></i>
+  <div class="coeur m"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
+  <i style="background:var(--profonde)"></i><i style="background:var(--poudre)"></i><div class="strates"><i style="background:var(--veine)"></i><i style="background:var(--socle)"></i><i style="background:var(--joint)"></i><i style="background:var(--eclat)"></i><i style="background:var(--strate)"></i></div>
+</section>
+
+<section class="bloc p titre"><h1 class="t2">Tailler une&nbsp;seule pierre</h1><p class="chapeau">Huit tons, une teinte, aucun accent. <br>Plus sa surface est grande, plus un ton sert.</p></section>
+
+<!-- Doser -->
+<section class="pile" aria-label="Les deux grandes masses">
+  <div class="bande m" style="min-height:576px"><div><h2 class="t2">Malachite</h2><p class="chapeau">Couvrir les fonds<br>Environ 60&nbsp;%</p></div><div><p class="t2 chiffre">#1F6A57</p><p class="chapeau">RVB 31 106 87<br>OKLCH .473 .079 172</p></div></div>
+  <div class="bande p" style="min-height:288px"><div><h2 class="t3">Malachite profonde</h2><p class="chapeau">Porter la seconde masse<br>Environ 22&nbsp;%</p></div><div><p class="t3 chiffre">#0A2A23</p><p class="chapeau">RVB 10 42 35<br>OKLCH .259 .040 176</p></div></div>
+</section>
+<section class="pile clair" aria-label="Les trois tons clairs">
+  <div class="bande c" style="min-height:192px"><div><h2 class="t3">Poudre</h2><p class="chapeau">Écrire sur le foncé<br>Environ 8&nbsp;%</p></div><div><p class="t3 chiffre">#E1ECE5</p><p class="chapeau">RVB 225 236 229<br>OKLCH .933 .015 158</p></div></div>
+  <div class="deux">
+    <div class="bloc j demi"><h2 class="t3">Joint</h2><p class="chapeau">#C3D6CB<br>Séparer deux blocs</p></div>
+    <div class="bloc demi" style="background:var(--veine)"><h2 class="t3">Veine</h2><p class="chapeau">#9CC7B3<br>Préciser sur le foncé</p></div>
+  </div>
+</section>
+<section class="pile" aria-label="Les trois tons ajoutés">
+  <div class="bloc demi" style="background:var(--eclat);color:var(--poudre)"><h2 class="t3">Éclat</h2><p class="chapeau">#2E896E<br>Signaler, sur clair comme sur foncé</p></div>
+  <div class="deux">
+    <div class="bloc demi" style="background:var(--socle);color:var(--poudre)"><h2 class="t3">Socle</h2><p class="chapeau">#144B3E<br>Compter</p></div>
+    <div class="bloc demi" style="background:var(--strate)"><h2 class="t3">Strate</h2><p class="chapeau">#65A68D<br>Compter</p></div>
+  </div>
+</section>
+
+<!-- Lire -->
+<section class="bloc p titre"><h2 class="t2">Lire</h2><p class="chapeau">Dès 4,5&nbsp;: tout texte. De 3 à 4,5&nbsp;: gros titres. <br>Sous 3&nbsp;: paire interdite, le nombre s’efface.</p></section>
+<section class="table chiffre" role="img" aria-label="Contraste de chaque ton sur chaque ton. Les valeurs sont écrites dans couleurs.md."></section>
+
+<!-- Poser l'emblème -->
+<section class="bloc m titre"><h2 class="t2">Poser l’emblème</h2><p class="chapeau">Huit accords permis, pas un de&nbsp;plus. <br>Noir sur blanc&nbsp;: quand il n’y a qu’une encre.</p></section>
+<section class="pile clair" aria-label="Le logo dans ses huit accords permis">
+  <div class="quatre" data-accords="poudre/malachite malachite/poudre profonde/poudre poudre/profonde profonde/joint malachite/papier encre-noire/papier profonde/veine"></div>
+</section>
+
+<!-- Assombrir, éclaircir -->
+<section class="deux" aria-label="La même page, sombre puis claire">
+  <div class="bloc p ecran sombre"><header><span>Résoudre</span><svg aria-hidden="true"><use href="#embleme"/></svg><span>Écrire</span></header><div class="corps"><h2 class="t3">Assombrir la&nbsp;page</h2><p class="texte">Étendre Malachite profonde. Écrire en Poudre. Préciser en Veine.</p><div class="champ"><label class="petit" for="a">Adresse électronique</label><input id="a" type="email" autocomplete="email" placeholder="nom@exemple.fr"></div><button class="bouton" type="button">Envoyer la question</button></div></div>
+  <div class="bloc c ecran claire"><header><span>Résoudre</span><svg aria-hidden="true"><use href="#embleme"/></svg><span>Écrire</span></header><div class="corps"><h2 class="t3">Éclaircir la&nbsp;page</h2><p class="texte">Étendre Poudre. Écrire en Malachite profonde. Titrer en Malachite.</p><div class="champ"><label class="petit" for="b">Adresse électronique</label><input id="b" type="email" autocomplete="email" placeholder="nom@exemple.fr"></div><button class="bouton" type="button">Envoyer la question</button></div></div>
+</section>
+
+<!-- Compter -->
+<section class="bloc m titre"><h2 class="t2">Compter</h2><p class="chapeau">Six marches égales. Chaque bloc porte son chiffre&nbsp;: <br>ici, le contraste du ton sur son fond.</p></section>
+<section class="deux" aria-label="Série de six couleurs, sur fond clair puis sur fond foncé">
+  <div class="bloc c graphique"><div class="marches" data-serie="veine:1.54 strate:2.34 eclat:3.52 malachite:5.32 socle:8.23 profonde:12.66"></div><p class="chapeau">Sur Poudre</p></div>
+  <div class="bloc p graphique"><div class="marches" data-serie="poudre:12.66 veine:8.20 strate:5.40 eclat:3.59 malachite:2.38 socle:1.53"></div><p class="chapeau">Sur Malachite profonde</p></div>
+</section>
+<section class="vues deux petit" role="img" aria-label="Les six tons en vue ordinaire à gauche, puis simulés pour quatre visions à droite"></section>
+
+<!-- Imprimer -->
+<section class="bloc p titre"><h2 class="t2">Imprimer</h2><p class="chapeau">Au centre, l’écran. De chaque côté, le papier simulé. <br>Plus l’écart monte, plus la couleur change.</p></section>
+<section class="trois" aria-label="Malachite et Malachite profonde : papier couché à gauche, écran au centre, papier non couché à droite">
+  <div class="bloc" style="background:#166B58"><h3 class="t3">Couché</h3><p class="chapeau">90 / 35 / 70 / 25<br>Écart 0,8</p></div>
+  <div class="bloc m"><h3 class="t3">Écran</h3><p class="chapeau">Malachite<br>#1F6A57</p></div>
+  <div class="bloc" style="background:#3E7168"><h3 class="t3">Non couché</h3><p class="chapeau">100 / 20 / 70 / 40<br>Écart 5,9</p></div>
+  <div class="bloc" style="background:#0E322D"><h3 class="t3">Couché</h3><p class="chapeau">100 / 40 / 70 / 80<br>Écart 2,7</p></div>
+  <div class="bloc p"><h3 class="t3">Écran</h3><p class="chapeau">Malachite profonde<br>#0A2A23</p></div>
+  <div class="bloc" style="background:#445050"><h3 class="t3">Non couché</h3><p class="chapeau">100 / 40 / 70 / 80<br>Écart 15</p></div>
+</section>
+<section class="deux" style="background:var(--malachite)" aria-label="Deux finitions sur carte de visite">
+  <div class="bloc objet" style="background:var(--veine)"><div class="carte c"><div class="dessous" style="--h:min(168px,34vw);color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><div class="tranche" style="background:var(--malachite)"></div><h2 class="t3">Teinter la&nbsp;tranche</h2><p class="texte">Papier épais, bord en Malachite</p></div>
+  <div class="bloc objet" style="background:var(--veine)"><div class="carte m"><svg class="creux" aria-hidden="true"><use href="#embleme"/></svg></div><div class="tranche" style="background:var(--poudre)"></div><h2 class="t3">Creuser l’emblème</h2><p class="texte">Gaufrage à sec, sans dorure</p></div>
+</section>
+
+<!-- Afficher -->
+<section class="deux" aria-label="Deux affiches, l’emblème immense, coupé par le bord">
+  <div class="bloc m affiche"><svg style="color:var(--poudre)" aria-hidden="true"><use href="#embleme"/></svg></div>
+  <div class="bloc c affiche"><svg style="color:var(--malachite)" aria-hidden="true"><use href="#embleme"/></svg></div>
+</section>
+<footer class="pied p"><p class="petit">Les cents billions. Nuancier de la marque.</p></footer>
+</main>
+
+<script>
+const T={malachite:'#1F6A57',profonde:'#0A2A23',poudre:'#E1ECE5',joint:'#C3D6CB',veine:'#9CC7B3',eclat:'#2E896E',socle:'#144B3E',strate:'#65A68D'};
+const canaux=h=>[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+const lum=h=>{const[r,g,b]=canaux(h);return .2126*r+.7152*g+.0722*b};
+const contraste=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const ecrire=n=>(Math.floor(n*100)/100).toFixed(2).replace('.',',');
+
+/* Lire : chaque ton sur chaque ton, la diagonale porte les noms */
+const noms={profonde:'Profonde',socle:'Socle',malachite:'Malachite',eclat:'Éclat',strate:'Strate',veine:'Veine',joint:'Joint',poudre:'Poudre'},ordre=Object.keys(noms);
+const lisible=f=>contraste(T[f],T.poudre)>contraste(T[f],T.profonde)?T.poudre:T.profonde;
+document.querySelector('.table').innerHTML=ordre.map(t=>ordre.map(f=>t===f?`<span class="n" style="background:${T[f]};color:${lisible(f)}">${noms[f]}</span>`:`<span style="background:${T[f]};color:${T[t]}">${ecrire(contraste(T[t],T[f]))}</span>`).join('')).join('');
+
+/* Accords du logo : ton/fond */
+document.querySelectorAll('[data-accords]').forEach(e=>e.innerHTML=e.dataset.accords.split(' ').map(a=>{const[t,f]=a.split('/');return`<div class="bloc" style="background:var(--${f});color:var(--${t})"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>`}).join(''));
+
+/* Compter */
+document.querySelectorAll('[data-serie]').forEach(e=>e.innerHTML=e.dataset.serie.split(' ').map(s=>{const[t,v]=s.split(':');return`<div><span class="chiffre">${v.replace('.',',')}</span><b style="background:var(--${t});--v:${v}"></b></div>`}).join(''));
+
+/* Voir : matrices de Machado, Oliveira et Fernandes (2009), sévérité 1,0, en RVB linéaire */
+const gris=[.2126,.7152,.0722],V={'Sans rouge':[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],'Sans vert':[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]],'Sans bleu':[[1.255528,-.076749,-.178779],[-.078411,.930809,.147602],[.004733,.691367,.3039]],'En gris':[gris,gris,gris]};
+const octet=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+const voir=(h,m)=>{const c=canaux(h);return`rgb(${m.map(l=>octet(l[0]*c[0]+l[1]*c[1]+l[2]*c[2])).join(' ')})`};
+const serie=['profonde','socle','malachite','eclat','strate','veine'],casier=(fond,mot)=>`<span style="background:${fond};color:${T.poudre}">${mot}</span>`;
+document.querySelector('.vues').innerHTML=`<div class="entier">${serie.map((t,i)=>casier(T[t],i?'':'Vue ordinaire')).join('')}</div><div>${Object.entries(V).map(([n,m])=>[...serie].reverse().map((t,i)=>casier(voir(T[t],m),i===5?n:'')).join('')).join('')}</div>`;
+
+/* Crénage du nom, mesuré dans police.md */
+const K={ES:-7,CE:8,NT:4,TS:-6,BI:2,IL:-9,IO:4,ON:4,NS:-13};
+document.querySelectorAll('.nom').forEach(n=>{const s=n.textContent;n.setAttribute('role','img');n.setAttribute('aria-label',s);n.innerHTML=[...s].map((l,i)=>{const k=K[(l+(s[i+1]||'')).toUpperCase()];return k?`<span style="letter-spacing:${(k-10)/1000}em">${l}</span>`:l}).join('')});
+
+/* Contrôles */
+document.fonts.ready.then(()=>{
+  void('Geologica',[...document.fonts].filter(f=>f.family.includes('Geologica')).map(f=>f.status).join(),'| débordement',document.documentElement.scrollWidth-innerWidth,'px | hauteur',document.documentElement.scrollHeight);
+  document.querySelectorAll('h1,h2,h3,.nom,.chapeau,.texte,.chiffre,.petit,.table span,.vues span').forEach(n=>{if(!n.textContent.trim()||n.matches('.table,.vues'))return;const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect(),p=(n.matches('.table span,.vues span')?n:n.closest('.bloc,.bande,.coeur,.pied')).getBoundingClientRect();if(b.left<p.left+3||b.right>p.right-3||b.top<p.top||b.bottom>p.bottom)void('SERRÉ',n.textContent.trim().slice(0,30),Math.round(b.left-p.left),Math.round(p.right-b.right))});
+});
+</script>
+</body>
+</html>

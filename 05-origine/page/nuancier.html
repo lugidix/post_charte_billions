@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les cents billions : couleurs</title>
+<meta name="description" content="Les couleurs des cents billions : du noir, quatre paliers de lumière, et six couleurs prêtées aux données.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@6.0.1/files/stix-two-text-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Libre Franklin";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@6.0.1/files/libre-franklin-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Nombre secours";font-weight:400 700;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:105%;ascent-override:72.6%;descent-override:22.7%;line-gap-override:23.8%}
+@font-face{font-family:"Lettre secours";font-weight:100 900;src:local("Arial"),local("ArialMT");size-adjust:101.3%;ascent-override:95.4%;descent-override:24.3%;line-gap-override:0%}
+
+:root{
+  /* du noir, quatre paliers de lumière, un second plan */
+  --noir:#000000;--filet:#434343;--retrait:#757575;--gris:#B1B1B1;--blanc:#FFFFFF;--tole:#1F1F1F;
+  /* prêtées aux données, sur noir puis sur feuille */
+  --copie:#48D1FA;--tampon:#E01531;--surligneur:#DBF350;--registre:#269A69;--stylo:#2342EB;--onglet:#F6850B;
+  --nombres:"STIX Two Text","Nombre secours","Times New Roman",serif;
+  --lettres:"Libre Franklin","Lettre secours",Arial,sans-serif;
+  --t-titre:clamp(1.75rem,2.5vw,2.5rem);--t-nombre:1.375rem;--t-texte:1.0625rem;--t-etiquette:.9375rem;
+  --p:clamp(24px,3.2vw,60px);
+  --lumiere:cubic-bezier(.45,0,.15,1);
+}
+*{box-sizing:border-box}
+html{background:var(--noir);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--gris);font:400 var(--t-texte)/1.55 var(--lettres);font-synthesis:none;text-wrap:pretty}
+h1,h2,p,ol,ul,dl,dd,figure{margin:0;padding:0;list-style:none}
+h1,h2{font:400 var(--t-titre)/1.15 var(--nombres);text-wrap:balance}
+svg{display:block;overflow:visible;fill:currentColor;fill-rule:evenodd}
+img{display:block}
+.n,td,.code{font:400 var(--t-nombre)/1.2 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.code{user-select:all}
+.e{font-size:var(--t-etiquette);line-height:1.45}
+.blanc{color:var(--blanc)}
+.txt{max-width:27em}
+h2+.txt{margin-top:18px}
+.txt p+p{margin-top:.8em}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Le filet partagé, comme le joint du sceau : le fond de la page est le filet, les cases sont posées dessus.
+   Entre deux cases, il ne peut y avoir qu'une seule ligne, et rien au bord de la page. */
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--filet)}
+.rang{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:var(--trait,var(--filet));transition:background-color .4s var(--lumiere) .4s}
+.c{position:relative;min-width:0;padding:var(--p);background:var(--fond,var(--noir));color:var(--texte,var(--gris))}
+.pile2{display:grid;gap:2px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s10{grid-column:span 10}
+.bas{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.nuit{--fond:var(--noir);--texte:var(--gris);--second:var(--retrait)}
+.panneau{--fond:var(--tole);--texte:var(--gris);--second:var(--gris)}
+.dossier{--fond:var(--gris);--texte:var(--noir);--second:var(--filet);--trait:var(--noir)}
+.feuille{--fond:var(--blanc);--texte:var(--noir);--second:var(--filet)}
+.second{color:var(--second)}
+
+/* Le sceau et le nom : les deux lignes se posent sur le pied du L, puis sur le bas des ouvertures du B */
+.marque{--h:88px;display:flex;align-items:flex-start;gap:calc(var(--h)*.15);font:400 calc(var(--h)*.27)/calc(var(--h)*.331) var(--nombres);white-space:nowrap}
+.marque svg{flex:none;width:var(--h);height:var(--h)}
+.marque span{margin-top:calc(var(--h)*.173)}
+
+/* 1. Le sceau, puis cinq cases et leurs quatre joints. Le titre et le texte se posent sur les deux lignes du sceau : 0,409 et 0,740 */
+.couverture{--D:min(36vw,52svh,640px);min-height:max(100svh,720px);grid-template-rows:1fr auto}
+.couverture .c{padding-block:32px}
+.couverture .grand{display:grid;place-items:center}
+.grand svg{width:var(--D);height:var(--D)}
+.couverture .dit{display:flex;align-items:center}
+.dit>div{position:relative;width:100%;height:var(--D)}
+.dit>div>.e{position:absolute;top:0;margin-top:-.3em}
+.dit h1{position:absolute;bottom:calc(100% - .409*var(--D) - .313em)}
+.dit .txt{position:absolute;top:calc(.740*var(--D) - 1.135em);max-width:24em}
+.palier{height:clamp(196px,26svh,250px);padding-block:20px 22px!important}
+.palier .code{display:block;margin-top:2px}
+
+/* 2. Le métal */
+.image{padding:0;overflow:hidden;min-height:100%}
+.image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.image>figcaption{position:absolute;left:5%;bottom:14px}
+.metal{grid-auto-rows:minmax(700px,50vw)}
+.metal>.image img{inset:0 auto 0 50%;width:auto;max-width:none;transform:translateX(-35.6%)}
+.metal .pile2{grid-template-rows:1fr 1fr}
+.metal .revers img{object-position:50% 58%;transform:scale(1.4);transform-origin:50.6% 55.5%} /* cadré sur l'insigne : les trois lettres se lisent */
+
+/* 3. La plaque et la carte */
+.objets>.image{aspect-ratio:16/9}
+.objets .c:last-child{display:grid;align-items:center}
+.objets .c:last-child figcaption{position:absolute;left:var(--p);bottom:14px}
+.carte{container-type:inline-size;width:100%;aspect-ratio:85/55;display:grid;grid-template:1fr 1fr/42% 1fr;gap:2px;background:var(--filet);box-shadow:0 26px 40px #0009}
+.carte>*{background:var(--noir);padding:6cqw}
+.carte>:first-child{grid-row:span 2;padding:0;display:grid;place-items:center}
+.carte svg{width:30cqw;height:30cqw}
+.carte b{font:400 max(20px,6.4cqw)/1.12 var(--nombres);color:var(--blanc)}
+.carte p{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(14px,3.2cqw,17px);line-height:1.45}
+
+/* 4. Quinze colonnes, quinze chiffres */
+.quinze{grid-template-rows:auto 1fr;min-height:760px}
+.quinze>.c{padding:0}
+.barre{grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between}
+.d{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;font:400 var(--t-titre)/1 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.d span{padding:22px 0 20px 16px}
+.barre p.e{padding:0 0 22px 16px}
+.moities{display:grid!important;grid-template:1fr 1fr/minmax(0,1fr);justify-content:stretch;align-content:stretch;gap:2px;background:var(--filet)!important}
+.moities>div{display:flex;flex-direction:column;justify-content:space-between}
+.quinze>.dedans{padding:var(--p);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:baseline}
+.duo .txt{margin-top:0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;font-weight:400;padding:10px 0 9px;vertical-align:baseline;line-height:1.2}
+tbody tr,tfoot tr{border-top:2px solid var(--trait,var(--filet))}
+td.role{font:400 var(--t-etiquette)/1.2 var(--lettres)}
+thead th{font-size:var(--t-etiquette);color:var(--second);padding-top:0}
+tr>:last-child{text-align:right}
+
+/* 5. Les données : un rapport */
+.rapport .cote{grid-row:span 1;grid-template-rows:1fr auto auto;background:var(--filet)}
+.chiffre{font:400 var(--t-titre)/1.15 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.courbe{display:grid;grid-template-columns:minmax(0,1fr) 178px;column-gap:14px}
+.mois{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:clamp(380px,32vw,520px)}
+.mois li,.noms{display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.mois i{display:block;height:calc(var(--v)*1%)}
+.mois i:nth-child(1){background:var(--surligneur)}.mois i:nth-child(2){background:var(--copie)}.mois i:nth-child(3){background:var(--onglet)}
+.mois i:nth-child(4){background:var(--registre)}.mois i:nth-child(5){background:var(--tampon)}.mois i:nth-child(6){background:var(--stylo)}
+.noms{height:clamp(380px,32vw,520px)}
+.noms li{height:calc(var(--v)*1%);display:flex;align-items:center;justify-content:space-between;line-height:1}
+.axe{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:12px}
+.vues{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vues .c{padding-block:24px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.vues .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.vue{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;height:44px;margin-top:16px}
+
+/* 6. Le dossier gris et sa feuille blanche */
+.travail{padding:var(--p)}
+.doc{background:var(--blanc);color:var(--noir);padding:clamp(24px,3.4vw,56px);--second:var(--filet)}
+.doc .tete{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;background:var(--noir);margin:32px 0 28px}
+.cases>*{background:var(--blanc);padding:14px 18px 16px}
+.cases dt{font-size:var(--t-etiquette);line-height:1.45}
+.cases dd{font:400 var(--t-nombre)/1.2 var(--nombres);margin-top:2px}
+.barres li{display:grid;grid-template-columns:6em minmax(0,1fr) 2.4em 5em;align-items:center;gap:16px;height:42px}
+.barres li+li{border-top:2px solid var(--gris)}
+.barres i{display:block;height:18px;width:calc(var(--v)*1%);background:var(--k)}
+.barres .n{text-align:right}
+.roles{display:grid;grid-template-columns:auto 1fr;gap:6px 24px}
+
+/* 7. Lire, écrire */
+.quatre{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px}
+#lire .pile2{grid-auto-rows:1fr}
+.quatre .c{min-height:300px}
+.quatre .essai{font:400 var(--t-titre)/1.15 var(--nombres)}
+.quatre .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.champ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;padding:2px;background:var(--retrait);transition:background-color .28s var(--lumiere)}
+label{display:block;margin-bottom:10px}
+input,button{appearance:none;height:52px;padding:0 18px;margin:0;font:inherit;color:var(--gris);background:var(--noir);border:0;border-radius:0;transition:color .28s var(--lumiere)}
+input{display:block;width:100%;min-width:0}
+input::placeholder{color:var(--retrait);opacity:1}
+button{cursor:pointer}
+.champ:focus-within,.champ:has(button:hover){background:var(--blanc)}
+input:focus-visible,button:focus-visible{outline:0;color:var(--blanc)}
+button:hover{color:var(--blanc)}
+
+/* 8. Le sceau sur chaque fond. Autour de lui, toujours un cinquième de son diamètre sans rien */
+.fonds .c{min-height:620px;display:grid;grid-template-rows:auto 1fr auto;gap:32px}
+.fonds svg{align-self:center;justify-self:center;width:min(88%,250px);height:auto;aspect-ratio:1}
+.fonds .s7 svg{width:min(76%,330px)}
+.fonds .e{min-height:2.9em} /* deux lignes partout : les trois sceaux restent à la même hauteur */
+.autres .c{padding-block:32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.autres svg{width:min(100%,150px);height:auto;aspect-ratio:1}
+
+/* 9. Le papier */
+.table-papier{overflow:hidden}
+.pile{container-type:inline-size;width:100%;aspect-ratio:1/.98;position:relative}
+.pile>*{position:absolute}
+.dessous{left:15cqw;top:2.6cqw;width:64cqw;height:88cqw;background:var(--blanc);box-shadow:0 14px 30px #0008}
+.chemise{left:0;top:0;width:69cqw;height:94cqw;background:linear-gradient(118deg,#bdbdbd,#b1b1b1 34%,#a0a0a0);color:var(--noir);box-shadow:3px 0 7px #0005,0 22px 44px #000a;padding:6cqw}
+.chemise .grain{position:absolute;inset:0;overflow:hidden;width:100%;height:100%;opacity:.16;mix-blend-mode:multiply}
+.chemise .marque{--h:24cqw;position:relative}
+.chemise dl{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:grid;gap:2px;padding:2px;background:var(--noir)}
+.chemise dl>*{background:#a9a9a9;padding:1.4cqw 2.2cqw;display:flex;gap:.28em;font-size:var(--t-etiquette);line-height:1.45}
+.pave{left:48cqw;top:48cqw;width:49cqw;height:31.7cqw;background:linear-gradient(118deg,#101010,#000 45%);box-shadow:0 1px 0 #333 inset,0 16px 30px #000c;display:grid;place-items:center;color:#a8a8a8}
+.pave svg{width:19cqw;height:19cqw}
+.ecrit{grid-template-rows:auto 1fr}
+
+/* 10. Les surfaces */
+.surface{padding:0;aspect-ratio:1/1;background:url(nuancier-finitions.png) var(--x) 0/300% 100%}
+
+/* 11. Livré : la signature est ton sur ton */
+.fin>.c{display:grid;place-items:center;color:var(--tole)}
+.fin>.c svg{width:min(70%,320px);height:auto;aspect-ratio:1}
+.fin .pile2{grid-template-rows:repeat(3,1fr)}
+.fin .pile2 .c{display:grid;grid-template-columns:9em 1fr;gap:24px;align-items:baseline;align-content:center;min-height:148px;padding-block:24px}
+
+/* Le L, le C, le B, puis le cadre. Dans la page, une case après l'autre, puis le filet. Rien ne se déplace. */
+@media (prefers-reduced-motion:no-preference){
+  .grand g>*{animation:monte .4s var(--lumiere) backwards}
+  .grand g>:nth-child(2){animation-delay:.4s}.grand g>:nth-child(3){animation-delay:.8s}.grand g>:nth-child(4){animation-delay:1.2s}
+  .rang>.c>*,.pile2>.c>*,.quatre>.c>*{transition:opacity .4s var(--lumiere)}
+  .rang>:nth-child(2)>*{transition-delay:.12s}.rang>:nth-child(3)>*{transition-delay:.24s}.rang>:nth-child(4)>*{transition-delay:.36s}.rang>:nth-child(5)>*{transition-delay:.48s}
+  .attend{background-color:var(--noir)}
+  .attend .c>*{opacity:.12}
+}
+@keyframes monte{from{opacity:.1}}
+@media (hover:hover){
+  .groupe:has(>.c:hover)>.c:not(:hover)>*{opacity:.45;transition:opacity .28s var(--lumiere)}
+}
+
+@media (min-width:1001px) and (max-width:1240px){
+  .roles{column-gap:16px}
+  .axe span{white-space:nowrap}.axe span:nth-child(even){visibility:hidden}
+  .quinze .retire,.barres .code{display:none}
+  .barres li{grid-template-columns:6em minmax(0,1fr) 2.4em}
+  .barre p.e{font-size:14px;padding-left:9px}.d span{padding-left:9px}
+  .champ{grid-template-columns:1fr}
+  .image>figcaption{bottom:8px}
+  .vues .ligne{gap:6px;white-space:nowrap}
+}
+
+/* Téléphone et tablette : les cases s'empilent, toujours un seul filet entre deux */
+@media (max-width:1000px){
+  .rang>.c,.rang>.pile2,.rang>.quatre{grid-column:1/-1}
+  .couverture{--D:min(71vw,420px);min-height:0}
+  .couverture .grand{padding-block:calc(var(--D)*.2)}
+  .couverture .dit{padding-block:28px 40px}
+  .dit>div{height:auto;display:grid;gap:14px}
+  .dit>div>.e,.dit h1,.dit .txt{position:static;margin:0}
+  .rang>.palier{height:auto;display:grid;grid-template-columns:4em 1fr;align-items:baseline;gap:12px;padding-block:20px}
+  .palier p:last-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .palier .code{margin:0}
+  .rang>.palier.pal-blanc{padding-block:48px 24px}
+  .metal{grid-auto-rows:auto}
+  .metal>.image{aspect-ratio:1/1}.metal .pile2{grid-template-rows:auto auto}
+  .metal .revers{aspect-ratio:8/5}
+  .image>figcaption{left:var(--p);bottom:12px}
+  .objets>.image{aspect-ratio:auto;padding-bottom:50px}
+  .objets>.image img{position:static;height:auto}
+  .objets .c:last-child{padding-block:40px 72px}
+  .quinze{min-height:0;grid-template-rows:240px auto}
+  .quinze>.barre{grid-row:1;grid-column:span 1}.quinze>.barre.trois{grid-column:span 3}
+  .quinze>.neuf{grid-row:1;grid-column:span 9}
+  .d{font-size:var(--t-nombre)}.d span{padding:14px 0 14px;text-align:center}
+  .barre p.e{display:none}
+  .quinze>.dedans{gap:32px}
+  .duo{grid-template-columns:1fr;gap:16px}
+  .retire{display:none}
+  .courbe{grid-template-columns:1fr}.mois{gap:4px;height:320px}.axe{gap:4px}.axe span:nth-child(3n+2),.axe span:nth-child(3n){visibility:hidden}.axe span{white-space:nowrap}
+  .noms{height:auto;margin-top:28px;gap:0}.noms li{height:44px;background:linear-gradient(var(--k),var(--k)) 0 0/22px 100% no-repeat;padding-left:36px}.noms li+li{border-top:2px solid var(--noir)}
+  .vues{grid-template-columns:1fr 1fr}.vues>.c{grid-column:auto;padding-inline:var(--p)}
+  .vues .ligne{display:block}
+  .travail{padding:0 0 24px}
+  .doc{padding:32px 24px 28px}
+  .cases{grid-template-columns:1fr}
+  .barres li{grid-template-columns:1fr auto auto;height:auto;padding:12px 0;gap:8px 16px}.barres i{grid-column:1/-1;order:4;height:14px}
+  .quatre .c{min-height:210px}
+  #lire .pile2{grid-auto-rows:auto}
+  .fonds>.c,.fonds .e{min-height:0}.fonds svg,.fonds .s7 svg{width:200px;margin-block:8px}
+  .autres .c{padding-block:32px}
+  .fin>.c{padding-block:56px}.fin>.c svg{width:190px}.fin .pile2 .c{min-height:0;grid-template-columns:6.5em 1fr;gap:16px}
+}
+@media (max-width:560px){
+  .quatre{grid-template-columns:1fr}
+  .rang.autres>.c:not(:first-child){grid-column:span 7}
+  .rang.autres>.c:nth-child(odd):not(:first-child){grid-column:span 8}
+  .autres svg{width:104px}
+  .chemise dl,.pave{font-size:0}
+  .chemise dl{display:none}
+  .champ{grid-template-columns:1fr}
+  .surfaces>.surface{aspect-ratio:8/5;background-size:300% auto;background-position:var(--x) 42%}
+  .surfaces{display:grid}
+  .surfaces>:nth-child(1){order:1}.surfaces>:nth-child(4){order:2}.surfaces>:nth-child(2){order:3}.surfaces>:nth-child(5){order:4}.surfaces>:nth-child(3){order:5}.surfaces>:nth-child(6){order:6}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="cadre" d="M0 500A500 500 0 1 1 1000 500A500 500 0 1 1 0 500ZM104 500A396 396 0 1 1 896 500A396 396 0 1 1 104 500Z"/>
+<path id="l" d="M437 141.4A180 180 0 1 0 670.2 251.4C650.9 338.8 618.5 409 534.2 409L437 409Z"/>
+<path id="c" d="M487 515.6A206 206 0 0 1 330.7 427.4A180 180 0 1 0 487 715L487 682.6C451.4 716.1 418.1 736.6 368.2 736.6C324.5 736.6 289 686.6 289 625C289 566.3 324.5 518.8 368.2 518.8C418.1 518.8 451.4 537.6 487 568.3Z"/>
+<path id="b" d="M513 515.6A206 206 0 0 0 669.3 427.4A180 180 0 0 1 836.6 594.4L774 607L836.6 619.6A180 180 0 0 1 513 715ZM604.8 517L667.8 517C705.6 517 730.8 534 730.8 555.7C730.8 577.4 705.6 594.5 667.8 594.5L604.8 594.5ZM604.8 619.5L677.7 619.5C721.4 619.5 750.6 646.1 750.6 679.8C750.6 713.6 721.4 740.2 677.7 740.2L604.8 740.2Z"/>
+<symbol id="s" viewBox="0 0 1000 1000"><use href="#l"/><use href="#c"/><use href="#b"/><use href="#cadre"/></symbol>
+</defs></svg>
+<main>
+
+<section class="rang couverture" id="paliers">
+  <div class="c s8 grand"><svg viewBox="0 0 1000 1000" role="img" aria-label="Sceau : trois ronds taillés en L, C et B, un seul joint, dans un cadre rond"><g><use href="#l"/><use href="#c"/><use href="#b"/><use href="#cadre"/></g></svg></div>
+  <div class="c s7 dit"><div>
+    <p class="e">Objet&nbsp;: couleurs</p>
+    <h1>Les cents billions</h1>
+    <div class="txt"><p>On part du noir, qui vaut 1. À chaque joint, le contraste est multiplié par 2,14. Au quatrième, on arrive au blanc&nbsp;: 21.</p></div>
+  </div></div>
+  <div class="c s3 bas palier"><p class="n">1,00</p><p><span>Noir</span><span class="code">#000000</span></p></div>
+  <div class="c s3 bas palier" style="--fond:#434343"><p class="n">2,12</p><p><span>Filet</span><span class="code">#434343</span></p></div>
+  <div class="c s3 bas palier" style="--fond:#757575;--texte:#000"><p class="n">4,55</p><p><span>Retrait</span><span class="code">#757575</span></p></div>
+  <div class="c s3 bas palier" style="--fond:#B1B1B1;--texte:#000"><p class="n">9,79</p><p><span>Gris de groupe</span><span class="code">#B1B1B1</span></p></div>
+  <div class="c s3 bas palier pal-blanc feuille"><p class="n">21,00</p><p><span>Blanc</span><span class="code">#FFFFFF</span></p></div>
+</section>
+
+<section class="rang metal" id="metal">
+  <figure class="c s10 image"><img src="nuancier-metal.png" width="2400" height="1300" alt="Insigne rond en métal gris poli dans le noir. La lumière va du blanc au presque noir sur la même pièce"></figure>
+  <div class="pile2 s5">
+    <div class="c bas panneau"><div><h2>Le gris est un métal éclairé</h2><div class="txt"><p>Pour donner plus de force, on ajoute de la lumière, jamais une couleur. Ni or, ni bleu marine.</p></div></div><p class="e">Insigne&nbsp;: 18&nbsp;mm, métal gris. Images calculées, rien n’est fabriqué.</p></div>
+    <figure class="c image revers"><img src="specimen-revers.png" width="1600" height="1000" loading="lazy" alt="Le même insigne porté sur une étoffe gris foncé, vue de près"></figure>
+  </div>
+</section>
+
+<section class="rang objets" id="objets">
+  <figure class="c s9 image"><picture><source media="(max-width:1000px)" srcset="specimen-plaque-390.png" width="1170" height="720"><img src="specimen-plaque.png" width="2560" height="1440" loading="lazy" alt="Plaque en métal gris brossé : le nom gravé en bas à gauche, le sceau en relief à droite"></picture><figcaption class="e">Plaque&nbsp;: le gris est la matière, le noir est le creux.</figcaption></figure>
+  <figure class="c s6 panneau">
+    <div class="carte"><div><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg></div><b>Les cents<br>billions</b><p>Prénom Nom<br>Plans 3D<br>00&nbsp;00&nbsp;00&nbsp;00&nbsp;00</p></div>
+    <figcaption class="e">Carte&nbsp;: papier noir, sceau gris, nom blanc.</figcaption>
+  </figure>
+</section>
+
+<section class="rang quinze" id="dosage" aria-label="Le dosage, en quinze colonnes">
+  <div class="c barre feuille"><p class="d" aria-hidden="true"><span>1</span></p><p class="e">Blanc</p></div>
+  <div class="c barre panneau"><p class="d" aria-hidden="true"><span>0</span></p><p class="e">Tôle</p></div>
+  <div class="c barre moities"><div style="background:#757575;color:#000"><p class="d" aria-hidden="true"><span>0</span></p><p class="e">Retrait</p></div><div style="background:#434343;justify-content:flex-end"><p class="e">Filet</p></div></div>
+  <div class="c barre trois s3 dossier"><p class="d" aria-hidden="true"><span>0</span><span>0</span><span>0</span></p><p class="e">Gris de groupe</p></div>
+  <div class="c neuf s9"><p class="d" aria-hidden="true"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></p></div>
+  <div class="c dedans s9">
+    <div class="duo"><h2>Un seul 1, quatorze zéros</h2><div class="txt"><p>Cent billions s’écrit ainsi. Nos pages aussi&nbsp;: quinze colonnes, une seule en blanc. Neuf restent noires&nbsp;: c’est le fond, et le calme. C’est un repère, pas un calcul.</p></div></div>
+    <table>
+      <thead><tr><th scope="col">Couleur</th><th scope="col" class="retire">Rôle</th><th scope="col">HEX</th><th scope="col" class="retire">RVB</th><th scope="col">Colonnes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Noir</th><td class="role retire">Le fond</td><td class="code">#000000</td><td class="retire">0 0 0</td><td>9</td></tr>
+        <tr><th scope="row">Tôle</th><td class="role retire">Un second plan, sous un objet</td><td class="code">#1F1F1F</td><td class="retire">31 31 31</td><td>1</td></tr>
+        <tr><th scope="row">Filet</th><td class="role retire">Les lignes</td><td class="code">#434343</td><td class="retire">67 67 67</td><td>½</td></tr>
+        <tr><th scope="row">Retrait</th><td class="role retire">Une note, le cadre d’un champ</td><td class="code">#757575</td><td class="retire">117 117 117</td><td>½</td></tr>
+        <tr><th scope="row">Gris de groupe</th><td class="role retire">Le sceau, les textes, les dossiers</td><td class="code">#B1B1B1</td><td class="retire">177 177 177</td><td>3</td></tr>
+        <tr><th scope="row">Blanc</th><td class="role retire">Une seule chose par écran</td><td class="code">#FFFFFF</td><td class="retire">255 255 255</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rang rapport" id="donnees">
+  <div class="pile2 s5 cote">
+    <div class="c bas"><div><h2>Six couleurs, prêtées aux données</h2><div class="txt"><p>Un client a ses couleurs&nbsp;: on prend les siennes. Sinon, on lui prête celles-ci. Elles portent des noms de fournitures et ne sortent jamais d’un graphique.</p></div></div></div>
+    <div class="c"><p class="e">Caisses vendues dans l’année</p><p class="chiffre blanc">788</p></div>
+    <div class="c"><p class="e">Mois le plus fort</p><p class="chiffre">Septembre, 98</p></div>
+  </div>
+  <figure class="c s10 bas">
+    <div class="courbe">
+      <div>
+        <ol class="mois" role="img" aria-label="Ventes d’une papeterie, mois par mois, en six rayons. Le mois le plus fort est septembre.">
+          <li><i style="--v:5"></i><i style="--v:7"></i><i style="--v:8"></i><i style="--v:9"></i><i style="--v:8"></i><i style="--v:12"></i></li>
+          <li><i style="--v:5"></i><i style="--v:8"></i><i style="--v:9"></i><i style="--v:9"></i><i style="--v:9"></i><i style="--v:11"></i></li>
+          <li><i style="--v:6"></i><i style="--v:8"></i><i style="--v:11"></i><i style="--v:10"></i><i style="--v:9"></i><i style="--v:13"></i></li>
+          <li><i style="--v:6"></i><i style="--v:9"></i><i style="--v:10"></i><i style="--v:11"></i><i style="--v:8"></i><i style="--v:12"></i></li>
+          <li><i style="--v:7"></i><i style="--v:9"></i><i style="--v:12"></i><i style="--v:11"></i><i style="--v:10"></i><i style="--v:13"></i></li>
+          <li><i style="--v:8"></i><i style="--v:10"></i><i style="--v:12"></i><i style="--v:12"></i><i style="--v:9"></i><i style="--v:14"></i></li>
+          <li><i style="--v:5"></i><i style="--v:7"></i><i style="--v:9"></i><i style="--v:9"></i><i style="--v:7"></i><i style="--v:10"></i></li>
+          <li><i style="--v:9"></i><i style="--v:11"></i><i style="--v:13"></i><i style="--v:12"></i><i style="--v:10"></i><i style="--v:16"></i></li>
+          <li><i style="--v:14"></i><i style="--v:15"></i><i style="--v:18"></i><i style="--v:16"></i><i style="--v:13"></i><i style="--v:22"></i></li>
+          <li><i style="--v:10"></i><i style="--v:12"></i><i style="--v:14"></i><i style="--v:14"></i><i style="--v:11"></i><i style="--v:17"></i></li>
+          <li><i style="--v:9"></i><i style="--v:11"></i><i style="--v:13"></i><i style="--v:13"></i><i style="--v:10"></i><i style="--v:16"></i></li>
+          <li><i style="--v:11"></i><i style="--v:13"></i><i style="--v:15"></i><i style="--v:14"></i><i style="--v:12"></i><i style="--v:17"></i></li>
+        </ol>
+        <p class="axe e" aria-hidden="true"><span>Janv.</span><span>Févr.</span><span>Mars</span><span>Avril</span><span>Mai</span><span>Juin</span><span>Juill.</span><span>Août</span><span>Sept.</span><span>Oct.</span><span>Nov.</span><span>Déc.</span></p>
+      </div>
+      <ol class="noms">
+        <li style="--v:11;--k:#DBF350"><span>Surligneur</span><span class="code">#DBF350</span></li>
+        <li style="--v:13;--k:#48D1FA"><span>Copie</span><span class="code">#48D1FA</span></li>
+        <li style="--v:15;--k:#F6850B"><span>Onglet</span><span class="code">#F6850B</span></li>
+        <li style="--v:14;--k:#269A69"><span>Registre</span><span class="code">#269A69</span></li>
+        <li style="--v:12;--k:#E01531"><span>Tampon</span><span class="code">#E01531</span></li>
+        <li style="--v:17;--k:#2342EB"><span>Stylo</span><span class="code">#2342EB</span></li>
+      </ol>
+    </div>
+    <figcaption class="e">Ventes d’une papeterie, données d’essai. Dessous, le plus petit écart entre deux couleurs&nbsp;: zéro voudrait dire identiques.</figcaption>
+  </figure>
+</section>
+<section class="rang vues groupe" aria-label="Les six couleurs vues par une personne daltonienne, puis en photocopie">
+  <div class="c"><p class="ligne"><span>Vues sans le rouge</span> <span class="n">14,1</span></p><div class="vue" aria-hidden="true"><i style="background:#FFE637"></i><i style="background:#B9CCFC"></i><i style="background:#A79300"></i><i style="background:#988E66"></i><i style="background:#5F5730"></i><i style="background:#0064F0"></i></div></div>
+  <div class="c"><p class="ligne"><span>Vues sans le vert</span> <span class="n">14,3</span></p><div class="vue" aria-hidden="true"><i style="background:#FFE85C"></i><i style="background:#A1BAFA"></i><i style="background:#C2AD08"></i><i style="background:#8A846C"></i><i style="background:#8F8028"></i><i style="background:#0050E8"></i></div></div>
+  <div class="c"><p class="ligne"><span>Vues sans le bleu</span> <span class="n">14,8</span></p><div class="vue" aria-hidden="true"><i style="background:#E8E6D2"></i><i style="background:#00DEDE"></i><i style="background:#FF6B72"></i><i style="background:#00998D"></i><i style="background:#F70024"></i><i style="background:#007393"></i></div></div>
+  <div class="c"><p class="ligne"><span>En photocopie</span> <span class="n">8,7</span></p><div class="vue" aria-hidden="true"><i style="background:#E7E7E7"></i><i style="background:#C2C2C2"></i><i style="background:#A3A3A3"></i><i style="background:#888888"></i><i style="background:#717171"></i><i style="background:#5A5A5A"></i></div></div>
+</section>
+
+<section class="rang dossier" id="dossier">
+  <div class="c s5 bas">
+    <div><h2>Le dossier est gris, le travail est blanc</h2><div class="txt"><p>La nuit s’inverse, sauf le blanc. Il reste au client. Sur sa feuille, les six couleurs sont plus sombres.</p></div></div>
+    <dl class="roles e"><dt class="second">Fond</dt><dd>Gris de groupe</dd><dt class="second">Texte, sceau, lignes</dt><dd>Noir</dd><dt class="second">Second texte</dt><dd class="second">Filet</dd><dt class="second">Feuille</dt><dd>Blanc</dd></dl>
+  </div>
+  <div class="c s10 travail">
+    <article class="doc">
+      <div class="tete"><div class="marque"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents<br>billions</span></div><p class="e second">Données d’essai, en caisses</p></div>
+      <dl class="cases"><div><dt>Objet</dt><dd>Bilan de l’année</dd></div><div><dt>Client</dt><dd>Une papeterie</dd></div><div><dt>Livré</dt><dd>Le vendredi</dd></div></dl>
+      <ol class="barres">
+        <li><span>Stylo</span><i style="--v:100;--k:#0E0589"></i><span class="n">173</span><span class="code">#0E0589</span></li>
+        <li><span>Onglet</span><i style="--v:83.2;--k:#A95304"></i><span class="n">144</span><span class="code">#A95304</span></li>
+        <li><span>Registre</span><i style="--v:80.9;--k:#1B623F"></i><span class="n">140</span><span class="code">#1B623F</span></li>
+        <li><span>Copie</span><i style="--v:69.4;--k:#0F85C1"></i><span class="n">120</span><span class="code">#0F85C1</span></li>
+        <li><span>Tampon</span><i style="--v:67.1;--k:#84030C"></i><span class="n">116</span><span class="code">#84030C</span></li>
+        <li><span>Surligneur</span><i style="--v:54.9;--k:#9F970F"></i><span class="n">95</span><span class="code">#9F970F</span></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="rang" id="papier">
+  <div class="c s8 panneau table-papier"><div class="pile" role="img" aria-label="Une chemise de papier gris imprimée en noir, une feuille blanche qui dépasse à droite, une carte noire au sceau gris">
+    <div class="dessous"></div>
+    <div class="chemise"><svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 -.12"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg><div class="marque"><svg viewBox="0 0 1000 1000"><use href="#s"/></svg><span>Les cents<br>billions</span></div><dl><div><dt>Objet&nbsp;:</dt><dd>refonte d’un site</dd></div><div><dt>Livré&nbsp;:</dt><dd>le vendredi</dd></div></dl></div>
+    <div class="pave"><svg viewBox="0 0 1000 1000"><defs><linearGradient id="sat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6d6d6"/><stop offset=".45" stop-color="#a8a8a8"/><stop offset="1" stop-color="#7c7c7c"/></linearGradient></defs><g fill="url(#sat)"><use href="#s" fill="url(#sat)"/></g></svg></div>
+  </div></div>
+  <div class="pile2 s7 ecrit">
+    <div class="c panneau"><h2>Une seule encre&nbsp;: le noir</h2><div class="txt"><p>Le gris n’est pas imprimé&nbsp;: c’est le papier. Le blanc non plus&nbsp;: c’est la feuille du client. Sur la carte noire, le sceau est posé à chaud, en gris satiné.</p></div></div>
+    <div class="c panneau bas">
+      <table>
+        <thead><tr><th scope="col">Si l’on doit imprimer un gris</th><th scope="col">Couché</th><th scope="col">Non couché</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gris de groupe</th><td>N 41</td><td>N 39</td></tr>
+          <tr><th scope="row">Retrait</th><td>N 69</td><td>N 74</td></tr>
+          <tr><th scope="row">Filet</th><td>N 90</td><td>hors d’atteinte</td></tr>
+        </tbody>
+      </table>
+      <p class="e txt">Noir seul, en pourcentage. Valeurs théoriques&nbsp;: une épreuve est obligatoire. Parmi les six couleurs des données, Stylo est la plus fragile&nbsp;: en quatre encres, son bleu vire au violet gris.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rang" id="lire">
+  <div class="pile2 s6">
+    <div class="c"><h2>Deux paliers d’écart, et on lit</h2><div class="txt"><p>Un texte demande 4,5 de contraste. Avec deux paliers entre le fond et la lettre, on l’a toujours. Avec un seul, ce sont deux surfaces, jamais un texte.</p></div></div>
+    <div class="c"><label for="adresse">Votre adresse</label><div class="champ"><input id="adresse" type="email" autocomplete="email" placeholder="prenom@exemple.fr"><button type="button">Envoyer</button></div><p class="e" style="margin-top:16px">Un champ et son bouton&nbsp;: un cadre fermé, un seul filet.</p></div>
+  </div>
+  <div class="quatre s9">
+    <div class="c bas feuille"><p class="ligne"><span>Quatre paliers</span><span class="n">21,00</span></p><p class="essai">Livré&nbsp;: le vendredi.</p></div>
+    <div class="c bas dossier"><p class="ligne"><span>Trois paliers</span><span class="n">9,79</span></p><p class="essai">Livré&nbsp;: le vendredi.</p></div>
+    <div class="c bas"><p class="ligne"><span>Deux paliers</span><span class="n">4,55</span></p><p class="essai" style="color:#757575">Livré&nbsp;: le vendredi.</p></div>
+    <div class="c bas" style="--fond:#434343"><p class="ligne"><span>Un seul palier, refusé</span><span class="n">2,14</span></p><p class="essai" style="color:#757575" aria-hidden="true">Livré&nbsp;: le vendredi.</p></div>
+  </div>
+</section>
+
+<section class="rang surfaces" id="surfaces">
+  <div class="c s5 surface" style="--x:0%" role="img" aria-label="Le L, le C et le B vus de près, là où ils s’ajustent, en métal poli à creux noirci"></div>
+  <div class="c s5 surface" style="--x:50%" role="img" aria-label="Le même point, en métal satiné à creux gris"></div>
+  <div class="c s5 surface" style="--x:100%" role="img" aria-label="Le même point, en métal mat à creux du même gris"></div>
+  <div class="c s5"><h2>Poli</h2><div class="txt"><p>Creux noirci. Les trois lettres sautent aux yeux. Un seul objet à la fois, petit. Rang&nbsp;: Commit.</p></div></div>
+  <div class="c s5"><h2>Satiné</h2><div class="txt"><p>Creux gris. On le lit de près. C’est la surface courante. Rang&nbsp;: Core.</p></div></div>
+  <div class="c s5"><h2>Mat</h2><div class="txt"><p>Creux du même gris. Plus c’est important, moins ça brille. Rang&nbsp;: Root.</p></div></div>
+</section>
+
+<section class="rang fonds groupe" id="sceau">
+  <div class="c s7 nuit"><h2>La nuit</h2><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><p class="e">Gris de groupe sur Noir, 9,79. D’abord, partout.</p></div>
+  <div class="c s4 dossier"><h2>Le dossier</h2><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><p class="e">Noir sur Gris de groupe, 9,79. Devis et bilans.</p></div>
+  <div class="c s4 feuille"><h2>La feuille</h2><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><p class="e">Noir sur Blanc, 21,00. Facture et tampon.</p></div>
+</section>
+<section class="rang autres groupe" aria-label="Le sceau dans les autres cas">
+  <div class="c s3"><p>Le sceau change de lumière, jamais de forme.</p><p class="e">Quatre ouvertures laissent voir le fond, une par domaine&nbsp;: sites web, plans&nbsp;3D, automatisation et Power&nbsp;BI, visuels.</p></div>
+  <div class="c s3 nuit"><svg viewBox="0 0 1000 1000" aria-hidden="true" style="color:#757575"><use href="#s"/></svg><p class="e">Retrait sur Noir, 4,55. Pied de page.</p></div>
+  <div class="c s3 dossier"><svg viewBox="0 0 1000 1000" aria-hidden="true" style="color:#434343"><use href="#s"/></svg><p class="e">Filet sur Gris, 4,61. Pied de dossier.</p></div>
+  <div class="c s3" style="--fond:#CDB9F5;--texte:#000"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><p class="e">Noir, 11,85. Chez un client aux couleurs claires.</p></div>
+  <div class="c s3" style="--fond:#2E6B2A;--texte:#fff"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><p class="e">Blanc, 6,45. Chez un client aux couleurs sombres.</p></div>
+</section>
+
+<section class="rang fin" id="livre">
+  <div class="c s7"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg></div>
+  <div class="pile2 s8">
+    <div class="c"><p class="e">Au groupe</p><p>Un noir, quatre paliers, un second plan.</p></div>
+    <div class="c"><p class="e">Aux données</p><p>Six couleurs prêtées, en deux versions.</p></div>
+    <div class="c"><p class="e">Au client</p><p class="blanc">Le blanc.</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+/* Au défilement, la lumière monte case après case, et le filet vient en dernier. Sans défilement ni script, tout est allumé. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  addEventListener('scroll',function(){
+    var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('attend');o.unobserve(x.target)}})},{rootMargin:'0px 0px -16% 0px'});
+    document.querySelectorAll('.rang').forEach(function(r){if(r.getBoundingClientRect().top>innerHeight){r.classList.add('attend');o.observe(r)}});
+  },{once:true,passive:true});
+})();
+</script>
+</body>
+</html>

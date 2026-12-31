@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quatre idées simples</title>
+<meta name="claude:search" content="Quatre directions d'identité visuelle très simples pour l'agence Les cents billions, en noir et blanc : l'ombre, le trait, le curseur, le cadre. Chacune avec une affiche animée, un signe d'attente et trois publications.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Geist+Mono:wght@500;700&family=Familjen+Grotesk:wght@500;700&family=Host+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#000;font:18px/1.5 'Host Grotesk',Arial,sans-serif}
+header,section{padding:56px max(20px,calc((100vw - 1180px)/2))}section{padding-top:20px;padding-bottom:72px}h1,h2{margin:0;line-height:1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}h1{font-size:clamp(44px,7vw,88px)}h2{font-size:clamp(38px,5vw,60px)}p{margin:12px 0 0;max-width:58ch}
+svg{display:block;width:100%;height:auto;background:#E8E9EB}.b{margin-top:26px}.r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.f1{font-family:'Mona Sans';font-stretch:112%;font-weight:760}.f2{font-family:'Familjen Grotesk';font-weight:700}.f3{font-family:'Geist Mono';font-weight:700}.f4{font-family:'Host Grotesk';font-weight:800}
+@media(max-width:700px){.r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><header><h1>Quatre idées simples</h1><p>Un seul geste par idée. Tout est en noir et blanc pour comparer l’idée elle-même. Les couleurs viendront après ton choix, et le logo reste ouvert.</p></header><main></main>
+<script>
+const K='#000',G='#E8E9EB',W='#fff',bor=t=>Math.max(0,Math.min(1,t)),dx=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const P=(p,f)=>`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${f}"/>`,R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const X=(x,y,z,l,c,f=K,a='')=>`<text class="${c}" font-size="${z}" fill="${f}" ${a}>${l.map((s,i)=>`<tspan x="${x}" y="${y+i*z*1.02}">${s}</tspan>`).join('')}</text>`;
+const nom=(c,f=K,y=1010)=>X(64,y,34,['Les cents billions'],c,f);
+// 1. l'ombre : une plaque debout (blanche) et sa projection au sol
+const om=(x,y,k,sh,sx,sy,f=.75)=>P(sh.map(([a,h])=>[x+a*k*(1+h*f)+h*k*sx,y+h*k*sy]),K)+P(sh.map(([a,h])=>[x+a*k,y-h*k]),W);
+const CAR=[[0,0],[0,1],[1,1],[1,0]],MAI=[[0,0],[0,.75],[.6,1.25],[1.2,.75],[1.2,0]],FEN=[[0,0],[0,1],[1.5,1],[1.5,0]];
+const bar=(x,y,k,hs,sx,sy)=>hs.map((h,i)=>P([[0,0],[0,h],[.6,h],[.6,0]].map(([a,q])=>[x+(i*.95+a)*k+q*k*sx,y+q*k*sy]),K)).join('')+hs.map((h,i)=>R(x+i*.95*k,y-h*k,.6*k,h*k,W)).join('');
+const cadran=(cx,cy,r,a)=>{const c=r*.24,L=r*.95,ux=Math.cos(a)*L,uy=Math.sin(a)*L,z=2.1,q=[[-c,-c],[c,-c],[c,c],[-c,c]].map(([m,n])=>[cx+m,cy+n]);return q.map((p,i)=>{const n=q[(i+1)%4];return P([p,n,[cx+(n[0]-cx)*z+ux,cy+(n[1]-cy)*z+uy],[cx+(p[0]-cx)*z+ux,cy+(p[1]-cy)*z+uy]],K)}).join('')+P(q.map(([m,n])=>[cx+(m-cx)*z+ux,cy+(n-cy)*z+uy]),K)+P(q,W)};
+// 2. le trait
+const tr=(d,e,t=1)=>`<path d="${d}" fill="none" stroke="#000" stroke-width="${e}" stroke-miterlimit="8" pathLength="1000" stroke-dasharray="${t*1000} 2000"/>`;
+// 4. le cadre
+const ca=(x,y,w,h,e,b)=>P([[x,y],[x+b,y],[x+b,y+e],[x+e,y+e],[x+e,y+b],[x,y+b]],K)+P([[x+w,y+h],[x+w-b,y+h],[x+w-b,y+h-e],[x+w-e,y+h-e],[x+w-e,y+h-b],[x+w,y+h-b]],K);
+const I=[
+{n:'L’ombre',p:'Une petite forme, une ombre immense. Une petite équipe peut peser lourd. Le signe d’attente tourne comme un cadran solaire.',c:'f1',
+ a:t=>{const q=dx(bor(t/.55)),L=(p,z)=>[p[0]+(z[0]-p[0])*q,p[1]+(z[1]-p[1])*q],a=[120,450],b=[240,330],c=[240,450];return P([a,b,L(b,[1640,430]),L(c,[1640,960]),L(a,[330,960])],K)+R(120,330,120,120,W)+X(112,210,130,['Petite équipe.'],'f1')+(q>.75?X(440,790,130,['Grande ombre.'],'f1',W,`opacity="${bor((q-.75)/.2)}"`):'')},
+ w:t=>cadran(500,500,300,t*Math.PI*2-2.2),
+ s:[()=>X(64,150,104,['Vos chiffres','grandissent.'],'f1')+bar(120,640,150,[.5,.8,1.2,1.7],1.1,1.0)+nom('f1'),()=>X(64,150,104,['Voir grand','avant de bâtir.'],'f1')+om(330,560,170,MAI,1.9,2.2)+nom('f1'),()=>X(64,150,104,['Un site','qui marque.'],'f1')+om(180,560,190,FEN,2.4,2.4)+nom('f1')]},
+{n:'Le trait',p:'Une seule ligne, sans la lever. Elle entre d’un côté, dessine la solution, et repart. Le signe d’attente est la même ligne qui court sans s’arrêter.',c:'f2',
+ a:t=>tr('M0 760H260V440H700V760H860V560L1040 390L1220 560V760H1340V640H1430V520H1520V400H1600',30,dx(bor(t/.7)))+X(100,220,130,['On ne lâche pas le fil.'],'f2'),
+ w:t=>`<path d="M250 250H750V750H250Z" fill="none" stroke="#000" stroke-width="62" pathLength="100" stroke-dasharray="62 38" stroke-dashoffset="${-t*100}"/>`,
+ s:[()=>X(64,150,112,['Vos chiffres,','au clair.'],'f2')+tr('M0 820H240V700H440V580H640V460H840V340H1080',34)+nom('f2'),()=>X(64,150,112,['Votre plan,','debout.'],'f2')+tr('M0 860H280V590L540 370L800 590V860H1080',34)+nom('f2'),()=>X(64,150,112,['Votre site,','d’un trait.'],'f2')+tr('M0 860H200V400H880V520H200V860H880V400H880V860H1080',34)+nom('f2')]},
+{n:'Le curseur',p:'Le bloc qui clignote quand on écrit. C’est l’attente, puis la réponse. Pour changer d’image, il grandit jusqu’à remplir l’écran.',c:'f3',
+ a:t=>{const m='Un problème ?',n=Math.floor(bor(t/.38)*m.length),x=100+n*78,q=dx(bor((t-.5)/.25)),L=(a,b)=>a+(b-a)*q;return X(100,480,130,[m.slice(0,n).replaceAll(' ','\u00a0')],'f3')+R(L(x+8,0),L(370,0),L(78,1600),L(140,900),K)+(q>.98?X(100,480,130,['Réglé.'],'f3',W)+R(584,370,78,140,W):'')},
+ w:t=>(t*2%1<.55?R(390,290,220,420,K):''),
+ s:[()=>X(64,150,92,['Vos chiffres','répondent.'],'f3')+[180,290,400,560].map((h,i)=>R(64+i*215,880-h,150,h,K)).join('')+nom('f3'),()=>R(0,0,1080,1080,K)+X(64,150,92,['Entrez avant','les travaux.'],'f3',W)+R(420,440,240,440,W)+nom('f3',W),()=>X(64,150,92,['Votre site','commence ici'],'f3')+R(64,400,190,350,K)+nom('f3')]},
+{n:'Le cadre',p:'Deux coins qui entourent ce qui compte. On trouve le problème au milieu du bruit. Le signe d’attente cherche, puis se resserre.',c:'f4',
+ a:t=>{const q=dx(bor(t/.5)),o=1-.82*bor((t-.35)/.2),L=(a,b)=>a+(b-a)*q;const li=['tout ralentit depuis lundi','le fichier refuse de s’ouvrir','personne ne sait pourquoi','on refait tout à la main'];return li.map((l,i)=>X(100,190+i*190,104,[l],'f4',K,`opacity="${i==2?1:o}"`)).join('')+ca(L(24,38),L(40,436),L(1552,1400),L(820,190),24,110)},
+ w:t=>{const s=170+130*Math.abs(Math.cos(t*Math.PI));return ca(500-s,500-s,2*s,2*s,58,170)},
+ s:[()=>X(64,150,112,['Le chiffre','qui compte.'],'f4')+X(540,700,250,['+21 %'],'f4',K,'text-anchor="middle"')+ca(70,420,940,420,30,130)+nom('f4'),()=>X(64,150,112,['Votre maison,','avant la grue.'],'f4')+P([[340,820],[340,620],[540,460],[740,620],[740,820]],K)+ca(200,390,680,510,30,130)+nom('f4'),()=>X(64,150,112,['Un site,','rien de trop.'],'f4')+R(330,560,420,130,K)+X(540,642,50,['Écrire'],'f4',W,'text-anchor="middle"')+ca(170,410,740,430,30,130)+nom('f4')]}];
+const V=(w,h,s,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`;
+document.querySelector('main').innerHTML=I.map((o,i)=>`<section data-i="${i}"><h2>${i+1}. ${o.n}</h2><p>${o.p}</p><div class="b">${V(1600,900,o.a(1),'Affiche animée, '+o.n)}</div><div class="r">${o.s.map(f=>V(1080,1080,f(),'Publication')).join('')}${V(1000,1000,o.w(.12),'Signe d’attente')}</div></section>`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const vus=new Map,ob=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vus.has(e.target)||vus.set(e.target,performance.now()):vus.delete(e.target)),{threshold:.15});document.querySelectorAll('section').forEach(s=>ob.observe(s));
+window.go=1;(function b(n){if(window.go)vus.forEach((t0,s)=>{const o=I[s.dataset.i],v=s.querySelectorAll('svg'),d=n-t0;v[0].innerHTML=o.a(bor(d%7000/3600));v[4].innerHTML=o.w(d/2600%1)});requestAnimationFrame(b)})(performance.now())}
+</script></body></html>

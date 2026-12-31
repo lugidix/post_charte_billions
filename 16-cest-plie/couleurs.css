@@ -1,0 +1,42 @@
+/* Courrier */
+.jeu-courrier {
+  --fond: #E9EEF9;
+  --recto: #2B4BE3;
+  --verso: #FF8F6B;
+  --encre: #131A3D;
+}
+/* Copie rose */
+.jeu-copie-rose {
+  --fond: #FFC9D6;
+  --recto: #FFFFFF;
+  --verso: #E3203B;
+  --encre: #3A0713;
+}
+/* Kraft */
+.jeu-kraft {
+  --fond: #0F4A3C;
+  --recto: #D9A066;
+  --verso: #FFF6E6;
+  --encre: #FFF6E6;
+}
+/* Calque */
+.jeu-calque {
+  --fond: #C8E4F4;
+  --recto: #FFFFFF;
+  --verso: #0B3C8C;
+  --encre: #07214D;
+}
+/* Chantier */
+.jeu-chantier {
+  --fond: #FFD84A;
+  --recto: #1B1B1B;
+  --verso: #FFFFFF;
+  --encre: #111111;
+}
+/* Nuit */
+.jeu-nuit {
+  --fond: #1A1533;
+  --recto: #B79CFF;
+  --verso: #FF6A3D;
+  --encre: #F3EEFF;
+}

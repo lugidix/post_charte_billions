@@ -1,0 +1,80 @@
+{
+ "name": "Les cents billions, Millimètre",
+ "dataColors": [
+  "#1230E6",
+  "#0B1138",
+  "#6E80F2",
+  "#8A93B8",
+  "#A9B4F4",
+  "#4A5BD9"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#0B1138",
+ "tableAccent": "#1230E6",
+ "good": "#1E7B4F",
+ "neutral": "#8A8A8A",
+ "bad": "#B3261E",
+ "textClasses": {
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 14,
+   "color": "#0B1138"
+  },
+  "label": {
+   "fontFace": "Segoe UI",
+   "fontSize": 11,
+   "color": "#0B1138"
+  },
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 36,
+   "color": "#0B1138"
+  },
+  "header": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 12,
+   "color": "#0B1138"
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": true,
+      "color": {
+       "solid": {
+        "color": "#FFFFFF"
+       }
+      },
+      "transparency": 0
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ]
+   }
+  },
+  "page": {
+   "*": {
+    "background": [
+     {
+      "color": {
+       "solid": {
+        "color": "#E7EAF1"
+       }
+      },
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

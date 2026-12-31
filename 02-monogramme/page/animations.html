@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : les mouvements</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+/* Ortica Linear, Apfel Grotezk : © Collletttivo, SIL Open Font License 1.1 */
+@font-face{font-family:"Ortica Linear";font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica Linear";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica secours";src:local("Palatino Linotype"),local("Palatino"),local("Georgia");size-adjust:103%;ascent-override:99%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:"Apfel secours";src:local("Segoe UI");size-adjust:96.6%;ascent-override:96.5%;descent-override:29%;line-gap-override:0%}
+
+:root{
+  --nuit:#0A1730;--nuit-claire:#192C54;--ardoise:#3F557F;--brume:#8FA0BF;--givre:#E6EBF5;
+  --cuivre:#D48257;--cuivre-fonce:#8D481F;
+  --titres:"Ortica Linear","Ortica secours","Palatino Linotype",Georgia,serif;
+  --texte:"Apfel Grotezk","Apfel secours","Segoe UI",Arial,sans-serif;
+  --t-chiffre:clamp(4rem,2.886rem + 4.571vw,7rem);
+  --t-1:clamp(2.5rem,1.625rem + 3.592vw,5.25rem);
+  --t-2:clamp(1.75rem,1.379rem + 1.524vw,2.75rem);
+  --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
+  --marge:12vw;
+  /* Le mouvement : une courbe, un pas de 140 ms */
+  --courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--nuit);color-scheme:dark}
+canvas{display:block;width:100%}
+body{margin:0;background:var(--nuit);color:var(--givre);font:400 1.125rem/1.7 var(--texte);letter-spacing:.01em;font-kerning:normal;font-synthesis:none}
+h1,h2,p{margin:0;font-weight:400}
+.titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.titre span{display:inline-block}
+/* Une seule grande lettre, au premier mot du titre ; .np la redonne ailleurs */
+.titre>span:first-child::first-letter,.titre .np::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
+.titre .bord{margin-left:.05em}
+.titre b{font-weight:400;white-space:nowrap}
+.t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}
+.chapo{font-size:var(--t-chapo);line-height:1.55;letter-spacing:0;max-width:24em;text-wrap:balance}
+.texte{max-width:22.5em;text-wrap:pretty}
+.petit{font-weight:500;font-size:clamp(.875rem,.82rem + .225vw,1rem);line-height:1.55;letter-spacing:.02em}
+
+section{position:relative;padding-block:130px;--fond:var(--nuit);--trait:var(--cuivre);--second:var(--brume);background:var(--fond)}
+.claire{--fond:var(--givre);--trait:var(--cuivre-fonce);--second:var(--ardoise);color:var(--nuit)}
+/* Sept colonnes : trois pour les mots, quatre pour l'animation. .envers échange les deux côtés */
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:36px;margin-inline:var(--marge);align-items:center}
+.dit{grid-column:1/4}.vu{grid-column:4/8;min-width:0}
+.envers>.dit{grid-column:5/8}.envers>.vu{grid-column:1/5;grid-row:1}
+.titre+:is(.chapo,.texte){margin-top:20px}
+.note{margin-top:24px;color:var(--second)}
+
+.signe{display:block;fill:currentColor;overflow:visible;height:var(--h);width:calc(var(--h)*.79861)}
+.signe.menu{width:calc(var(--h)*.875)}
+
+/* Le bouton : le texte seul, souligné par le filet. Au survol, le filet monte derrière les lettres et se pose au-dessus */
+.lien{position:relative;display:inline-block;margin-top:36px;padding:10px 0 12px;min-height:44px;line-height:1.3;color:inherit;font-family:inherit;font-size:1.125rem;letter-spacing:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.lien::before{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--trait);transition:transform var(--court) var(--courbe)}
+.lien span{position:relative;-webkit-text-stroke:7px var(--fond);paint-order:stroke fill}
+.lien:is(:hover,:focus-visible)::before{transform:translateY(-36px)}
+.lien:focus-visible{outline:1px solid currentColor;outline-offset:10px;border-radius:2px}
+
+/* La première section : les mots à gauche, le signe en grand à droite */
+#entree{--h:min(460px,33vw);min-height:min(100svh,900px);display:grid;align-items:center;padding-block:88px}
+#entree .dit{grid-column:1/5}#entree .vu{grid-column:5/8}
+#entree .signe{margin-left:auto}
+.metier{height:clamp(320px,33vw,500px);border-radius:2px}
+/* Les deux écrans partent du même point : ni les mots ni l'étoffe ne bougent */
+.ecran .g{align-items:start}
+.ecran canvas{height:clamp(300px,28vw,420px)}
+
+/* ---------- Les brins ----------
+   Chaque lettre est découverte le long de son axe par un trait de masque. Le trait ne se voit jamais. */
+mask :is(path,use){fill:none;stroke:#fff;stroke-dasharray:1 3;stroke-linejoin:round}
+mask .v{stroke:#000;stroke-width:240} /* le vide : même course que le C, découpé à sa forme par #coupe */
+@keyframes tirer{from{stroke-dashoffset:1.001}to{stroke-dashoffset:0}}
+@keyframes ouvrir{from{stroke-dashoffset:.985}to{stroke-dashoffset:-.016}} /* le vide précède le C de 28 unités */
+@keyframes montrer{from{visibility:hidden}to{visibility:visible}}
+@keyframes cacher{from{visibility:visible}to{visibility:hidden}}
+
+/* 1. L'entrée */
+.entree .brins{visibility:hidden}
+.entree.joue .brins{animation:cacher 1ms 1400ms both}
+.entree.joue .exact{animation:montrer 1ms 1400ms both}
+.entree.joue .l{animation:tirer 1120ms var(--courbe) both}
+.entree.joue .c{animation:tirer 1260ms 140ms var(--courbe) both}
+.entree.joue .v{animation:ouvrir 1260ms 140ms var(--courbe) both}
+.entree.joue .b{animation:tirer 980ms 420ms var(--courbe) both}
+.entree.joue .t{animation:tirer 520ms 810ms var(--courbe) both}
+
+/* 2. La transition */
+.passage{display:grid;padding:0;overflow:hidden;min-height:clamp(680px,100svh,1000px)}
+.ecran{grid-area:1/1;position:relative;display:grid;align-items:center;padding-block:130px;background:var(--fond);color:var(--givre)}
+.ecran.claire{color:var(--nuit)}
+.passage[data-ecran=nuit] #ecran-givre,.passage[data-ecran=givre] #ecran-nuit{visibility:hidden}
+.geant{position:absolute;z-index:2;top:50%;left:64%;height:122%;aspect-ratio:805/1008;transform:translate(-42.17%,-50%);overflow:visible;visibility:hidden}
+.passage[data-ecran=nuit] .geant{fill:var(--givre)}.passage[data-ecran=givre] .geant{fill:var(--nuit)}
+.passage.va .geant{visibility:visible}
+.passage.va[data-ecran=nuit] #ecran-givre,.passage.va[data-ecran=givre] #ecran-nuit{visibility:visible;z-index:3;clip-path:url(#dos)}
+@keyframes couvrir{from{transform:translateX(1px)}to{transform:translateX(-.16px)}}
+.passage.va .l{animation:tirer 980ms var(--courbe) both}
+.passage.va .c{animation:tirer 1120ms 140ms var(--courbe) both}
+.passage.va .v{animation:ouvrir 1120ms 140ms var(--courbe) both}
+.passage.va ~ svg #dos path{animation:couvrir 840ms 560ms var(--courbe) both}
+
+/* 3. L'attente, 14 pas de 140 ms : le C part (10 pas), revient un pas plus tard, puis se repose (3 pas) */
+@keyframes partir{0%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.62,.04,.24,1)}71.43%,100%{stroke-dashoffset:-1.001}}
+@keyframes revenir{0%,7.143%{stroke-dashoffset:1.001;animation-timing-function:cubic-bezier(.62,.04,.24,1)}78.572%,100%{stroke-dashoffset:0}}
+/* Le vide dépasse le C de 28 unités, au départ comme au retour */
+@keyframes partir-v{0%{stroke-dashoffset:.014;animation-timing-function:cubic-bezier(.62,.04,.24,1)}71.43%,100%{stroke-dashoffset:-.987}}
+@keyframes revenir-v{0%,7.143%{stroke-dashoffset:.987;animation-timing-function:cubic-bezier(.62,.04,.24,1)}78.572%,100%{stroke-dashoffset:-.014}}
+.attend .p{animation:partir 1960ms infinite}
+.attend .r{animation:revenir 1960ms infinite;stroke-dashoffset:1.001}
+.attend .v.p{animation-name:partir-v}.attend .v.r{animation-name:revenir-v}
+.attend.pause :is(.p,.r){animation-play-state:paused}
+.tailles{display:flex;align-items:flex-end;gap:72px}
+.tailles .petit{margin-top:22px;color:var(--second);white-space:nowrap}
+
+/* 4. Le chargement */
+.charge{position:relative;--h:min(260px,18vw)}
+.fantome{fill:var(--nuit-claire)}
+.charge .titre{position:absolute;white-space:nowrap;line-height:0;left:calc(var(--h)*1.0486);font-size:calc(var(--h)*.19)}
+.charge .titre:nth-of-type(1){top:calc(var(--h)*.3232)}.charge .titre:nth-of-type(2){top:calc(var(--h)*.5887)}.charge .titre:nth-of-type(3){top:calc(var(--h)*.8542)}
+.charge .titre i{display:block;font-style:normal;line-height:1.5;transform:translateY(-1.02em);overflow:hidden;padding-right:.1em}
+.charge .titre span{transition:transform 840ms var(--courbe)}
+.charge .titre:not(.la) span{transform:translateX(-106%)}
+.chiffre{font:400 var(--t-chiffre)/1 var(--titres);font-feature-settings:"lnum";letter-spacing:0;margin-left:-.02em}
+.chiffre span{display:inline-block;width:.6em;text-align:center}
+.chiffre span:first-child{width:auto;min-width:.44em;text-align:left}
+
+.calme{display:none}
+/* Près de la scène de transition, le défilement s'y pose : un écran en remplace vraiment un autre */
+@media(prefers-reduced-motion:no-preference){html{scroll-snap-type:y proximity}.passage{scroll-snap-align:start}}
+
+@media(max-width:860px){
+  :root{--marge:26px}
+  section,.ecran{padding-block:88px}
+  .g{display:block}.vu{margin-top:48px}
+  #entree{--h:216px;min-height:0;padding-block:52px 88px}
+  #entree .g{display:flex;flex-direction:column-reverse;align-items:flex-start}#entree .vu{margin:0 0 48px}
+  .metier{height:300px}
+  .ecran{align-items:start}.ecran .g{display:flex;flex-direction:column}.ecran canvas{order:-1;height:200px;margin:0 0 44px}
+  .tailles{gap:36px}
+  .charge{--h:min(152px,calc((100vw - 52px)/2.25))}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .vif{display:none}.calme{display:block}p.vif+.calme{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="logo" fill-rule="evenodd"><path d="M203 0H476V21C417.2 21 392 33.6 392 84V315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H392V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/><path d="M392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><path d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55Z"/><path d="M742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/></g>
+  <!-- Les mêmes pièces, B détaché de la barre -->
+  <path id="lettre-l" d="M203 0H476V21C417.2 21 392 33.6 392 84V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V84C287 33.6 261.8 21 203 21Z"/>
+  <path id="panses" fill-rule="evenodd" d="M380 315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H380ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/>
+  <path id="anse" d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55ZM742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/>
+  <!-- Le vide que le C ouvre dans la barre en passant dessus -->
+  <clipPath id="coupe"><path d="M267 723.78L287 734.93C319.57 753.09 355.16 765.24 392 771.63L412 775.1V889.16L392 887.91C356.51 885.69 321.26 880.07 287 870.91L267 865.56Z"/></clipPath>
+  <!-- Les axes des brins -->
+  <path id="axe-l" pathLength="1" d="M339.5 0V820C339.5 910 400 945 500 945H830"/>
+  <path id="axe-c" pathLength="1" d="M800 393L731.5 301C675.5 225.5 562.5 154 413 154C210.5 154 56 303.4 56 493.5C56 683.6 222.6 833 441 833C606.3 833 719 730.3 749 630L766 573"/>
+  <path id="axe-b" pathLength="1" d="M386 325.5H453C505 325.5 542.5 359 542.5 406C542.5 440 516 455 512 484C510 500 567 520 567 581C567 636 523 675.5 463.5 675.5H330"/>
+  <path id="axe-t" pathLength="1" d="M520 486.5H350"/>
+</defs></svg>
+
+<main>
+<section id="entree">
+  <div class="g">
+  <div class="dit">
+    <h1 class="titre t1"><span>Dessous,</span><br>puis dessus</h1>
+    <p class="chapo vif">Le signe se tresse sous vos yeux. Quatre mouvements suivent la même règle.</p>
+    <p class="chapo calme">Votre appareil demande peu de mouvement&nbsp;: le signe est déjà en place.</p>
+    <button class="lien vif" id="rejouer-entree" type="button"><span>Rejouer l’entrée</span></button>
+  </div>
+  <div class="vu">
+  <svg id="signe-entree" class="signe entree joue" viewBox="0 0 805 1008" role="img" aria-label="Les cents billions">
+    <mask id="e-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="l" href="#axe-l" stroke-width="400"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+    <mask id="e-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+    <mask id="e-b" maskUnits="userSpaceOnUse" x="370" y="300" width="250" height="400"><use class="b" href="#axe-b" stroke-width="112"/><use class="t" href="#axe-t" stroke-width="60"/></mask>
+    <g class="brins">
+      <g mask="url(#e-l)"><use href="#lettre-l"/></g>
+      <g mask="url(#e-b)"><use href="#panses"/></g>
+      <g mask="url(#e-c)"><use href="#anse"/></g>
+    </g>
+    <use class="exact" href="#logo"/>
+  </svg>
+  </div>
+  </div>
+</section>
+
+<section id="tissage" style="padding-top:40px">
+  <div class="g envers">
+    <div class="dit">
+      <h2 class="titre t2"><span>Rang</span> après&nbsp;rang</h2>
+      <p class="texte vif">Les rangs de la toile arrivent par la gauche. Chacun passe sous un écheveau, puis sur le suivant. Le filet de cuivre entre en dernier, court et droit.</p>
+      <p class="texte calme">Votre appareil demande peu de mouvement&nbsp;: la toile est déjà tissée, son filet en place.</p>
+      <p class="note petit">À l’ouverture d’un chapitre. <span class="vif">Une fois, en 1&nbsp;400&nbsp;ms</span><span class="calme">Immobile</span></p>
+      <button class="lien vif" id="retisser" type="button"><span>Rejouer le tissage</span></button>
+    </div>
+    <div class="vu"><canvas class="metier" data-etoffe="metier" role="img" aria-label="Quatre rangs passent l’un après l’autre dans une chaîne de cinq écheveaux, puis un court filet de cuivre"></canvas></div>
+  </div>
+</section>
+
+<section class="passage" id="transition" data-ecran="nuit">
+  <div class="ecran" id="ecran-nuit">
+    <div class="g"><div class="dit">
+      <h2 class="titre t2"><span>Changer</span> d’écran</h2>
+      <p class="chapo vif">Deux brins géants se croisent sur l’ancien écran, puis le nouveau le recouvre.</p>
+      <p class="chapo calme">Votre appareil demande peu de mouvement&nbsp;: le nouvel écran s’affiche aussitôt.</p>
+      <p class="note petit">Entre deux écrans. <span class="vif">1&nbsp;400&nbsp;ms</span><span class="calme">Immédiat</span></p>
+      <button class="lien" id="vers-givre" type="button"><span>Passer à la page claire</span></button>
+    </div><canvas class="vu" data-etoffe="avant" aria-hidden="true"></canvas></div>
+  </div>
+  <svg class="geant" viewBox="0 0 805 1008" aria-hidden="true">
+    <mask id="t-l" maskUnits="userSpaceOnUse" x="270" y="-500" width="140" height="2000"><path class="l" pathLength="1" d="M339.5 -300V1300" stroke-width="140"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+    <mask id="t-c" maskUnits="userSpaceOnUse" x="-10" y="100" width="830" height="800"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+    <g mask="url(#t-l)"><path d="M287 -500H392V1500H287Z"/></g>
+    <g mask="url(#t-c)"><use href="#anse"/></g>
+  </svg>
+  <div class="ecran claire" id="ecran-givre" inert>
+    <div class="g"><div class="dit">
+      <h2 class="titre t2"><span>La</span> même place</h2>
+      <p class="chapo">Le fond a changé, les mots et l’étoffe n’ont pas bougé. Vous savez où reprendre votre lecture.</p>
+      <p class="note petit">Entre deux écrans. <span class="vif">1&nbsp;400&nbsp;ms</span><span class="calme">Immédiat</span></p>
+      <button class="lien" id="vers-nuit" type="button"><span>Revenir à la page sombre</span></button>
+    </div><canvas class="vu" data-etoffe="apres" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="dos" clipPathUnits="objectBoundingBox"><path d="M.15-.02C.05 .16 0 .32 0 .5S.05 .84 .15 1.02H2V-.02Z"/></clipPath></svg>
+
+<section class="claire" id="attente">
+  <svg id="defs-attente" class="attend" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <mask id="a-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="p" href="#axe-c" stroke-width="190"/><use class="r" href="#axe-c" stroke-width="190"/></mask>
+    <mask id="a-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><rect x="-10" y="-10" width="830" height="1030" fill="#fff"/><g clip-path="url(#coupe)"><use class="v p" href="#axe-c"/><use class="v r" href="#axe-c"/></g></mask>
+    <g id="attente-grand"><g mask="url(#a-l)"><use href="#lettre-l"/></g><use href="#panses"/><g mask="url(#a-c)"><use href="#anse"/></g></g>
+    <path id="axe-cp" pathLength="1" d="M838 366L773 279C716 202 541 157.5 417 157.5C216 157.5 63 304.5 63 491C63 686 232 840 453 840C642 840 776 734 806 630L823 571"/>
+    <mask id="p-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="910" height="1030"><use class="p" href="#axe-cp" stroke-width="240"/><use class="r" href="#axe-cp" stroke-width="240"/></mask>
+    <clipPath id="coupe-p"><path d="M232 664L252 683.35C276.27 706.8 304.97 725.83 336.81 739.45C350.19 745.17 363.96 749.86 378 753.56L398 758.8V914.4L378 912.17C364.62 910.65 351.28 908.67 338.04 906.21C308.8 900.79 279.97 893.05 252 882.97L232 875.8Z"/></clipPath>
+    <mask id="p-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="910" height="1030"><rect x="-10" y="-10" width="910" height="1030" fill="#fff"/><g clip-path="url(#coupe-p)"><use class="v p" href="#axe-cp" style="stroke-width:300"/><use class="v r" href="#axe-cp" style="stroke-width:300"/></g></mask>
+    <g id="attente-petit" fill-rule="evenodd"><g mask="url(#p-l)"><path d="M189 0H441V63C401.94 63 378 65.56 378 79V945H732C789 945 812 920 818 880H882L874 1008H189V945C228.06 945 252 942.44 252 929V79C252 65.56 228.06 63 189 63Z"/></g><path d="M366 252H478C571 252 628 298.83 628 375.25C628 413.2 613.94 443.86 588.39 465.1C632.86 485.49 658 521.8 658 569.75C658 646.16 594.16 693 490 693H366ZM470 304H378V446.5H470C520.84 446.5 552 419.43 552 375.25C552 331.07 520.84 304 470 304ZM482 498.5H378V641H482C541.52 641 578 613.92 578 569.75C578 525.58 541.52 498.5 482 498.5Z"/><g mask="url(#p-c)"><path d="M208 277.36C156.76 331.05 126 405.13 126 488C126 667.2 269.62 808 460 808C618.08 808 732 711.88 764 630H848C820 755.84 667.1 872 446 872C194.01 872 0 705.68 0 494C0 355.02 82.31 236.12 208 173.43Z"/><path d="M806 186L814 372H740C710.29 263.08 557.04 190.43 422 189.02V126.01C534.81 126.57 723.48 142.78 806 186Z"/></g></g>
+  </defs></svg>
+  <div class="g envers">
+    <div class="dit">
+      <h2 class="titre t2"><span>Un</span> instant</h2>
+      <p class="texte vif">Le C glisse autour de la barre&nbsp;: dessous en haut, dessus en bas. La barre et le B ne bougent pas, vous reconnaissez toujours le signe.</p>
+      <p class="texte calme">Votre appareil demande peu de mouvement&nbsp;: le signe reste immobile, et ces deux mots vous disent d’attendre.</p>
+      <p class="note petit">Pour une attente sans durée connue. <span class="vif">1&nbsp;960&nbsp;ms, en boucle</span><span class="calme">Immobile</span></p>
+      <button class="lien vif" id="suspendre" type="button"><span>Suspendre l’attente</span></button>
+    </div>
+    <div class="vu tailles">
+      <div><svg class="signe" style="--h:min(300px,56vw)" viewBox="0 0 805 1008" role="img" aria-label="Signe d’attente"><use href="#attente-grand"/></svg><p class="petit">300 px</p></div>
+      <div><svg class="signe" style="--h:56px" viewBox="0 0 805 1008" aria-hidden="true"><use href="#attente-grand"/></svg><p class="petit">56 px</p></div>
+      <div><svg class="signe menu" style="--h:24px" viewBox="0 0 882 1008" aria-hidden="true"><use href="#attente-petit"/></svg><p class="petit">24 px</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="chargement">
+  <div class="g">
+  <div class="dit">
+    <h2 class="titre t2"><span>Mot</span> à mot</h2>
+    <p class="texte">Chaque lettre apporte son mot. Quand le B se referme, votre page est prête.</p>
+    <p class="note petit">Pour une attente mesurée. Suit l’avancement réel</p>
+    <button class="lien" id="relancer" type="button"><span>Relancer le chargement</span></button>
+  </div>
+  <div class="vu">
+  <div class="charge" id="barre" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <svg class="signe" viewBox="0 0 805 1008" aria-hidden="true">
+      <mask id="g-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="l" href="#axe-l" stroke-width="400"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+      <mask id="g-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+      <mask id="g-b" maskUnits="userSpaceOnUse" x="370" y="300" width="250" height="400"><use class="b" href="#axe-b" stroke-width="112"/><use class="t" href="#axe-t" stroke-width="60"/></mask>
+      <use class="fantome" href="#logo"/>
+      <g mask="url(#g-l)"><use href="#lettre-l"/></g>
+      <g mask="url(#g-b)"><use href="#panses"/></g>
+      <g mask="url(#g-c)"><use href="#anse"/></g>
+    </svg>
+    <p class="titre la"><i><span class="np l">Les</span></i></p><p class="titre la"><i><span>cents</span></i></p><p class="titre la"><i><span>billions</span></i></p>
+  </div>
+  <p class="chiffre" id="chiffre" style="margin-top:44px">100&nbsp;%</p>
+  </div>
+  </div>
+</section>
+</main>
+
+<script src="etoffe.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const CALME=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* 1. Entrée */
+const signe=$('#signe-entree');
+function entrer(){signe.classList.remove('joue');void signe.getBoundingClientRect();signe.classList.add('joue')}
+$('#rejouer-entree').onclick=entrer;
+
+/* Le tissage : quatre rangs, puis le filet. La même toile habille les deux écrans de la transition, sombre puis claire */
+const deux=(W,H,ton)=>Etoffe.toile({W,H,cols:innerWidth<=860?5:7,...Etoffe.rangs(H,H/3),...ton});
+Etoffe.poser({
+  metier:(W,H)=>{const r=Etoffe.rangs(H,H/4);return Etoffe.toile({W,H,cols:5,...r,filet:{y:r.l[2],de:0,a:W/5*2.92,sous:[1],e:1.5}})},
+  avant:(W,H)=>deux(W,H),
+  apres:(W,H)=>deux(W,H,{encres:Etoffe.LIN,fond:Etoffe.GIVRE,ombre:x=>1.32-.3*x/W})
+});
+const retisser=()=>Etoffe.tisser($('.metier'));
+$('#retisser').onclick=retisser;
+
+/* 2. Transition */
+const scene=$('#transition');
+async function passer(vers){
+  if(scene.classList.contains('va')||scene.dataset.ecran===vers)return;
+  const neuf=$('#ecran-'+vers),vieux=$('#ecran-'+scene.dataset.ecran);
+  if(!CALME.matches){scene.classList.add('va');await Promise.all($('#dos path').getAnimations().map(a=>a.finished))}
+  scene.dataset.ecran=vers;scene.classList.remove('va');
+  neuf.inert=false;neuf.querySelector('button').focus({preventScroll:true});vieux.inert=true;
+}
+$('#vers-givre').onclick=()=>passer('givre');$('#vers-nuit').onclick=()=>passer('nuit');
+
+/* 3. Attente */
+const attente=$('#defs-attente');let voulu=true;
+$('#suspendre').onclick=e=>{voulu=!voulu;attente.classList.toggle('pause',!voulu);e.currentTarget.querySelector('span').textContent=voulu?'Suspendre l’attente':'Reprendre l’attente'};
+new IntersectionObserver(([e])=>attente.classList.toggle('pause',!voulu||!e.isIntersecting)).observe($('#attente'));
+
+/* 4. Chargement : placer(p) reçoit l'avancement réel, de 0 à 1 */
+const barre=$('#barre'),trait=n=>barre.querySelector('mask .'+n),PARTS={l:[0,.34],c:[.34,.8],b:[.8,1],t:[.9,1]},mots=[...barre.querySelectorAll('.titre')];
+function placer(p){
+  const part=n=>Math.min(1,Math.max(0,(p-PARTS[n][0])/(PARTS[n][1]-PARTS[n][0])));
+  for(const n in PARTS)trait(n).style.strokeDashoffset=1.001*(1-part(n));
+  trait('v').style.strokeDashoffset=.985-1.001*part('c');
+  ['l','c','b'].forEach((n,i)=>mots[i].classList.toggle('la',part(n)>=.985));
+  const v=Math.floor(p*100+1e-6);
+  if(+barre.getAttribute('aria-valuenow')!==v||!$('#chiffre span')){barre.setAttribute('aria-valuenow',v);$('#chiffre').innerHTML=[...String(v)].map(c=>`<span>${c}</span>`).join('')+'&nbsp;%'}
+}
+const ETAPES=[[0,0],[300,.14],[900,.31],[1700,.4],[2400,.66],[3100,.74],[3900,.9],[4500,1]];
+let tour=0;
+function charger(){
+  const n=++tour;let vu=0,vit=0,t0=0,avant=0;placer(0);
+  /* Mouvement réduit : une lettre entière à la fois, rien ne glisse */
+  if(CALME.matches){[.34,.8,1].forEach((p,i)=>setTimeout(()=>n===tour&&placer(p),900*(i+1)));return}
+  requestAnimationFrame(function pas(t){
+    if(n!==tour)return;
+    if(!t0)t0=avant=t; /* l'horloge part de la première image dessinée */
+    const but=ETAPES.filter(e=>e[0]<=t-t0).pop()[1],dt=Math.min(.05,(t-avant)/1000);avant=t;
+    vit+=((but-vu)*36-vit*12)*dt;vu=Math.min(1,vu+vit*dt);
+    if(but===1&&vu>.9985)return placer(1);
+    placer(vu);requestAnimationFrame(pas);
+  });
+}
+$('#relancer').onclick=charger;placer(1);
+
+/* Pour tirer une image : #pose=entree,600 fige la scène à 600 ms. Pour la filmer : #joue=entree,600 la lance après 600 ms */
+const pose=location.hash.match(/^#(pose|joue)=(entree|tissage|transition|retour|attente|chargement),([\d.]+)$/);
+if(pose){
+  const [,mode,nom,t]=pose,geste={entree:entrer,tissage:()=>mode==='joue'&&retisser(),transition:()=>passer('givre'),retour(){scene.dataset.ecran='givre';passer('nuit')},attente(){},chargement:()=>mode==='joue'?charger():placer(t/100)}[nom];
+  document.fonts.ready.then(()=>{$(nom==='retour'?'#transition':'#'+nom).scrollIntoView();if(mode==='joue')return setTimeout(geste,+t);geste();if(nom!=='chargement')for(const a of document.getAnimations()){a.pause();a.currentTime=+t}});
+}
+/* Sinon, le chargement se vide hors de vue, juste avant d'arriver, puis se joue une fois à l'écran */
+else if(!CALME.matches){
+  const une=(quoi,reglage)=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();quoi()}},reglage).observe(barre);
+  une(()=>placer(0),{rootMargin:'50% 0px'});une(charger,{threshold:.55});
+}
+</script>
+</body>
+</html>

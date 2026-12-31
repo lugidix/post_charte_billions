@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -30 320 300" role="img" aria-labelledby="t">
+<title id="t">Construction de l’emblème sur une grille de 24 × 24 cases</title>
+<defs>
+<pattern id="case" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1C1819" stroke-opacity=".16" stroke-width=".3"/></pattern>
+</defs>
+<rect x="-40" y="-30" width="320" height="300" fill="#fff"/>
+<!-- les cent cases du vide -->
+<rect x="70" y="70" width="100" height="100" fill="#FBE3EA"/>
+<!-- les quatre signes, tracés de logo.svg -->
+<g fill="#1C1819" fill-opacity=".86">
+<path d="M70 70V115Q38 68 16 16Q68 38 115 70Z"/>
+<path d="M125 57H142.5V70H125ZM147.5 48H165V70H147.5ZM170 39H187.5V115H170ZM192.5 30H210V115H192.5Z"/>
+<path d="M170 125L210 165V206.4L170 166.4ZM166.4 170H125L165 210H206.4Z"/>
+<path d="M70 125C44 130 28 156 28 182C28 202 42 212 64 212C91 212 113 195 115 170H70Z"/>
+</g>
+<rect width="240" height="240" fill="url(#case)"/><path d="M240 0V240H0" fill="none" stroke="#1C1819" stroke-opacity=".16" stroke-width=".3"/>
+<g fill="none" stroke="#E26C94" stroke-width=".8">
+<!-- le carré, l'enveloppe, les axes -->
+<path d="M70 70H170V170H70Z"/>
+<path d="M30 30H210V210H30Z" stroke-dasharray="3 2"/>
+<path d="M120 0V240M0 120H240" stroke-dasharray="6 2 1 2"/>
+<!-- la diagonale commune à la pointe et au cube -->
+<path d="M4 4L236 236"/>
+<!-- arêtes fuyantes du cube, à 45 degrés -->
+<path d="M115 160L175 220M160 115L220 175" stroke-dasharray="3 2"/>
+<!-- pente commune des sommets des barres : 9 unités par barre -->
+<path d="M115 61L215 21" stroke-dasharray="3 2"/>
+<!-- cordes droites de la pointe : le bord s'en écarte -->
+<path d="M16 16L115 70M16 16L70 115" stroke-dasharray="3 2"/>
+<!-- tangentes de la tache, points aux extrêmes -->
+<path d="M28 156V202M42 212H91M70 125L44 130M115 170L113 195"/>
+</g>
+<g fill="#fff" stroke="#E26C94" stroke-width=".8"><circle cx="28" cy="182" r="2"/><circle cx="64" cy="212" r="2"/><circle cx="70" cy="125" r="2"/><circle cx="115" cy="170" r="2"/><circle cx="16" cy="16" r="2"/></g>
+<!-- cotes, en cases -->
+<g fill="none" stroke="#1C1819" stroke-width=".5">
+<path d="M70 -8V-14H170V-8M30 -8V-14H70M170 -14H210V-8"/>
+<path d="M248 70H254V115H248M248 125H254V170H248"/>
+<path d="M-8 125H-14V115H-8"/>
+</g>
+<g font-family="'Segoe UI',sans-serif" font-size="8" fill="#1C1819">
+<text x="120" y="-18" text-anchor="middle">10 cases</text><text x="50" y="-18" text-anchor="middle">4</text><text x="190" y="-18" text-anchor="middle">4</text>
+<text x="258" y="95">4,5</text><text x="258" y="150">4,5</text><text x="-18" y="123" text-anchor="end">1</text>
+<text x="146" y="87" text-anchor="middle" font-size="9">10 × 10</text><text x="146" y="98" text-anchor="middle" font-size="9">= 100</text>
+<text x="0" y="254" font-size="7">Fente du cube et vide entre les barres : une demi-case. Largeur d’une barre : 1,75 case.</text>
+<text x="0" y="264" font-size="7">Pointe et cube partagent la même diagonale. La tache est la seule courbe libre.</text>
+</g>
+</svg>

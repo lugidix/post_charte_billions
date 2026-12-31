@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les cents billions : système de caractères</title>
+<meta name="description" content="STIX Two Text et Libre Franklin, réglées pour Les cents billions.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@6.0.1/files/stix-two-text-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Libre Franklin";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@6.0.1/files/libre-franklin-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Nombre secours";font-weight:400 700;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:105%;ascent-override:72.6%;descent-override:22.7%;line-gap-override:23.8%}
+@font-face{font-family:"Lettre secours";font-weight:100 900;src:local("Arial"),local("ArialMT");size-adjust:101.3%;ascent-override:95.4%;descent-override:24.3%;line-gap-override:0%}
+/* polices de clients, pour l'exemple */
+@font-face{font-family:"Besley";font-weight:400 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/besley@6.0.0/files/besley-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Public Sans";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/public-sans@6.0.1/files/public-sans-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Baskervville";font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/baskervville@6.0.1/files/baskervville-latin-wght-normal.woff2) format("woff2-variations")}
+
+:root{
+  --noir:#000000;--filet:#434343;--retrait:#757575;--gris:#B1B1B1;--blanc:#FFFFFF;--tole:#1F1F1F;
+  --nombres:"STIX Two Text","Nombre secours","Times New Roman",serif;
+  --lettres:"Libre Franklin","Lettre secours",Arial,sans-serif;
+  --t-titre:clamp(1.75rem,2.5vw,2.5rem);--t-nombre:1.375rem;--t-texte:1.0625rem;--t-etiquette:.9375rem;
+  --p:clamp(24px,3.2vw,60px);
+  --lumiere:cubic-bezier(.45,0,.15,1);
+}
+*{box-sizing:border-box}
+html{background:var(--noir);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--gris);font:400 var(--t-texte)/1.55 var(--lettres);font-synthesis:none;text-wrap:pretty}
+h1,h2,p,ol,ul,dl,dd,figure{margin:0;padding:0;list-style:none}
+h1,h2,.titre{font:400 var(--t-titre)/1.15 var(--nombres);text-wrap:balance}
+svg{display:block;overflow:visible;fill:currentColor;fill-rule:evenodd}
+img{display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+.n,td{font:400 var(--t-nombre)/1.2 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.e{font-size:var(--t-etiquette);line-height:1.45}
+.blanc{color:var(--blanc)}
+.i{white-space:nowrap}
+.txt{max-width:27em}
+h2+.txt{margin-top:18px}
+.txt p+p{margin-top:.8em}
+sup{font-size:.62em;line-height:0;position:relative;top:-.5em;vertical-align:baseline}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Le filet partagé, comme le joint du sceau : le fond de la page est le filet, les cases sont posées dessus. Entre deux cases, une seule ligne. */
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--filet)}
+.rang{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:var(--trait,var(--filet));transition:background-color .4s var(--lumiere) .4s}
+.c{position:relative;min-width:0;padding:var(--p);background:var(--fond,var(--noir));color:var(--texte,var(--gris))}
+.pile2{display:grid;gap:2px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s10{grid-column:span 10}.s11{grid-column:span 11}.s15{grid-column:1/-1}
+.bas{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.panneau{--fond:var(--tole);--texte:var(--gris);--second:var(--gris)}
+.dossier{--fond:var(--gris);--texte:var(--noir);--second:var(--filet);--trait:var(--noir)}
+.second{color:var(--second,var(--retrait))}
+
+/* Le sceau et le nom. « Les cents » se pose sur le pied du L, « billions » sur le bas des ouvertures du B. Seule --h change. */
+.marque{--h:88px;display:flex;align-items:flex-start;gap:calc(var(--h)*.15);font:400 calc(var(--h)*.27)/calc(var(--h)*.331) var(--nombres);white-space:nowrap}
+.marque svg{flex:none;width:var(--h);height:var(--h)}
+.marque span{margin-top:calc(var(--h)*.173)}
+.marque.une span{margin-top:calc(var(--h)*.353)}
+
+/* 1. Le sceau et son nom, en grand */
+.ouverture{min-height:max(100svh,700px);grid-template-rows:1fr auto}
+.ouverture .grand{display:flex;align-items:center;padding-block:44px}
+.ouverture .marque{--h:min(41vw,66svh,800px)}
+.ouverture b{font-weight:400;color:var(--blanc)}
+.ouverture .c:not(.grand){padding-block:26px 28px}
+/* Libre Franklin s'assoit plus bas que STIX Two Text dans sa ligne : on la remonte sur la même base */
+.lf{font-family:var(--lettres);font-size:calc(var(--t-titre)*.89);line-height:1.292;position:relative;top:-.066em}
+
+/* 2. Les objets */
+.image{padding:0;overflow:hidden}
+.image img{width:100%;height:auto}
+.image>figcaption{position:absolute;left:5%;right:5%;bottom:clamp(10px,1.8vw,34px)}
+.portee .image{min-height:360px}
+.portee .image img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.4);transform-origin:50.6% 55.5%} /* cadré sur l'insigne : les trois lettres se lisent */
+.pose{display:grid;place-items:center}
+.carte{container-type:inline-size;width:min(100%,700px);aspect-ratio:85/55;display:grid;grid-template:1fr 1fr/42% 1fr;gap:2px;background:var(--filet);box-shadow:0 26px 40px #0009}
+.carte>*{background:var(--noir);padding:6cqw}
+.carte>:first-child{grid-row:span 2;padding:0;display:grid;place-items:center}
+.carte svg{width:30cqw;height:30cqw}
+.carte b{font:400 max(20px,6.4cqw)/1.12 var(--nombres);color:var(--blanc)}
+.carte p{display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(14px,2.8cqw,18px);line-height:1.45}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;font-weight:400;padding:11px 0 10px;vertical-align:baseline;line-height:1.2}
+tbody tr,tfoot tr{border-top:2px solid var(--trait,var(--filet))}
+tbody:first-child tr:first-child{border-top:0}
+thead th{font-size:var(--t-etiquette);padding-top:0}
+tr>:last-child{text-align:right}
+
+/* 3. Deux polices, une même ligne de base de part et d'autre du filet */
+.lettres .c{display:grid;grid-template-rows:auto auto 1fr;gap:clamp(24px,3vw,48px)}
+.mot{--f:clamp(96px,14.4vw,280px);height:calc(var(--f)*1.05);line-height:calc(var(--f)*1.05);white-space:nowrap;margin-left:-.04em}
+.mot.st{font-family:var(--nombres);font-size:calc(var(--f)*1.12);position:relative;top:.059em}
+.mot.li{font-family:var(--lettres);font-size:var(--f);margin-left:-.09em}
+.alph{font:400 var(--t-titre)/1.36 var(--nombres);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.alph.li{font-family:var(--lettres);font-size:calc(var(--t-titre)*.89);line-height:1.528;position:relative;top:-.066em}
+.jeu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 32px}
+.graisses{display:grid;align-content:start;gap:14px;min-width:9.4em}
+.graisses .titre{margin-top:.105em}.graisses .lf{margin-top:.118em}
+.jeu+.e{margin-top:22px}
+
+/* 4. Le nombre : quinze chiffres, cinq cases de trois colonnes */
+.nombre .c.s3{padding:clamp(24px,2.6vw,48px) 0 24px;display:grid;justify-items:center;gap:20px}
+.groupe3{display:block;font:400 clamp(72px,10.9vw,210px)/.8 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.nombre .c.s3 .e{justify-self:start;padding-left:calc((100% - clamp(72px,10.9vw,210px)*1.43)/2)}
+
+/* 5. La lettre */
+.travail{padding:var(--p)}
+.doc{background:var(--blanc);color:var(--noir);--second:var(--filet);padding:clamp(24px,3.9vw,64px)}
+.lettre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);column-gap:clamp(32px,5vw,80px);row-gap:44px}
+.lettre .marque{grid-column:1/-1}
+.lettre .txt p+p{margin-top:1em}
+.fiche{display:grid;gap:2px;padding:2px;background:var(--noir);align-self:start}
+.fiche>*{background:var(--blanc);padding:12px 18px 14px}
+.fiche dt{font-size:var(--t-etiquette);line-height:1.45}
+.fiche dd{font:400 var(--t-nombre)/1.2 var(--nombres);margin-top:2px}
+
+/* 6. Quatre tailles */
+.taille .c{padding-block:30px;display:flex;flex-direction:column;justify-content:center}
+.taille .s9 .txt{max-width:27em}
+
+/* 7. Le devis */
+.devis td,.devis th{padding-block:13px 12px}
+.devis tr>*+*{text-align:right}
+.devis .total>*{font-weight:600;color:var(--blanc);padding-bottom:0}
+
+/* 8. Reçu, livré */
+.paire .c{padding-block:24px 22px}
+.paire .titre{overflow-wrap:anywhere}
+
+/* 9. Le nom chez un client */
+.chez .pile2 .c{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:28px}
+.chez .marque{--h:112px}
+.chez .pile2 .marque{font-size:calc(var(--h)*var(--c,.27))}
+.chez .e{flex:none}
+
+/* 10. Le rapport, avec et sans nos polices */
+.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rapport{display:grid;gap:24px;align-content:start}
+.rapport .gros{font:400 var(--t-titre)/1.15 var(--nombres);font-variant-numeric:lining-nums tabular-nums}
+.secours{--nombres:"Times New Roman",Times,serif;--lettres:Arial,sans-serif;font-family:Arial,sans-serif}
+
+/* 11. Livré : la signature est ton sur ton */
+.fin>.c{display:grid;place-items:center;color:var(--tole)}
+.fin>.c svg{width:min(70%,320px);height:auto;aspect-ratio:1}
+.fin .pile2 .c{display:grid;grid-template-columns:9em 1fr;gap:24px;align-items:baseline;align-content:center;min-height:112px;padding-block:20px}
+
+/* Le L et « Les », le C et « cents », le B et « billions », puis le cadre. Rien ne se déplace : le joint resterait faux pendant le trajet. */
+@media (prefers-reduced-motion:no-preference){
+  .grand g>*,.grand b{animation:monte .4s var(--lumiere) backwards}
+  .grand g>:nth-child(2),.grand b:nth-of-type(2){animation-delay:.4s}
+  .grand g>:nth-child(3),.grand b:nth-of-type(3){animation-delay:.8s}
+  .grand g>:nth-child(4){animation-delay:1.2s}
+  .rang>.c>*,.pile2>.c>*{transition:opacity .4s var(--lumiere)}
+  .rang>:nth-child(2)>*{transition-delay:.12s}.rang>:nth-child(3)>*{transition-delay:.24s}.rang>:nth-child(4)>*{transition-delay:.36s}.rang>:nth-child(5)>*{transition-delay:.48s}
+  .attend{background-color:var(--noir)}
+  .attend .c>*{opacity:.12}
+}
+@keyframes monte{from{opacity:.1}}
+@media (hover:hover){
+  .groupe:has(>.c:hover)>.c:not(:hover)>*{opacity:.45;transition:opacity .28s var(--lumiere)}
+}
+
+/* Téléphone et tablette : les cases s'empilent, toujours un seul filet entre deux */
+@media (max-width:1000px){
+  .rang>.c,.rang>.pile2{grid-column:1/-1}
+  .ouverture{min-height:0}
+  .ouverture .grand{padding-block:56px}
+  .ouverture .marque{--h:min((100vw - 2*var(--p))/2.21,360px)}
+  .portee .image{min-height:0;aspect-ratio:8/5}
+  .plaque .image{padding-bottom:52px}.plaque .image>figcaption{left:var(--p);bottom:14px}
+  .pose{padding-block:44px}
+  .mot{--f:clamp(96px,30vw,240px)}
+  .nombre .c.s3{display:flex;align-items:baseline;justify-content:space-between;padding:20px var(--p) 18px}
+  .nombre .c.s3 .e{padding:0}
+  .travail{padding:0 0 24px}
+  .doc{padding:36px 24px 40px}
+  .lettre{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .lettre .fiche{order:-1}.lettre .marque{order:-2}
+  .taille .c{padding-block:20px}
+  .rang.taille>.c:first-child{grid-column:1/9;padding-right:0}.rang.taille>.c:nth-child(3){grid-column:9/-1;grid-row:1;text-align:right}
+  .paire .c{padding-block:16px 15px}
+  .fin>.c{padding-block:56px}.fin>.c svg{width:190px}
+  .fin .pile2 .c{min-height:0;grid-template-columns:6.5em 1fr;gap:16px}
+}
+@media (max-width:640px){
+  .deux>.c{grid-column:1/-1}
+  .devis tr>:nth-child(2),.devis tr>:nth-child(3){display:none}
+  .chez .pile2 .c{flex-direction:column;align-items:flex-start;gap:18px}
+  .chez .marque{--h:min(92px,24.5vw)}
+}
+@media (min-width:1001px) and (max-width:1240px){
+  .graisses{flex-basis:100%;grid-template-columns:auto auto;justify-content:start;column-gap:32px}
+}
+@media (min-width:1001px) and (max-width:1160px){.chez .marque{--h:100px}.chez .pile2 .c{flex-direction:column;align-items:flex-start;gap:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="cadre" d="M0 500A500 500 0 1 1 1000 500A500 500 0 1 1 0 500ZM104 500A396 396 0 1 1 896 500A396 396 0 1 1 104 500Z"/>
+<path id="l" d="M437 141.4A180 180 0 1 0 670.2 251.4C650.9 338.8 618.5 409 534.2 409L437 409Z"/>
+<path id="c" d="M487 515.6A206 206 0 0 1 330.7 427.4A180 180 0 1 0 487 715L487 682.6C451.4 716.1 418.1 736.6 368.2 736.6C324.5 736.6 289 686.6 289 625C289 566.3 324.5 518.8 368.2 518.8C418.1 518.8 451.4 537.6 487 568.3Z"/>
+<path id="b" d="M513 515.6A206 206 0 0 0 669.3 427.4A180 180 0 0 1 836.6 594.4L774 607L836.6 619.6A180 180 0 0 1 513 715ZM604.8 517L667.8 517C705.6 517 730.8 534 730.8 555.7C730.8 577.4 705.6 594.5 667.8 594.5L604.8 594.5ZM604.8 619.5L677.7 619.5C721.4 619.5 750.6 646.1 750.6 679.8C750.6 713.6 721.4 740.2 677.7 740.2L604.8 740.2Z"/>
+<symbol id="s" viewBox="0 0 1000 1000"><use href="#l"/><use href="#c"/><use href="#b"/><use href="#cadre"/></symbol>
+</defs></svg>
+<main>
+
+<section class="rang ouverture" id="nom">
+  <div class="c s15 grand"><h1 class="marque"><svg viewBox="0 0 1000 1000" aria-hidden="true"><g><use href="#l"/><use href="#c"/><use href="#b"/><use href="#cadre"/></g></svg><span><b>Les</b> <b>cents</b><br><b>billions</b></span></h1></div>
+  <div class="c s4"><p class="e">Objet</p><p class="titre">Les caractères</p></div>
+  <div class="c s6"><p class="e">Titres et nombres</p><p class="titre">STIX Two Text</p></div>
+  <div class="c s5"><p class="e">Textes et étiquettes</p><p class="titre lf">Libre Franklin</p></div>
+</section>
+
+<section class="rang plaque" id="plaque">
+  <figure class="c s15 image"><picture><source media="(max-width:1000px)" srcset="specimen-plaque-390.png" width="1170" height="720"><img src="specimen-plaque.png" width="2560" height="1440" alt="Plaque d’entrée en métal gris brossé : le nom gravé en bas à gauche, le sceau en relief à droite"></picture><figcaption class="e">Plaque d’entrée&nbsp;: deux carrés, un seul joint. 640&nbsp;×&nbsp;320&nbsp;mm. Image calculée.</figcaption></figure>
+</section>
+
+<section class="rang portee" id="objets">
+  <div class="c s9 panneau pose"><div class="carte"><div><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg></div><b>Les cents<br>billions</b><p>Prénom Nom<br>Sites web<br>prenom@exemple.fr<br>00&nbsp;00&nbsp;00&nbsp;00&nbsp;00</p></div></div>
+  <div class="pile2 s6">
+    <figure class="c image"><img src="specimen-revers.png" width="1600" height="1000" loading="lazy" alt="Insigne rond en métal gris porté sur une étoffe gris foncé, vue de près"></figure>
+    <div class="c panneau"><table><thead><tr><th scope="col">Support</th><th scope="col">Lettre la plus petite</th></tr></thead><tbody>
+      <tr><th scope="row">Carte, 85&nbsp;×&nbsp;55&nbsp;mm</th><td>7&nbsp;points</td></tr>
+      <tr><th scope="row">Feuille, 210&nbsp;×&nbsp;297&nbsp;mm</th><td>9&nbsp;points</td></tr>
+      <tr><th scope="row">Plaque, 640&nbsp;×&nbsp;320&nbsp;mm</th><td>6&nbsp;mm</td></tr>
+      <tr><th scope="row">Insigne, 18&nbsp;mm</th><td>celle du sceau</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="rang lettres dossier" id="polices">
+  <div class="c s7"><p>STIX Two Text, pour les titres, les nombres et le nom</p><p class="mot st" aria-hidden="true">Livré</p><div><div class="jeu"><p class="alph">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklmnopqr<br>stuvwxyz éèêàçœù<br>1234567890 € ¢ «&nbsp;»</p><div class="graisses"><div><p class="titre">8&nbsp;873,10</p><p class="e">Graisse 400, partout</p></div><div><p class="titre" style="font-weight:600">8&nbsp;873,10</p><p class="e">Graisse 600, un total</p></div></div></div><p class="e second">Dessin&nbsp;: Ross Mills, John Hudson et Paul Hanslow, Tiro Typeworks</p></div></div>
+  <div class="c s8"><p>Libre Franklin, pour les textes et les étiquettes</p><p class="mot li" aria-hidden="true">Livré</p><div><div class="jeu"><p class="alph li">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklmnopqr<br>stuvwxyz éèêàçœù<br>1234567890 € ¢ «&nbsp;»</p><div class="graisses"><div><p class="titre lf">Le vendredi</p><p class="e">Graisse 400, partout</p></div><div><p class="titre lf" style="font-weight:600">Le vendredi</p><p class="e">Graisse 600, pour insister</p></div></div></div><p class="e second">Dessin&nbsp;: Impallari Type, d’après un caractère de 1912</p></div></div>
+</section>
+
+<section class="rang nombre groupe" id="nombre" aria-label="Cent billions : 100 000 000 000 000">
+  <div class="c s3"><span class="groupe3">100</span><span class="e">billions</span></div>
+  <div class="c s3"><span class="groupe3">000</span><span class="e">milliards</span></div>
+  <div class="c s3"><span class="groupe3">000</span><span class="e">millions</span></div>
+  <div class="c s3"><span class="groupe3">000</span><span class="e">mille</span></div>
+  <div class="c s3"><span class="groupe3">000</span><span class="e">unités</span></div>
+</section>
+<section class="rang" aria-label="Pourquoi quinze colonnes">
+  <div class="c s8"><h2>Quinze chiffres, quinze colonnes</h2></div>
+  <div class="c s7"><div class="txt"><p>Tous les chiffres de STIX Two Text ont la même largeur. Le nombre se range par groupes de trois, et la page avec lui.</p></div></div>
+</section>
+
+<section class="rang dossier" id="lettre">
+  <div class="c s4 bas"><div><h2>La lettre</h2><div class="txt"><p>Une feuille ordinaire, une seule encre. Les faits sont dans les cases, la phrase est à côté.</p></div></div><p class="e second">Sur papier&nbsp;: texte de 11&nbsp;points, étiquettes de 10. Noms et dates d’essai.</p></div>
+  <div class="c s11 travail">
+    <article class="doc lettre">
+      <div class="marque"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents<br>billions</span></div>
+      <div class="txt"><p>Bonjour,</p><p>Le plan 3D de votre atelier est terminé. Vous trouverez avec cette lettre le fichier complet et une vue de chaque étage. L’œuvre vous appartient.</p><p>Une seconde personne a relu les cotes. Deux portes ont changé de sens&nbsp;: elles s’ouvrent maintenant vers le couloir.</p><p>Bien à vous,</p><p>Prénom Nom<br>Plans 3D</p></div>
+      <dl class="fiche"><div><dt>Objet</dt><dd>Plan 3D d’un atelier</dd></div><div><dt>Reçu</dt><dd>Le lundi</dd></div><div><dt>Contrôlé</dt><dd>Le jeudi</dd></div><div><dt>Livré</dt><dd>Le vendredi</dd></div></dl>
+    </article>
+  </div>
+</section>
+
+<section class="rang taille" id="tailles"><div class="c s3"><p class="e">Titre</p></div><div class="c s9"><h2>Quatre tailles, et aucun titre au-dessus de 40&nbsp;px</h2></div><div class="c s3"><p class="e">de 28 à 40 px</p></div></section>
+<div class="rang taille"><div class="c s3"><p class="e">Nombre</p></div><div class="c s9"><p class="n">1&nbsp;234,50&nbsp;€</p></div><div class="c s3"><p class="e">22 px</p></div></div>
+<div class="rang taille"><div class="c s3"><p class="e">Texte</p></div><div class="c s9"><div class="txt"><p>L’information la plus importante n’est pas la plus grosse&nbsp;: c’est la plus isolée. On l’éclaire, on ne l’agrandit pas.</p></div></div><div class="c s3"><p class="e">17 px</p></div></div>
+<div class="rang taille"><div class="c s3"><p class="e">Étiquette</p></div><div class="c s9"><p class="e">Contrôlé&nbsp;: le jeudi. Livré&nbsp;: le vendredi.</p></div><div class="c s3"><p class="e">15 px</p></div></div>
+
+<section class="rang" id="devis">
+  <div class="c s10 devis"><table>
+    <thead><tr><th scope="col">Devis, refonte d’un site</th><th scope="col">Jours</th><th scope="col">Prix du jour</th><th scope="col">Euros</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Maquette</th><td>4,00</td><td>310,00</td><td>1&nbsp;240,00</td></tr>
+      <tr><th scope="row">Développement</th><td>15,00</td><td>324,70</td><td>4&nbsp;870,50</td></tr>
+      <tr><th scope="row">Reprise des textes</th><td>5,00</td><td>193,00</td><td>965,00</td></tr>
+      <tr><th scope="row">Contrôle</th><td>1,25</td><td>255,00</td><td>318,75</td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row">Hors taxes</th><td></td><td></td><td>7&nbsp;394,25</td></tr>
+      <tr><th scope="row">TVA, 20&nbsp;%</th><td></td><td></td><td>1&nbsp;478,85</td></tr>
+    </tbody>
+    <tfoot><tr class="total"><th scope="row">Total</th><td></td><td></td><td>8&nbsp;873,10</td></tr></tfoot>
+  </table></div>
+  <div class="c s5 bas"><div><h2>Les virgules tombent les unes sous les autres</h2><div class="txt"><p>Tous les nombres vont à STIX Two Text. Un seul est blanc&nbsp;: celui que le client cherche.</p></div></div><p class="e second">Montants d’essai.</p></div>
+</section>
+
+<section class="rang" id="francais"><div class="c s8"><h2>Reçu, puis livré&nbsp;: le français sans faute</h2></div><div class="c s7"><div class="txt"><p>Apostrophe courbe, capitales accentuées, espace pour les milliers. Espace insécable avant <span class="i">; : ! ? » €</span> et après le guillemet ouvrant.</p></div></div></section>
+<div class="rang paire"><div class="c s8"><p class="titre second">l'oeuvre a facon</p></div><div class="c s7 dossier"><p class="titre">l’œuvre à façon</p></div></div>
+<div class="rang paire"><div class="c s8"><p class="titre second">1234.5€</p></div><div class="c s7 dossier"><p class="titre">1&nbsp;234,50&nbsp;€</p></div></div>
+<div class="rang paire"><div class="c s8"><p class="titre second">"Ou est-ce?"</p></div><div class="c s7 dossier"><p class="titre">«&nbsp;Où est-ce&nbsp;?&nbsp;»</p></div></div>
+<div class="rang paire"><div class="c s8"><p class="titre second">1ERE ETAPE</p></div><div class="c s7 dossier"><p class="titre">1<sup>re</sup> étape</p></div></div>
+
+<section class="rang chez" id="client">
+  <div class="c s6 panneau bas"><div><h2>Le sceau reste. L’écriture change.</h2><div class="txt"><p>Trois ronds, un par mot du nom, taillés pour s’ajuster&nbsp;: on n’y touche plus. À côté, le nom est en STIX Two Text. Chez un client, il prend la police du client.</p></div></div><div class="marque une"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents billions</span></div></div>
+  <div class="pile2 s9">
+    <div class="c panneau"><div class="marque une" style="--c:.243;font-family:Besley,serif;font-weight:700"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents billions</span></div><p class="e">Premier client, en Besley</p></div>
+    <div class="c panneau"><div class="marque une" style="--c:.25;font-family:'Public Sans',sans-serif;font-weight:300"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents billions</span></div><p class="e">Deuxième client, en Public Sans</p></div>
+    <div class="c panneau"><div class="marque une" style="font-family:Baskervville,serif"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg><span>Les cents billions</span></div><p class="e">Troisième client, en Baskervville</p></div>
+  </div>
+</section>
+
+<section class="rang" id="secours"><div class="c s7"><h2>Quand nos polices manquent</h2></div><div class="c s8"><div class="txt"><p>Times New Roman et Arial prennent le relais. Elles sont 5&nbsp;% et 1&nbsp;% plus étroites que les nôtres&nbsp;: la mise en page tient.</p></div></div></section>
+<div class="rang deux dossier">
+  <div class="c rapport"><p class="e">Site et PDF</p><p class="gros">Ventes, 788 caisses</p><table><tbody><tr><th scope="row">Papier et cahiers</th><td>173</td></tr><tr><th scope="row">Classeurs</th><td>144</td></tr><tr><th scope="row">Encre</th><td>140</td></tr></tbody></table><p>Septembre fait près d’un huitième des ventes de l’année.</p></div>
+  <div class="c rapport secours"><p class="e">Word, PowerPoint et Power BI</p><p class="gros">Ventes, 788 caisses</p><table><tbody><tr><th scope="row">Papier et cahiers</th><td>173</td></tr><tr><th scope="row">Classeurs</th><td>144</td></tr><tr><th scope="row">Encre</th><td>140</td></tr></tbody></table><p>Septembre fait près d’un huitième des ventes de l’année.</p></div>
+</div>
+
+<section class="rang fin" id="livre">
+  <div class="c s6"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#s"/></svg></div>
+  <div class="pile2 s9">
+    <div class="c"><p class="e">Objet</p><p>Système de caractères</p></div>
+    <div class="c"><p class="e">Polices</p><p><a href="https://www.tiro.com/fonts/stix-two">STIX Two Text</a>, <a href="https://github.com/googlefonts/Libre-Franklin">Libre Franklin</a></p></div>
+    <div class="c"><p class="e">Licence</p><p><a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License 1.1</a></p></div>
+    <div class="c"><p class="e">Livré</p><p class="blanc">Le 30 décembre 2026</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+/* Au défilement, la lumière monte case après case, et le filet vient en dernier. Sans défilement ni script, tout est allumé. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  addEventListener('scroll',function(){
+    var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('attend');o.unobserve(x.target)}})},{rootMargin:'0px 0px -16% 0px'});
+    document.querySelectorAll('.rang').forEach(function(r){if(r.getBoundingClientRect().top>innerHeight){r.classList.add('attend');o.observe(r)}});
+  },{once:true,passive:true});
+})();
+</script>
+</body>
+</html>

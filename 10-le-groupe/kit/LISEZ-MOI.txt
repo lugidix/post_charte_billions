@@ -1,0 +1,8 @@
+Les cents billions, proposition Le groupe
+
+1. Installer les polices du dossier 4-polices.
+2. Ouvrir les modèles du dossier 2-modeles et remplacer les textes d’exemple.
+3. Dans Power BI Desktop : Affichage, Parcourir les thèmes, choisir 6-power-bi/theme-power-bi.json.
+
+Les prix, les noms et les chiffres sont des exemples. Le logo n’est pas décidé : le nom écrit occupe sa place.
+Les couleurs d’impression (CMJN) sont calculées, à confirmer avec l’imprimeur.

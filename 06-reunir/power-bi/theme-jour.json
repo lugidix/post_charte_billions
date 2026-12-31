@@ -1,0 +1,47 @@
+{
+  "name": "Les cents billions, jour",
+  "dataColors": [
+    "#1C1819",
+    "#E26C94",
+    "#0C4F66",
+    "#BBD8E3",
+    "#685F62",
+    "#74B8DB"
+  ],
+  "good": "#0C4F66",
+  "neutral": "#BBD8E3",
+  "bad": "#E26C94",
+  "minimum": "#FBE3EA",
+  "center": "#E26C94",
+  "maximum": "#1C1819",
+  "null": "#BBD8E3",
+  "firstLevelElements": "#1C1819",
+  "secondLevelElements": "#0C4F66",
+  "thirdLevelElements": "#FBE3EA",
+  "fourthLevelElements": "#685F62",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#BBD8E3",
+  "tableAccent": "#E26C94",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 40,
+      "color": "#1C1819"
+    },
+    "title": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 16,
+      "color": "#1C1819"
+    },
+    "header": {
+      "fontFace": "Franklin Gothic Medium",
+      "fontSize": 13,
+      "color": "#1C1819"
+    },
+    "label": {
+      "fontFace": "Calibri",
+      "fontSize": 12,
+      "color": "#1C1819"
+    }
+  }
+}

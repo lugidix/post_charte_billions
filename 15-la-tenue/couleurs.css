@@ -1,0 +1,36 @@
+/* Marine et laiton */
+.jeu-marine-et-laiton {
+  --drap: #14213D;
+  --doublure: #C79A5B;
+  --fond: #EEF1F6;
+}
+/* Charbon et craie */
+.jeu-charbon-et-craie {
+  --drap: #2A2C31;
+  --doublure: #FFFFFF;
+  --fond: #D9DDE2;
+}
+/* Sapin et rose */
+.jeu-sapin-et-rose {
+  --drap: #173A2F;
+  --doublure: #EDB4AC;
+  --fond: #F3F6F3;
+}
+/* Prune et cuivre */
+.jeu-prune-et-cuivre {
+  --drap: #38203F;
+  --doublure: #E08A4F;
+  --fond: #F5F1F6;
+}
+/* Perle et bleu */
+.jeu-perle-et-bleu {
+  --drap: #B7BFCB;
+  --doublure: #1B3FAE;
+  --fond: #FFFFFF;
+}
+/* Tabac et ciel */
+.jeu-tabac-et-ciel {
+  --drap: #4E3524;
+  --doublure: #A9CBE6;
+  --fond: #F4F6F8;
+}

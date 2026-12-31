@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions, animations</title>
+<meta name="description" content="Entrée du logo, transition, attente et chargement : quatre mouvements tirés du c qui se retourne en b.">
+<link rel="icon" href="petit.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/young-serif@6.0.1/files/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@6.0.1/files/eb-garamond-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Titre secours";font-weight:400;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:95.9%;ascent-override:109.1%;descent-override:38.2%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:400 800;src:local("Georgia");size-adjust:88.1%;ascent-override:114.3%;descent-override:33.8%;line-gap-override:0%}
+
+:root{
+  --or:#F7CB43;--aub:#2D1232;--papier:#F7F4F9;--lilas-gris:#E3DAE7;--moyenne:#6F5574;--lilas:#C09DC6;
+  --titre:"Young Serif","Titre secours",Georgia,serif;
+  --texte:"EB Garamond","Texte secours",Garamond,Georgia,serif;
+  --chapitre:clamp(2.75rem,7.2vw,7.25rem);
+  --chiffre:clamp(3.5rem,6vw,6rem);
+  --chapo:clamp(1.5rem,2.2vw,2rem);
+  --courant:1.3125rem;
+  --petit:1rem;
+  --tour:cubic-bezier(.34,1.36,.5,1);
+  --marge:32px;--gouttiere:28px;--rayon:10px;--coin:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--aub);font:480 var(--courant)/1.42 var(--texte);font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty}
+h1,h2,h3,p,figure{margin:0;padding:0}
+svg{display:block;overflow:visible;fill:currentColor}
+::selection{background:var(--aub);color:var(--or)}
+.nuit ::selection{background:var(--or);color:var(--aub)}
+:focus-visible{outline:4px solid var(--aub);outline-offset:4px}
+.nuit :focus-visible{outline-color:var(--papier)}
+
+.chapitre{font:400 var(--chapitre)/1.04 var(--titre);letter-spacing:-.022em;text-wrap:balance}
+.chapo{font-size:var(--chapo);font-weight:600;line-height:1.28;letter-spacing:-.005em;text-wrap:balance}
+.courant{max-width:26em}
+.petit{font-size:var(--petit);font-weight:600;line-height:1.35;max-width:26em}
+.grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gouttiere)}
+.notes{grid-column:1/3}.corps{grid-column:3/6}
+.notes>*+*{margin-top:18px}
+.jaune{background:var(--or)}
+.nuit{background:var(--aub);color:var(--papier)}
+
+/* Le grand coin change de place au survol, d'un coup : aucun rayon n'est animé */
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;cursor:pointer;font:600 var(--courant)/1 var(--texte);color:var(--papier);background:var(--aub);border-radius:var(--rayon) var(--rayon) var(--coin) var(--rayon)}
+.bouton:hover{border-radius:var(--coin) var(--rayon) var(--rayon) var(--rayon)}
+.nuit .bouton{background:var(--or);color:var(--aub)}
+.lien{min-height:56px;padding:0 6px;border:0;background:none;cursor:pointer;color:inherit;font:600 var(--courant)/1 var(--texte);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.lien:hover{text-decoration-color:transparent}
+.actions{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.notes>.actions{margin-top:28px}
+.si-reduit{display:none}
+
+svg [class^=t-]{transform-box:view-box}
+
+/* ---------- 1. Entrée du logo ---------- */
+/* Vide autour du nom : la hauteur de son c, soit 0,0673 fois sa largeur */
+#entree{min-height:100svh;padding:0 5.93vw var(--marge);display:flex;flex-direction:column}
+.plateau{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:9vw}
+.nom{width:100%;height:auto;aspect-ratio:7337/793}
+#entree .grille{align-items:end}
+
+.t-vol{transform-origin:3160px 546px}
+.t-cale{transform-origin:4466px 546px}
+.joue .t-fut{animation:dresse 220ms 440ms var(--tour) backwards}
+/* La courbe de la marque, sur 880 ms, coupée en trois morceaux exacts : le vol, le dépassement, le retour.
+   Le c s'arrête net contre le l ; seule sa rotation continue, puis revient. */
+.joue .t-vol{animation:vol 373ms 660ms cubic-bezier(.386,.654,.674,.91) backwards}
+.joue .t-cale{animation:cale 507ms 1033ms}
+.joue .t-suite{animation:sort 660ms 1033ms backwards}
+@keyframes dresse{from{transform:translateY(800px)}}
+@keyframes vol{from{transform:rotate(-180deg)}}
+@keyframes cale{
+  0%{transform:rotate(0);animation-timing-function:cubic-bezier(.314,.75,.642,1)}
+  27.4%{transform:rotate(7.77deg);animation-timing-function:cubic-bezier(.27,0,.587,1)}
+  100%{transform:rotate(0)}
+}
+@keyframes sort{
+  0%{transform:translateX(-2611px);animation-timing-function:cubic-bezier(.386,.654,.674,.91)}
+  42.3%{transform:translateX(0);animation-timing-function:cubic-bezier(.314,.75,.642,1)}
+  58.1%{transform:translateX(26px);animation-timing-function:cubic-bezier(.27,0,.587,1)}
+  100%{transform:translateX(0)}
+}
+/* Mouvement réduit : « rejouer » montre l'avant, puis l'après, sans déplacement */
+.avant .t-fut,.avant .t-vol,.avant .t-suite{visibility:hidden}
+
+/* ---------- 2. Transition ---------- */
+#transition{padding:clamp(72px,8vw,120px) var(--marge)}
+#transition>.grille{margin-bottom:clamp(36px,4vw,60px)}
+.scene{position:relative;height:clamp(560px,min(84svh,57vw),820px);overflow:hidden;border-radius:var(--rayon) var(--rayon) var(--coin) var(--rayon);isolation:isolate}
+.ecran{position:absolute;inset:0;visibility:hidden}
+.ecran.actif{visibility:visible}
+/* L'opacité presque pleine oblige à composer l'écran avant de le découper : sans elle, un filet sombre suit le bord */
+.ecran.dessus{visibility:visible;z-index:1;opacity:.999}
+/* Le c qui part n'existe qu'une fois : il devient la fenêtre */
+.ecran.part .passe{visibility:hidden}
+.ecran .chapo{margin-bottom:18px}
+.ecran .pied{position:absolute;left:var(--marge);bottom:var(--marge)}
+#ecran-b{color:var(--or)}
+.grand-c{position:absolute;left:4%;top:7%;height:64%;aspect-ratio:468/494}
+.grand-b{position:absolute;right:7%;top:9%;height:80%;aspect-ratio:637/793}
+
+/* ---------- 3. Attente ---------- */
+.pleine{min-height:100svh;padding:var(--marge);align-items:center}
+.t-ronde{transform-origin:4199.5px 546px}
+.t-ronde.petite{transform-origin:5px 22px}
+.attend .t-ronde{animation:ronde 1760ms infinite}
+@keyframes ronde{
+  0%,37.5%{transform:rotate(0);animation-timing-function:var(--tour)}
+  62.5%,75%{transform:rotate(180deg);animation-timing-function:var(--tour)}
+  100%{transform:rotate(360deg)}
+}
+#signe-attente{width:min(100%,62svh);aspect-ratio:1040/1080;margin:0 auto}
+.usage{margin-top:clamp(40px,5vw,72px)!important}
+.usage .petit{margin-bottom:12px}
+#essai-bouton{width:15.2em}
+#essai-bouton svg{height:24px;width:auto;aspect-ratio:26.4/32;margin-right:22px;flex:none}
+#essai-bouton:not(.attend) svg{display:none}
+
+/* ---------- 4. Chargement ---------- */
+#jauge{position:relative;aspect-ratio:3106/1840;color:var(--or)}
+#jauge svg{width:100%;height:100%}
+#jauge-c{transition:transform 440ms var(--tour)}
+#jauge .nombre{position:absolute;left:0;right:0;bottom:1.1%;text-align:center;font:600 var(--chiffre)/.655 var(--texte);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--papier)}
+#jauge-nombre{display:inline-block;width:3ch;text-align:right}
+
+/* ---------- 5. Réglages ---------- */
+#reglages{padding:var(--marge) var(--marge) clamp(96px,11vw,160px)}
+#reglages::before{content:"";display:block;height:4px;background:currentColor;margin-bottom:26px}
+.planche{margin:clamp(48px,6vw,84px) 0 clamp(56px,7vw,96px)}
+.planche svg{width:100%;height:auto;aspect-ratio:7337/1840}
+.planche figcaption{margin-top:26px}
+.fantome{fill:var(--papier);stroke:var(--moyenne);stroke-width:2px;vector-effect:non-scaling-stroke}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:18px 28px 18px 0;font-weight:480;border-top:1px solid var(--moyenne)}
+thead th{border:0;font-size:var(--petit);font-weight:600;color:var(--moyenne);padding-block:0 10px}
+tbody th{font-weight:600;white-space:nowrap}
+.duree{font-weight:600;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+
+#alerte{padding:14px var(--marge);background:var(--aub);color:var(--papier)}
+
+/* Le c et le b ne se recouvrent jamais au repos : sinon on verrait l'écran suivant dans le c avant le clic */
+@media (max-width:1000px){
+  .scene{height:clamp(620px,84svh,820px)}
+  .grand-c{top:4%;left:5%;height:29%}
+  .grand-b{top:36%;right:6%;height:42%}
+}
+@media (max-width:760px){
+  :root{--marge:20px}
+  .grille{display:block}
+  .notes+.corps{margin-top:18px}
+  #entree{padding-inline:max(5.93vw,20px)}
+  .pleine{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:32px;padding-block:56px}
+  .pleine .corps{margin:0}
+  #signe-attente{width:min(82%,46svh)}
+  table,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tbody tr{border-top:1px solid var(--moyenne);padding:18px 0}
+  th,td{border:0;padding:0}
+  .duree{margin:2px 0 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .si-reduit{display:block}
+  .si-anime{display:none!important}
+}
+</style>
+</head>
+<body>
+<p id="alerte" hidden>Les polices de la marque n’ont pas pu être chargées. Cette page s’affiche avec les polices de secours.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="forme-c" d="M2075 656.3C2033.2 740.1 1947.6 793 1854 793C1717.6 793 1607 682.4 1607 546C1607 409.6 1717.6 299 1854 299C1961.7 299 2049 348.5 2049 409.5C2049 445.4 2019.9 474.5 1984 474.5C1948.1 474.5 1919 445.4 1919 409.5C1919 361.5 1899 331.5 1857 331.5C1785 331.5 1737 420 1737 533C1737 646 1799 719 1893 719C1969 719 2021 682 2075 630.3Z"/>
+    <path id="forme-l" d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+    <path id="forme-panse" d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+  </defs>
+</svg>
+
+<header id="entree" class="jaune">
+  <div class="plateau">
+    <svg id="logo-entree" class="nom joue" viewBox="0 0 7337 793" role="img" aria-label="Les cents billions">
+      <defs>
+        <!-- Le sol : le l sort de la ligne de base -->
+        <clipPath id="sol"><path d="M3900 -400H4300V780H3900Z"/></clipPath>
+        <!-- Le flanc droit du b, à 1u près : « illions » en sort -->
+        <clipPath id="flanc-b"><path d="M4726 -300H8200V1000H4726Z"/></clipPath>
+      </defs>
+      <g id="mot-les">
+        <path id="les-L" d="M0 104H299V117C231 124 215 140 215 182V698C215 736 231 750 269 750H339C413 750 451 696 475 585H492L471 780H0V767C68 760 85 744 85 702V182C85 140 68 124 0 117Z"/>
+        <path id="les-e" d="M988 533H678C678 644 738 719 832 719C896 719 942 684 980 628V654C942 744 868 793 782 793C648 793 544 690 544 550C544 402 648 299 780 299C908 299 988 390 988 533ZM680 507H864C864 394 836 325 782 325C728 325 687 390 680 507Z"/>
+        <path id="les-s" d="M1366 323V458C1340 372 1298 325 1240 325C1200 325 1174 347 1174 382C1174 428 1208 458 1256 480C1338 518 1402 554 1402 638C1402 732 1328 793 1226 793C1174 793 1123 781 1084 757V619C1114 711 1164 767 1226 767C1276 767 1304 744 1304 708C1304 662 1270 634 1222 612C1140 574 1076 536 1076 448C1076 356 1144 299 1240 299C1288 299 1332 307 1366 323Z"/>
+      </g>
+      <g id="mot-cents">
+        <path id="cents-c" d="M2075 656.3C2033.2 740.1 1947.6 793 1854 793C1717.6 793 1607 682.4 1607 546C1607 409.6 1717.6 299 1854 299C1961.7 299 2049 348.5 2049 409.5C2049 445.4 2019.9 474.5 1984 474.5C1948.1 474.5 1919 445.4 1919 409.5C1919 361.5 1899 331.5 1857 331.5C1785 331.5 1737 420 1737 533C1737 646 1799 719 1893 719C1969 719 2021 682 2075 630.3Z"/>
+        <path id="cents-e" d="M2577 533H2267C2267 644 2327 719 2421 719C2485 719 2531 684 2569 628V654C2531 744 2457 793 2371 793C2237 793 2133 690 2133 550C2133 402 2237 299 2369 299C2497 299 2577 390 2577 533ZM2269 507H2453C2453 394 2425 325 2371 325C2317 325 2276 390 2269 507Z"/>
+        <path id="cents-n" d="M2693 715V434C2693 392 2678 373 2628 369V356L2810 286V380C2846 329 2890 299 2947 299C3035 299 3083 360 3083 462V715C3083 748 3096 762 3141 767V780H2908V767C2953 762 2966 748 2966 715V480C2966 410 2944 377 2900 377C2864 377 2839 393 2810 423V715C2810 748 2823 762 2868 767V780H2635V767C2680 762 2693 748 2693 715Z"/>
+        <path id="cents-t" d="M3247 338H3165V325C3213 321 3241 294 3247 241L3364 196V312H3495V338H3364V646C3364 694 3387 719 3425 719C3459 719 3489 700 3511 668V694C3483 760 3437 793 3377 793C3295 793 3247 748 3247 664Z"/>
+        <path id="cents-s" d="M3855 323V458C3829 372 3787 325 3729 325C3689 325 3663 347 3663 382C3663 428 3697 458 3745 480C3827 518 3891 554 3891 638C3891 732 3817 793 3715 793C3663 793 3612 781 3573 757V619C3603 711 3653 767 3715 767C3765 767 3793 744 3793 708C3793 662 3759 634 3711 612C3629 574 3565 536 3565 448C3565 356 3633 299 3729 299C3777 299 3821 307 3855 323Z"/>
+      </g>
+      <g id="mot-billions">
+        <g id="billions-b">
+          <g clip-path="url(#sol)"><path id="b-l" class="t-fut" d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/></g>
+          <g class="t-vol"><path id="b-c-retourne" class="t-cale" d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/></g>
+        </g>
+        <g clip-path="url(#flanc-b)"><g class="t-suite"><g id="illions">
+          <path id="billions-i1" d="M4832 715V434C4832 392 4817 373 4767 369V356L4949 286V715C4949 748 4962 762 5007 767V780H4774V767C4819 762 4832 748 4832 715ZM4888.5 65C4924.4 65 4953.5 94.1 4953.5 130C4953.5 165.9 4924.4 195 4888.5 195C4852.6 195 4823.5 165.9 4823.5 130C4823.5 94.1 4852.6 65 4888.5 65Z"/>
+          <path id="billions-l1" d="M5105 715V148C5105 106 5090 87 5040 83V70L5222 0V715C5222 748 5235 762 5280 767V780H5047V767C5092 762 5105 748 5105 715Z"/>
+          <path id="billions-l2" d="M5379 715V148C5379 106 5364 87 5314 83V70L5496 0V715C5496 748 5509 762 5554 767V780H5321V767C5366 762 5379 748 5379 715Z"/>
+          <path id="billions-i2" d="M5660 715V434C5660 392 5645 373 5595 369V356L5777 286V715C5777 748 5790 762 5835 767V780H5602V767C5647 762 5660 748 5660 715ZM5716.5 65C5752.4 65 5781.5 94.1 5781.5 130C5781.5 165.9 5752.4 195 5716.5 195C5680.6 195 5651.5 165.9 5651.5 130C5651.5 94.1 5680.6 65 5716.5 65Z"/>
+          <path id="billions-o" d="M6140 299C6276.4 299 6387 409.6 6387 546C6387 682.4 6276.4 793 6140 793C6003.6 793 5893 682.4 5893 546C5893 409.6 6003.6 299 6140 299ZM6109.2 327.2C6045.3 336.1 6007.2 441.4 6024.1 562.3C6041.1 683.2 6106.8 773.8 6170.8 764.9C6234.8 755.9 6272.9 650.6 6255.9 529.7C6238.9 408.9 6173.2 318.2 6109.2 327.2Z"/>
+          <path id="billions-n" d="M6504 715V434C6504 392 6489 373 6439 369V356L6621 286V380C6657 329 6701 299 6758 299C6846 299 6894 360 6894 462V715C6894 748 6907 762 6952 767V780H6719V767C6764 762 6777 748 6777 715V480C6777 410 6755 377 6711 377C6675 377 6650 393 6621 423V715C6621 748 6634 762 6679 767V780H6446V767C6491 762 6504 748 6504 715Z"/>
+          <path id="billions-s" d="M7301 323V458C7275 372 7233 325 7175 325C7135 325 7109 347 7109 382C7109 428 7143 458 7191 480C7273 518 7337 554 7337 638C7337 732 7263 793 7161 793C7109 793 7058 781 7019 757V619C7049 711 7099 767 7161 767C7211 767 7239 744 7239 708C7239 662 7205 634 7157 612C7075 574 7011 536 7011 448C7011 356 7079 299 7175 299C7223 299 7267 307 7301 323Z"/>
+        </g></g></g>
+      </g>    </svg>
+  </div>
+  <div class="grille">
+    <div class="notes">
+      <h1 class="chapo">Un cent retourné fait billions.</h1>
+      <p class="actions"><button class="bouton" type="button" id="rejouer-entree">Rejouer l’entrée</button></p>
+    </div>
+    <div class="corps">
+      <p class="courant si-anime">Le c de «&nbsp;cents&nbsp;» se dédouble, fait un demi-tour et s’accroche au l. On lisait «&nbsp;Les cents&nbsp;», on lit «&nbsp;Les cents billions&nbsp;».</p>
+      <p class="courant si-reduit">Le mouvement est réduit sur cet appareil&nbsp;: le nom est déjà complet. Les étapes du geste sont dessinées en bas de page.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="transition" aria-labelledby="t-transition">
+  <div class="grille">
+    <h2 class="notes chapo" id="t-transition">On change d’écran en passant par le c.</h2>
+    <div class="corps">
+      <p class="courant si-anime">Le c se retourne, recule à peine, puis s’ouvre sur la suite. Le nouvel écran, lui, ne bouge pas&nbsp;: il était déjà derrière.</p>
+      <p class="courant si-reduit">Mouvement réduit&nbsp;: l’écran change d’un coup. Le c et le b disent seuls qu’on est passé de l’autre côté.</p>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="ecran jaune actif" id="ecran-a">
+      <svg class="grand-c" viewBox="1607 299 468 494" role="img" aria-label="Le c du logo"><use class="passe" href="#forme-c"/></svg>
+      <div class="pied"><p class="chapo">On a une question.</p><button class="bouton" type="button" id="rejouer-transition">Retourner l’écran</button></div>
+    </div>
+    <div class="ecran nuit" id="ecran-b" inert>
+      <svg class="grand-b" viewBox="4076 0 637 793" role="img" aria-label="Le b du logo"><use href="#forme-l"/><use class="passe" href="#forme-panse"/></svg>
+      <div class="pied"><p class="chapo">On la lit autrement.</p><button class="bouton" type="button" id="retour-transition">Revenir</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="attente" class="jaune pleine grille" aria-labelledby="t-attente">
+  <div class="notes">
+    <h2 class="chapo" id="t-attente">On patiente&nbsp;: le&nbsp;c tourne autour du&nbsp;l.</h2>
+    <p class="courant si-anime">À droite, on lit b. À gauche, on lit d. La boucle commence et finit toujours sur le b.</p>
+    <p class="courant si-reduit">Mouvement réduit&nbsp;: le signe reste posé sur le b, et le texte dit seul qu’on travaille.</p>
+    <p class="actions si-anime"><button class="bouton" type="button" id="rejouer-attente">Rejouer l’attente</button><button class="lien" type="button" id="arreter-attente">Arrêter</button></p>
+    <div class="usage">
+      <p class="petit">En petit, dans un bouton</p>
+      <button class="bouton" type="button" id="essai-bouton"><svg viewBox="0 0 26.4 32" aria-hidden="true"><path d="M8 32V0L0 3.1V4.3C1.6 4.5 2 5.1 2 6.7V28.5C2 30 1.5 30.5 0 30.7V32Z"/><path class="t-ronde petite" d="M7.5 17.4C9.7 14.4 12.5 12 16.4 12C21.9 12 26.4 16.5 26.4 22C26.4 27.5 21.9 32 16.4 32C12.2 32 8.8 29.8 8.8 27.2C8.8 25.8 9.9 24.7 11.3 24.7C12.7 24.7 13.8 25.8 13.8 27.2C13.8 28.4 14.6 29 16 29C19.4 29 21 26.4 21 22.2C21 18.2 18.7 15.8 15.2 15.8C12.8 15.8 9.6 18.7 7.5 20Z"/></svg><span aria-live="polite">Envoyer la phrase</span></button>
+    </div>
+  </div>
+  <div class="corps">
+    <svg id="signe-attente" viewBox="3680 -10 1040 1080" role="img" aria-label="Signe d’attente"><use href="#forme-l"/><use class="t-ronde" href="#forme-panse"/></svg>
+  </div>
+</section>
+
+<section id="chargement" class="nuit pleine grille" aria-labelledby="t-chargement">
+  <div class="notes">
+    <h2 class="chapo" id="t-chargement">On charge&nbsp;: l’angle du&nbsp;c dit où l’on en est.</h2>
+    <p class="courant si-anime">Le c part de la gauche et passe par-dessus le chiffre. À 100&nbsp;%, il s’accroche au l. Cent pour cent, et le b est là.</p>
+    <p class="courant si-reduit">Mouvement réduit&nbsp;: le c change de place à chaque valeur, sans glisser. À 100&nbsp;%, le b est là.</p>
+    <p class="petit">Démonstration&nbsp;: les valeurs sont simulées.</p>
+    <p class="actions"><button class="bouton" type="button" id="rejouer-chargement">Rejouer le chargement</button></p>
+  </div>
+  <div class="corps">
+    <div id="jauge" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <svg viewBox="1607 -1040 3106 1840" aria-hidden="true"><use href="#forme-l"/><use id="jauge-c" class="t-vol" href="#forme-panse"/></svg>
+      <p class="nombre"><span id="jauge-nombre">100</span>&nbsp;%</p>
+    </div>
+  </div>
+</section>
+
+<section id="reglages" aria-labelledby="t-reglages">
+  <h2 class="chapitre" id="t-reglages">Un seul geste, quatre durées.</h2>
+  <figure class="planche">
+    <svg viewBox="0 -1040 7337 1840" role="img" aria-label="Le demi-tour décomposé : le c quitte cents, passe au-dessus des lettres et devient la panse du b"><g id="poses"></g><use href="#mot-les"/><use href="#mot-cents"/><use href="#forme-l"/><use href="#forme-panse"/><use href="#illions"/></svg>
+    <figcaption class="petit">Le vol du c, une pose toutes les 40 millièmes de seconde. Il part vite et se pose doucement.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th scope="col">Mouvement</th><th scope="col">Durée</th><th scope="col">Ce qui bouge</th><th scope="col">Quand s’en servir</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Entrée</th><td class="duree">1&nbsp;700&nbsp;ms</td><td>Le l se dresse, le c vole, «&nbsp;illions&nbsp;» sort du flanc du b.</td><td>Première visite seulement. Ensuite, le nom est posé d’office.</td></tr>
+      <tr><th scope="row">Transition</th><td class="duree">660 ms</td><td>Le c se retourne, puis devient la fenêtre sur l’écran suivant.</td><td>Entre deux grandes parties, après un clic. Jamais au défilement.</td></tr>
+      <tr><th scope="row">Attente</th><td class="duree">1&nbsp;760&nbsp;ms, en boucle</td><td>Le c fait le tour du l, avec un arrêt sur b et un arrêt sur d.</td><td>Quand on ne sait pas combien de temps il reste.</td></tr>
+      <tr><th scope="row">Chargement</th><td class="duree">440&nbsp;ms par palier</td><td>Le c avance d’un palier à chaque nouvelle valeur reçue.</td><td>Quand on connaît vraiment la progression.</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<script>
+const REDUIT = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s => document.querySelector(s);
+
+Promise.allSettled(['400 40px "Young Serif"', '480 40px "EB Garamond"'].map(f => document.fonts.load(f, 'é'))).then(r => {
+  const ok = r.every(x => x.status === 'fulfilled' && x.value.length > 0);
+  $('#alerte').hidden = ok;
+  console.info('Polices de la marque :', ok ? 'les deux fichiers sont chargés' : 'ABSENTES, secours affiché');
+});
+
+/* La courbe de la marque, calculée comme le navigateur calcule cubic-bezier(.34,1.36,.5,1) */
+function TOUR(x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const f = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  let bas = 0, haut = 1;
+  for (let i = 0; i < 24; i++) { const t = (bas + haut) / 2; f(.34, .5, t) < x ? bas = t : haut = t; }
+  return f(1.36, 1, bas);
+}
+/* La même courbe, elle aussi retournée d'un demi-tour : un léger recul, puis l'élan */
+const TOUR_RETOURNE = x => 1 - TOUR(1 - x);
+
+/* ---------- 1. Entrée ---------- */
+const nom = $('#logo-entree');
+function entrer() {
+  if (REDUIT) { nom.classList.add('avant'); setTimeout(() => nom.classList.remove('avant'), 880); return; }
+  nom.classList.remove('joue'); nom.getBoundingClientRect(); nom.classList.add('joue');
+}
+$('#rejouer-entree').addEventListener('click', entrer);
+
+/* ---------- 2. Transition : la fenêtre est le tracé du c, recalculé à chaque image ---------- */
+const scene = $('#scene'), A = $('#ecran-a'), B = $('#ecran-b');
+const POINTS = $('#forme-c').getAttribute('d').match(/[\d.]+/g).map(Number);
+const CX = 1841, CY = 546, GX = 1984 - CX, GY = 409.5 - CY, GOUTTE = 65; /* centre du c, goutte vue de ce centre, son rayon */
+const DUREE = 660;
+function preparer(de) {
+  const boite = scene.getBoundingClientRect(), versB = de === A;
+  const r = de.querySelector('svg').getBoundingClientRect(), s0 = r.height / (versB ? 494 : 793);
+  return {
+    s0, s1: 1.08 * Math.hypot(boite.width, boite.height) / 2 / GOUTTE,
+    x: r.left - boite.left + s0 * (versB ? CX - 1607 : 4479 - 4076), y: r.top - boite.top + s0 * (versB ? CY - 299 : 546),
+    angle: versB ? 0 : Math.PI, mx: boite.width / 2, my: boite.height / 2
+  };
+}
+function fenetre(g, t) {
+  const a = g.angle + Math.PI * TOUR(t / 440), z = TOUR_RETOURNE((t - 220) / 440);
+  const cos = Math.cos(a), sin = Math.sin(a), s = g.s0 * (g.s1 / g.s0) ** z;
+  /* La goutte glisse vers le milieu de la scène : c'est par elle qu'on entre */
+  const qx = g.x + g.s0 * (GX * cos - GY * sin), qy = g.y + g.s0 * (GX * sin + GY * cos);
+  const gx = qx + (g.mx - qx) * z, gy = qy + (g.my - qy) * z;
+  const p = [];
+  for (let i = 0; i < POINTS.length; i += 2) {
+    const x = (POINTS[i] - CX - GX) * s, y = (POINTS[i + 1] - CY - GY) * s;
+    p.push((gx + x * cos - y * sin).toFixed(2) + ' ' + (gy + x * sin + y * cos).toFixed(2));
+  }
+  return `path("M${p[0]}C${p.slice(1).join(' ')}Z")`;
+}
+let enCours = false;
+function changer(de, vers, focus) {
+  if (enCours) return;
+  const finir = () => {
+    enCours = false;
+    vers.style.clipPath = ''; vers.classList.remove('dessus'); vers.classList.add('actif'); vers.inert = false;
+    de.classList.remove('actif', 'part');
+    if (focus) vers.querySelector('button').focus({ preventScroll: true });
+  };
+  de.inert = true;
+  if (REDUIT) return finir();
+  enCours = true;
+  const g = preparer(de), debut = performance.now();
+  vers.style.clipPath = fenetre(g, 0); vers.classList.add('dessus'); de.classList.add('part');
+  requestAnimationFrame(function image(t) {
+    const passe = Math.max(0, t - debut);
+    if (passe >= DUREE) return finir();
+    vers.style.clipPath = fenetre(g, passe);
+    requestAnimationFrame(image);
+  });
+}
+$('#rejouer-transition').addEventListener('click', () => changer(A, B, true));
+$('#retour-transition').addEventListener('click', () => changer(B, A, true));
+
+/* ---------- 3. Attente : on ne coupe jamais la boucle, on la laisse finir sur le b ---------- */
+const signe = $('#signe-attente'), envoi = $('#essai-bouton');
+const attendre = el => { el.dataset.fin = ''; el.classList.add('attend'); };
+const finirAttente = el => { el.dataset.fin = 'oui'; };
+for (const el of [signe, envoi]) el.addEventListener('animationiteration', () => {
+  if (el.dataset.fin === 'oui') { el.classList.remove('attend'); el.dispatchEvent(new Event('attente-finie')); }
+});
+$('#rejouer-attente').addEventListener('click', () => { signe.classList.remove('attend'); signe.getBoundingClientRect(); attendre(signe); });
+$('#arreter-attente').addEventListener('click', () => finirAttente(signe));
+envoi.addEventListener('click', () => {
+  if (envoi.getAttribute('aria-disabled') === 'true') return;
+  const texte = envoi.querySelector('span'), fini = () => {
+    texte.textContent = 'Phrase envoyée'; setTimeout(() => { texte.textContent = 'Envoyer la phrase'; envoi.removeAttribute('aria-disabled'); }, 1760);
+  };
+  envoi.setAttribute('aria-disabled', 'true'); texte.textContent = 'Envoi en cours';
+  if (REDUIT) return setTimeout(fini, 1760);
+  finirAttente(signe); attendre(envoi);
+  envoi.addEventListener('attente-finie', fini, { once: true });
+  setTimeout(() => finirAttente(envoi), 2600);
+});
+
+/* ---------- 4. Chargement : régler(valeur) est la seule fonction à appeler dans un vrai site ---------- */
+const jauge = $('#jauge'), jaugeC = $('#jauge-c'), jaugeNombre = $('#jauge-nombre');
+function regler(valeur, net) {
+  const p = Math.round(Math.min(100, Math.max(0, valeur)));
+  jaugeC.style.transition = net ? 'none' : '';
+  jaugeC.style.transform = `rotate(${1.8 * p - 180}deg)`;
+  jaugeNombre.textContent = p;
+  jauge.setAttribute('aria-valuenow', p);
+  if (net) jaugeC.getBoundingClientRect();
+}
+let paliers = [];
+function charger() {
+  paliers.forEach(clearTimeout);
+  regler(0, true);
+  paliers = [[440, 9], [780, 22], [1240, 31], [1560, 47], [2100, 63], [2440, 78], [2900, 100]].map(([t, v]) => setTimeout(regler, t, v));
+}
+$('#rejouer-chargement').addEventListener('click', charger);
+
+/* ---------- 5. Le vol décomposé ---------- */
+for (let t = 0; t < 372; t += 40) {
+  const c = $('#forme-panse').cloneNode();
+  c.removeAttribute('id'); c.setAttribute('class', 'fantome');
+  c.setAttribute('transform', `rotate(${(180 * TOUR(t / 880) - 180).toFixed(2)} 3160 546)`);
+  $('#poses').append(c);
+}
+
+/* Une image arrêtée, pour le contrôle : animations.html#entree@900, #transition@300, #retour@300, #attente@800, #chargement@64 */
+const pose = location.hash.match(/^#(entree|transition|retour|attente|chargement)@(\d+)$/);
+if (pose) {
+  const [, qui, n] = pose, t = +n;
+  const figer = el => el.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = t; });
+  if (qui === 'entree') figer(nom); else nom.classList.remove('joue');
+  if (qui === 'transition' || qui === 'retour') {
+    const [de, vers] = qui === 'retour' ? [B, A] : [A, B];
+    A.classList.remove('actif'); de.classList.add('actif', 'part'); vers.classList.add('dessus');
+    if (t < DUREE) vers.style.clipPath = fenetre(preparer(de), t);
+  }
+  if (qui === 'attente') { attendre(signe); figer(signe); }
+  if (qui === 'chargement') regler(t, true);
+  document.getElementById(qui === 'transition' || qui === 'retour' ? 'scene' : qui).scrollIntoView();
+} else if (!REDUIT) {
+  /* Chaque scène attend d'être vue ; la boucle dort hors écran */
+  let charge = false;
+  regler(0, true);
+  const voir = new IntersectionObserver(es => es.forEach(({ isIntersecting: vu, target }) => {
+    if (target === signe) { if (!vu) finirAttente(signe); else if (envoi.getAttribute('aria-disabled') !== 'true') attendre(signe); }
+    else if (vu && !charge) { charge = true; charger(); }
+  }), { threshold: .6 });
+  voir.observe(signe); voir.observe(jauge);
+}
+</script>
+</body>
+</html>

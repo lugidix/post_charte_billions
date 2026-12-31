@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Douze palettes, un mouvement</title>
+<meta name="claude:search" content="Planche de choix pour l'identité des cents billions : douze palettes numérotées, six du registre et six inventées, appliquées aux mêmes visuels de cent tiges d'acier. On touche une palette et toute la page change de couleur. On y rejoue aussi les animations propres à la marque : entrée, transition, signe d'attente et chargement. Comparateur de couleurs, motion design, moodboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{--d:#08090D;--l:#EEF0F6;--a:#2454FF;--t:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}body{margin:0;background:var(--d);color:var(--d);font:17px/1.55 'Hanken Grotesk',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:'Big Shoulders','Arial Narrow',Arial,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,7.6vw,108px);line-height:.9}h2{font-size:clamp(40px,5.6vw,68px);max-width:18ch}h3{font-size:30px}p{margin:14px 0 0;max-width:62ch}
+section{padding:clamp(52px,7vw,100px) max(20px,calc((100vw - 1200px)/2))}.n{background:var(--d);color:var(--l)}.c{background:var(--l);color:var(--d)}
+button{font:600 16px/1.2 'Hanken Grotesk',Arial,sans-serif;color:inherit;background:none;border:2px solid currentColor;min-height:46px;padding:0 18px;cursor:pointer}button:hover{opacity:.8}:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+canvas,img{display:block;width:100%;height:auto}
+#top{padding-top:34px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center;min-height:min(88vh,800px)}#top b{grid-column:1/3}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#dock{position:sticky;top:0;z-index:3;background:var(--l);color:var(--d);display:flex;gap:6px;overflow-x:auto;padding:10px max(20px,calc((100vw - 1200px)/2))}
+#dock button{flex:1 0 50px;height:48px;min-height:0;padding:0;border:0;font-size:15px;font-weight:700;position:relative;display:grid;grid-template-rows:1fr 7px}#dock span{display:grid;place-items:center}#dock [aria-pressed=true]{outline:3px solid var(--d);outline-offset:2px}
+.p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 22px;margin-top:40px}
+.k{border:0;padding:0;text-align:left;font-weight:400;display:block;width:100%}.k:hover{opacity:1}.k .v{display:grid;grid-template-columns:1fr 1fr;position:relative}.k .h{display:flex;gap:12px;align-items:baseline;margin-top:14px}.k .num{font-size:52px;line-height:.8}.k .b{display:flex;height:16px;margin-top:0}.k .b i{flex:5}.k .b i+i{flex:4}.k .b i+i+i{flex:1}.k p{font-size:16px;line-height:1.45;margin-top:8px}.k small{display:block;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}.k[aria-pressed=true] .v{outline:4px solid var(--a);outline-offset:4px}
+.m{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 44px;align-items:center;margin-top:60px}.m:nth-of-type(even)>:first-child{order:2}
+.w{display:flex;align-items:center;justify-content:space-around;gap:20px;padding:36px 20px;background:var(--l)}
+ul{padding-left:20px;margin:14px 0 0}li{margin:6px 0}
+@media(max-width:760px){#top{grid-template-columns:1fr;padding-bottom:30px}#top b{grid-column:auto}.p{grid-template-columns:1fr 1fr;gap:34px 14px}.k .v{grid-template-columns:1fr}.k .v img+img{display:none}.k .num{font-size:40px}.k h3{font-size:24px}.k .h{gap:8px}.m{grid-template-columns:1fr}.m:nth-of-type(even)>:first-child{order:0}}
+</style></head><body>
+<section id="top" class="n"><b>Les cents billions</b><div><h1>Douze palettes, un mouvement</h1><p>Touche un numéro : toute la page change de couleur, animations comprises. Passe le doigt sur les tiges, elles se lèvent.</p><div class="row" id="forms"></div></div><canvas id="big" width="1200" height="1040" role="img" aria-label="Cent tiges qui se lèvent pour former un dessin"></canvas></section>
+<div id="dock" role="group" aria-label="Choisir une palette"></div>
+<section class="c"><h2>Six palettes de ton registre</h2><p>Les codes sont ceux de ta page. Le visuel est le même partout, pour ne comparer que la couleur.</p><div class="p" id="p1"></div></section>
+<section class="n"><h2>Six palettes inventées pour nous</h2><p>Chacune part d’une matière réelle, liée au métal, au travail ou à l’écran.</p><div class="p" id="p2"></div></section>
+<section class="c" id="mouv"><h2>Quatre mouvements à nous</h2><p>Ils ont tous la même règle : le mouvement part de la tige du client, puis gagne les autres de proche en proche. C’est ce qui les rend reconnaissables, même sans logo.</p>
+<div class="m"><canvas id="ent" width="1000" height="760" role="img" aria-label="Animation d’entrée"></canvas><div><h3>L’entrée</h3><p>La tige du client se lève la première. L’onde part d’elle et la forme apparaît en une seconde et demie.</p><ul><li>Pour ouvrir un site, une présentation, un projet.</li><li>0,6 s par tige, 0,09 s de décalage par rang.</li><li>Chaque tige dépasse un peu, puis se pose.</li></ul><div class="row"><button data-play="ent">Rejouer l’entrée</button></div></div></div>
+<div class="m"><canvas id="tra" width="1120" height="630" role="img" aria-label="Animation de transition"></canvas><div><h3>La transition</h3><p>Cent ronds s’ouvrent sur l’image suivante, comme cent tiges vues du dessus. Le premier est celui du client.</p><ul><li>Pour passer d’une page ou d’une image à l’autre.</li><li>1,1 s au total.</li><li>Toujours cent ronds, quel que soit le format.</li></ul><div class="row"><button data-play="tra">Passer à l’image suivante</button></div></div></div>
+<div class="m"><div class="w"><canvas data-w style="width:min(46%,200px)" width="400" height="400" role="img" aria-label="Signe d’attente, grand"></canvas><canvas data-w style="width:72px" width="216" height="216" aria-hidden="true"></canvas><canvas data-w style="width:36px" width="108" height="108" aria-hidden="true"></canvas></div><div><h3>Le signe d’attente</h3><p>Le point du client fait le tour, les autres se lèvent sur son passage. Quelqu’un s’occupe de lui.</p><ul><li>Pour une attente dont on ne connaît pas la durée.</li><li>Un tour en 2,4 s, sans arrêt.</li><li>Testé ici en trois tailles, jusqu’à 36 pixels.</li></ul><div class="row"><button id="pause" aria-pressed="false">Mettre en pause</button></div></div></div>
+<div class="m"><div class="w"><canvas id="cha" style="width:min(48%,220px)" width="440" height="440" role="img" aria-label="Chargement compté sur cent points"></canvas><span class="num" id="pct" style="font-size:clamp(64px,9vw,120px);min-width:2.1em">100&nbsp;%</span></div><div><h3>Le chargement</h3><p>Cent points, donc un point par pour cent. À la fin, le dernier point prend la couleur du client.</p><ul><li>Pour un envoi, un export, un projet qui avance.</li><li>Le nombre de points dit toujours la vérité.</li></ul><div class="row"><button data-play="cha">Lancer le chargement</button></div></div></div>
+</section>
+<section class="n"><h2>Comment choisir sans se tromper</h2><ul><li>Regarde les douze de loin, l’écran à bout de bras. Garde celle que tu reconnaîtrais.</li><li>Demande à un ami quel métier il devine, sans lui dire le nom.</li><li>Tu peux mélanger : « les fonds de la 7 avec l’accent de la 2 ».</li></ul><p>Les animations sont calculées dans la page, ce ne sont pas des vidéos. Si le téléphone demande de réduire les mouvements, tout reste immobile jusqu’à ce qu’on appuie sur un bouton. Aucune palette n’a été comparée aux marques déposées.</p></section>
+<script>{
+const P=[
+['Lucent','#08090D','#EEF0F6','#2454FF','Puissance et confiance. La plus sobre.'],
+['HALDEN','#2A2A2A','#C0C0C0','#E10600','Horlogerie et moteur. Énergique, tendue.'],
+['PERIGEE','#1C1D21','#F2EFE8','#7A3CFF','Créative et haut de gamme. Un peu spatiale.'],
+['Ardent','#0F372B','#EFE7DA','#E8392B','Une vieille maison solide, avec du feu.'],
+['Sunroom','#123448','#DCEFF4','#FF781F','Claire et accueillante. La plus amicale.'],
+['Kilnfold','#0B1325','#A9CDBE','#F2B53A','Artisanat précieux. Calme, puis une étincelle. Accent visible sur le fond foncé seulement.'],
+['Acier recuit','#241B4B','#F2DDA0','#E0562B','Le métal chauffé passe du jaune paille au violet. Rare et chaude.'],
+['Minium','#2A0E0B','#FF6A3D','#D8F0FF','La peinture antirouille des ponts. Impossible à ignorer.'],
+['Liasse carbone','#1B1464','#F6C9D4','#FFE14A','Les feuillets d’une facture à l’ancienne. Joueuse et nette. Accent visible sur le fond foncé seulement.'],
+['Bleu de travail','#1F3A93','#E9E1D0','#FF4F2E','La veste d’atelier. On fait le travail, sans décor.'],
+['Phosphore','#10241C','#B9F5C8','#FF5DA2','Les premiers écrans d’ordinateur. Informatique, tout de suite.'],
+['Vert-de-gris','#4A1E12','#8FD3C1','#FFF1C9','Le cuivre des circuits et son oxyde. Douce, inattendue. Accent visible sur le fond foncé seulement.']];
+const BM={cent:["..........",".X.XXX.XXX",".X.X.X.X.X",".X.X.X.X.X",".X.X.X.X.X",".X.X.X.X.X",".X.X.X.X.X",".X.XXX.XXX","..........",".........."],question:["..XXXXX...",".XX...XX..",".XX...XX..","......XX..",".....XX...","....XX....","....XX....","..........","....XX....","....XX...."],coche:["..........",".........X","........XX",".......XX.","X.....XX..","XX...XX...",".XX.XX....","..XXX.....","...X......",".........."],fenetre:["..........","XXXXXXXXXX","XXXXXXXXXX","X........X","X........X","X........X","X........X","X........X","XXXXXXXXXX",".........."],fleche:["..........",".X...X....",".XX..XX...",".XXX.XXX..","..XXX.XXX.","..XXX.XXX.",".XXX.XXX..",".XX..XX...",".X...X....",".........."],curseur:["..X.......","..XX......","..XXX.....","..XXXX....","..XXXXX...","..XXXXXX..","..XXXXX...","..XX.XX...","..X...XX..","......XX.."]};
+const CL={cent:[1,1],question:[9,4],coche:[8,3],fenetre:[1,1],fleche:[4,8],curseur:[0,2],maison:[4,4],barres:[4,8]};
+const LO=.28;
+const hauteur=(n,r,c)=>{if(BM[n])return BM[n][r][c]==='X'?1.35:LO;if(n==='barres')return r<2||r>7?LO:[.35,.35,.9,.9,.6,.6,1.5,1.5,2.3,2.3][c];const x=Math.abs((c-4.5)/4.5),y=Math.abs((r-4.5)/4.5);return x>.9||y>.8?LO:1.15+.95*(1-x)};
+const forme=n=>Array.from({length:100},(_,i)=>hauteur(n,i/10|0,i%10));
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0;const pal=()=>P[cur];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t))})`};
+const lum=h=>{const v=rgb(h).map(c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const surA=h=>lum(h)>.3?'#000':'#fff';
+// même angle de vue que les images : droite, haut et profondeur de la caméra
+const R=[.857,.514,0],U=[-.4,.666,.629],V=[.324,-.54,.777];
+const ordre=Array.from({length:100},(_,i)=>i).sort((a,b)=>{const f=i=>((i%10)-4.5)*V[0]+(4.5-(i/10|0))*V[1];return f(a)-f(b)});
+// dessine cent tiges ; h = hauteurs, clair = fond clair ou foncé
+function scene(cv,h,cl,clair){const g=cv.getContext('2d'),W=cv.width,H=cv.height,[,d,l,a]=pal(),fond=clair?l:d,tete=clair?d:l,s=Math.min(W/7.9,H/6.9);
+ const X=(x,y,z)=>[W/2+(x*R[0]+y*R[1])*s,H*.545-(x*U[0]+y*U[1]+z*U[2])*s];
+ g.fillStyle=fond;g.fillRect(0,0,W,H);
+ const poly=(q,c)=>{g.fillStyle=c;g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
+ const e=2.75,z=.0,b=-.42;
+ poly([X(-e+.7,-e-.1,b),X(e+.75,-e-.1,b),X(e+.75,e-.1,b),X(-e+.7,e-.1,b)],mix(fond,'#000000',.32));
+ poly([X(-e,-e,z),X(e,-e,z),X(e,-e,b),X(-e,-e,b)],mix(fond,clair?'#000000':'#ffffff',clair?.16:.13));
+ poly([X(e,-e,z),X(e,e,z),X(e,e,b),X(e,-e,b)],mix(fond,'#000000',.38));
+ poly([X(-e,-e,z),X(e,-e,z),X(e,e,z),X(-e,e,z)],mix(fond,'#ffffff',clair?.22:.06));
+ const r=.2*s,q=r*V[2];
+ for(const i of ordre){const x=((i%10)-4.5)*.5,y=(4.5-(i/10|0))*.5,c=i===cl[0]*10+cl[1],hh=Math.max(.05,h[i]);
+  const[ox,oy]=X(x+.1,y-.02,0);g.fillStyle='rgba(0,0,0,.26)';g.beginPath();g.ellipse(ox+r*.5,oy,r*1.25,q,0,0,7);g.fill();
+  const[bx,by]=X(x,y,0),[tx,ty]=X(x,y,hh),G=g.createLinearGradient(bx-r,0,bx+r,0);
+  if(c){G.addColorStop(0,mix(a,'#000000',.25));G.addColorStop(.3,mix(a,'#ffffff',.35));G.addColorStop(.55,a);G.addColorStop(1,mix(a,'#000000',.5))}
+  else{G.addColorStop(0,'#8d9096');G.addColorStop(.18,'#f4f5f6');G.addColorStop(.36,'#c3c6ca');G.addColorStop(.58,'#6d7076');G.addColorStop(.82,mix('#33353a',fond,.35));G.addColorStop(1,'#8b8e94')}
+  g.fillStyle=G;g.beginPath();g.moveTo(bx-r,ty);g.lineTo(bx-r,by);g.ellipse(bx,by,r,q,0,Math.PI,0,true);g.lineTo(bx+r,ty);g.closePath();g.fill();
+  g.fillStyle=c?mix(a,'#ffffff',.3):'#dfe1e4';g.beginPath();g.ellipse(tx,ty,r,q,0,0,7);g.fill();
+  const u=Math.min(1,Math.max(0,(h[i]-.45)/.4));g.fillStyle=c?a:u?mix('#a4a7ac',tete,u):'#a4a7ac';g.beginPath();g.ellipse(tx,ty,r*.84,q*.84,0,0,7);g.fill()}}
+const back=t=>{if(t<=0)return 0;if(t>=1)return 1;t-=1;return 1+2.3*t*t*t+1.3*t*t};
+const dist=(i,c)=>Math.hypot((i/10|0)-c[0],i%10-c[1]);
+// une onde part de la tige du client et mène de h0 à h1
+function onde(h0,h1,c,maj,fin){const t0=performance.now(),D=600,L=90;let id;const f=t=>{let ok=true;maj(h1.map((v,i)=>{const k=(t-t0-dist(i,c)*L)/D;if(k<1)ok=false;return h0[i]+(v-h0[i])*back(k)}));if(ok)fin?.();else id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>cancelAnimationFrame(id)}
+
+// grande scène
+let nom='cent',H1=forme(nom),stop=()=>{};const big=$('big'),dBig=()=>scene(big,H1,CL[nom],false);
+const va=n=>{stop();const c=CL[n];nom=n;stop=onde(H1,forme(n),c,h=>{H1=h;dBig()})};
+$('forms').innerHTML=[['cent','Cent'],['question','Problème'],['fenetre','Site'],['maison','3D'],['barres','Données'],['fleche','Automatisation'],['coche','Réglé']].map(([n,t])=>`<button data-f="${n}">${t}</button>`).join('');
+$('forms').onclick=e=>{const b=e.target.closest('[data-f]');if(b)va(b.dataset.f)};
+let retour;big.onpointermove=e=>{const b=big.getBoundingClientRect(),W=big.width,s=Math.min(W/7.9,big.height/6.9),sx=((e.clientX-b.left)/b.width*W-W/2)/s,sy=(big.height*.545-(e.clientY-b.top)/b.height*big.height)/s-.4;
+ const det=R[0]*U[1]-R[1]*U[0],x=(sx*U[1]-R[1]*sy)/det,y=(R[0]*sy-U[0]*sx)/det;stop();const base=forme(nom);
+ H1=base.map((v,i)=>{const q=Math.hypot(((i%10)-4.5)*.5-x,(4.5-(i/10|0))*.5-y);return Math.max(v,LO+1.9*Math.exp(-q*q*1.6))});dBig();clearTimeout(retour);retour=setTimeout(()=>va(nom),450)};
+
+// entrée
+const ent=$('ent');let hE=forme('fenetre'),sE=()=>{};const dEnt=()=>scene(ent,hE,CL.fenetre,true);
+const jEnt=()=>{sE();sE=onde(Array(100).fill(.05),forme('fenetre'),CL.fenetre,h=>{hE=h;dEnt()})};
+
+// transition : cent ronds s'ouvrent sur l'image suivante
+const tra=$('tra'),suite=[['question',0],['maison',1],['fleche',0],['coche',1]];let iT=0,occ=false;
+const vue=k=>{const c=document.createElement('canvas');c.width=tra.width;c.height=tra.height;scene(c,forme(suite[k][0]),CL[suite[k][0]],!!suite[k][1]);return c};
+const dTra=()=>tra.getContext('2d').drawImage(vue(iT),0,0);
+const jTra=()=>{if(occ)return;occ=true;const A=vue(iT),n=(iT+1)%suite.length,B=vue(n),g=tra.getContext('2d'),W=tra.width,H=tra.height,w=W/10,h=H/10,m=Math.hypot(w,h)/2+1,c=[6,2],t0=performance.now();
+ const f=t=>{g.drawImage(A,0,0);let ok=true;g.save();g.beginPath();let premier=0;for(let i=0;i<100;i++){let k=(t-t0-dist(i,c)*62)/520;if(k<1)ok=false;k=Math.min(1,Math.max(0,k));const r=m*(1-(1-k)**3),x=(i%10+.5)*w,y=((i/10|0)+.5)*h;if(i===62)premier=r;if(r>0){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}}g.clip();g.drawImage(B,0,0);g.restore();
+  const k=Math.min(1,(t-t0)/420);if(k<1){g.fillStyle=pal()[3];g.beginPath();g.arc(2.5*w,6.5*h,premier*(1-k*k),0,7);g.fill()}
+  if(ok){iT=n;occ=false;dTra()}else requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+// points à plat
+const points=(cv,taille,couleur)=>{const g=cv.getContext('2d'),u=cv.width/10;g.clearRect(0,0,cv.width,cv.width);for(let i=0;i<100;i++){g.fillStyle=couleur(i);g.beginPath();g.arc((i%10+.5)*u,((i/10|0)+.5)*u,taille(i)*u,0,7);g.fill()}};
+// signe d'attente : le point du client suit un carré, avec une traîne
+const tour=[];for(let k=2;k<7;k++)tour.push([2,k]);for(let k=2;k<7;k++)tour.push([k,7]);for(let k=7;k>2;k--)tour.push([7,k]);for(let k=7;k>2;k--)tour.push([k,2]);
+const att=[...document.querySelectorAll('[data-w]')];let tA=600,pauseA=calme,der=0;
+const dAtt=()=>{const p=tA/2400*20%20,k=Math.floor(p),f=p-k,A=tour[k],B=tour[(k+1)%20],y=A[0]+(B[0]-A[0])*f,x=A[1]+(B[1]-A[1])*f,T=Array.from({length:100},(_,i)=>{let m=0;for(let j=0;j<9;j++){const q=tour[(k-j+20)%20],e=Math.hypot((i/10|0)-q[0],i%10-q[1]);m=Math.max(m,Math.exp(-e*e*.9)*(1-(j+f)/9))}return .14+.28*m});
+ for(const c of att){points(c,i=>T[i],()=>pal()[1]);const g=c.getContext('2d'),u=c.width/10;g.fillStyle=pal()[2];g.beginPath();g.arc((x+.5)*u,(y+.5)*u,.66*u,0,7);g.fill();g.fillStyle=pal()[3];g.beginPath();g.arc((x+.5)*u,(y+.5)*u,.54*u,0,7);g.fill()}};
+let vuA=false;const boucle=t=>{if(!pauseA&&vuA){tA+=Math.min(50,t-der);dAtt()}der=t;requestAnimationFrame(boucle)};
+$('pause').onclick=()=>{pauseA=!pauseA;majP()};const majP=()=>{$('pause').textContent=pauseA?'Reprendre':'Mettre en pause';$('pause').setAttribute('aria-pressed',pauseA)};
+
+// chargement compté
+let N=100,idC;const dCha=()=>{points($('cha'),i=>{const o=(9-(i/10|0))*10+i%10;return o<N?.41:.14},i=>{const o=(9-(i/10|0))*10+i%10;return N===100&&o===99?pal()[3]:pal()[1]});$('pct').textContent=N+'\u00a0%'};
+const jCha=()=>{cancelAnimationFrame(idC);const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/2600);N=Math.round(100*(k<.5?2*k*k:1-2*(1-k)**2));dCha();if(k<1)idC=requestAnimationFrame(f)};idC=requestAnimationFrame(f)};
+
+const jeux={ent:jEnt,tra:jTra,cha:jCha};document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>jeux[b.dataset.play]());
+const tout=()=>{dBig();dEnt();if(!occ)dTra();dAtt();dCha()};
+const carte=([n,d,l,a,t],i)=>`<button class="k" data-i="${i}"><span class="v"><img src="i/${i+1}d.jpg" alt="Palette ${n}, fond foncé" width="600" height="600"><img src="i/${i+1}l.jpg" alt="Palette ${n}, fond clair" width="600" height="600"></span><span class="b"><i style="background:${d}"></i><i style="background:${l}"></i><i style="background:${a}"></i></span><span class="h"><span class="num">${i+1}</span><h3>${n}</h3></span><p>${t}</p><small>${d} ${l} ${a}</small></button>`;
+$('p1').innerHTML=P.slice(0,6).map(carte).join('');$('p2').innerHTML=P.slice(6).map((p,i)=>carte(p,i+6)).join('');
+$('dock').innerHTML=P.map(([n,d,l,a],i)=>`<button data-i="${i}" aria-label="Palette ${i+1}, ${n}" style="background:${a}"><span style="background:${d};color:${l}">${i+1}</span></button>`).join('');
+const choisir=i=>{cur=i;const[,d,l,a]=P[i],s=document.documentElement.style;s.setProperty('--d',d);s.setProperty('--l',l);s.setProperty('--a',a);document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));tout()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choisir(+b.dataset.i)});
+choisir(0);majP();requestAnimationFrame(boucle);
+const vues=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===att[0]){vuA=e.isIntersecting;return}if(e.isIntersecting&&!calme){vues.unobserve(e.target);jeux[e.target.id]()}}),{threshold:.5});[ent,tra,$('cha'),att[0]].forEach(x=>vues.observe(x));
+if(!calme){H1=Array(100).fill(.05);va('cent')}
+}</script></body></html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions, spécimen typographique</title>
+<meta name="description" content="Young Serif et EB Garamond : rôles, tailles, chiffres et polices de secours de la piste 3.">
+<link rel="icon" href="petit.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/young-serif@6.0.1/files/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@6.0.1/files/eb-garamond-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@6.0.1/files/eb-garamond-latin-wght-italic.woff2) format("woff2-variations")}
+/* Secours : Georgia réglée à la largeur de nos polices, la page ne saute pas pendant le chargement. */
+@font-face{font-family:"Titre secours";font-weight:400;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:95.9%;ascent-override:109.1%;descent-override:38.2%;line-gap-override:0%}
+@font-face{font-family:"Texte secours";font-weight:400 800;src:local("Georgia");size-adjust:88.1%;ascent-override:114.3%;descent-override:33.8%;line-gap-override:0%}
+
+:root{
+  --or:#F7CB43;--aub:#2D1232;--papier:#F7F4F9;--aub-moy:#6F5574;--lilas:#E3DAE7;
+  --titre:"Young Serif","Titre secours",Georgia,serif;
+  --texte:"EB Garamond","Texte secours",Garamond,Georgia,serif;
+  --affiche:clamp(4rem,13vw,14.5rem);
+  --chapitre:clamp(2.75rem,7.2vw,7.25rem);
+  --intertitre:clamp(1.75rem,2.6vw,2.5rem);
+  --chiffre:clamp(3.5rem,6vw,6rem);
+  --chapo:clamp(1.5rem,2.2vw,2rem);
+  --courant:1.3125rem;
+  --petit:1rem;
+  --tour:cubic-bezier(.34,1.36,.5,1);
+  --marge:32px;--gouttiere:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--aub);font:480 var(--courant)/1.42 var(--texte);font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+canvas,svg{display:block}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.16em}
+::selection{background:var(--aub);color:var(--or)}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Voix */
+.affiche{font:400 var(--affiche)/.88 var(--titre);letter-spacing:-.035em}
+.chapitre{font:400 var(--chapitre)/1.04 var(--titre);letter-spacing:-.022em;text-wrap:balance}
+.intertitre{font:400 var(--intertitre)/1.15 var(--titre);letter-spacing:-.01em;text-wrap:balance}
+/* « font » remet les chiffres à zéro : toujours redemander leur forme après */
+.chiffre{font:600 var(--chiffre)/1 var(--texte);letter-spacing:-.01em;font-variant-numeric:oldstyle-nums proportional-nums}
+.chapo{font-size:var(--chapo);line-height:1.28;letter-spacing:-.005em}
+.courant{max-width:26em}
+.petit{font-size:var(--petit);font-weight:600;line-height:1.35;max-width:26em}
+.citation{font-size:var(--chapo);font-style:italic;line-height:1.3;max-width:22em}
+sup{font-size:.62em;font-weight:600;line-height:0;vertical-align:baseline;position:relative;top:-.52em}
+
+/* Grille : deux colonnes de notes, trois de texte */
+.grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gouttiere)}
+.notes{grid-column:1/3}.corps{grid-column:3/6}
+section{padding:var(--marge) var(--marge) clamp(96px,12vw,176px)}
+.jaune{background:var(--or)}.lilas{background:var(--lilas)}
+.nuit{background:var(--aub);color:var(--papier)}.nuit ::selection{background:var(--or);color:var(--aub)}
+.ouvre::before{content:"";display:block;height:4px;background:var(--aub);margin-bottom:26px}
+.ouvre>.chapitre{margin-bottom:clamp(48px,6.4vw,92px)}
+
+/* Bouton : au survol, c'est le grand coin qui fait le demi-tour */
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border:0;cursor:pointer;font:600 var(--courant)/1 var(--texte);text-decoration:none;background:var(--aub);color:var(--papier);border-radius:10px 10px 56px 10px;transition:border-radius .22s var(--tour)}
+.bouton:hover{border-radius:56px 10px 10px 10px}
+.nuit .bouton{background:var(--or);color:var(--aub)}
+
+/* 1. Ouverture */
+.ouverture{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-bottom:var(--marge);border-radius:0 0 56px 0;overflow:clip}
+.barre{display:flex;justify-content:space-between;align-items:flex-start;gap:28px}
+.nom{height:auto;width:clamp(210px,24vw,370px);aspect-ratio:7337/793;fill:currentColor;overflow:visible;flex:none}
+.ouverture .affiche{margin:auto 0 clamp(36px,5vw,64px) calc(-1*var(--marge))}
+.ligne{display:block;white-space:nowrap;margin-left:-.11em}
+.lettre{display:inline-block;transform-origin:.344em calc(50% + .086em);transform:rotate(180deg);animation:tourne .88s .9s var(--tour) backwards}
+/* Un tour complet : le n part déjà retourné (-180° et 180° sont la même pose), le mot se lit juste avant et après */
+@keyframes tourne{from{transform:rotate(-180deg)}}
+.broc{width:100%;aspect-ratio:3/5}
+.ouverture .broc{position:absolute;right:var(--marge);top:104px;width:22.5vw}
+.pied{display:flex;gap:var(--gouttiere) 56px;align-items:center;flex-wrap:wrap}
+
+/* 2. Deux voix */
+.voix{padding-top:clamp(0px,4vw,60px)}
+.voix .courant{max-width:23em}
+.voix .corps{display:grid;grid-template-columns:2fr 1fr;column-gap:var(--gouttiere);align-content:start}
+.voix .corps>*{grid-column:1}
+.voix .ecart{grid-area:1/2;align-self:end;font-weight:600;font-size:var(--petit);line-height:1.35}
+.geant{line-height:.8;height:clamp(230px,33vw,500px);display:flex;align-items:flex-end;margin-left:-.03em}
+.geant.y{font:400 clamp(20rem,46vw,43rem)/.8 var(--titre)}
+.geant.g{font:480 clamp(25rem,57.5vw,53.75rem)/.8 var(--texte)}
+.voix h3{margin:44px 0 10px}
+.signes{margin-top:26px;font-size:clamp(1.5rem,2.3vw,2.125rem);line-height:1.4}
+.signes span{display:block;white-space:nowrap}
+.signes.y{font-family:var(--titre);font-weight:400}
+
+/* 3. Le mot un */
+.mot{min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:space-between;overflow:clip;padding-bottom:var(--marge)}
+.un{font:400 56vw/.66 var(--titre);letter-spacing:-.012em;color:var(--or);width:1.319em;margin:.02em 0 0 calc(-.045em - var(--marge));white-space:nowrap;transform-origin:.6595em calc(50% + .09em);transition:transform .44s var(--tour)}
+.mot .bouton{margin-top:22px}
+
+/* 4. Échelle */
+.pas{align-items:last baseline;margin-top:clamp(36px,4vw,60px)}
+.pas dt{font-weight:600}
+.pas dd{font-variant-numeric:lining-nums tabular-nums}
+
+/* 5. Lecture */
+.lecture figure{max-width:430px}
+.lecture .broc{transform:rotate(180deg);transition:transform .44s var(--tour)}
+.lecture .broc.attend{transform:none}
+figcaption{margin-top:20px}
+.lecture .corps>*+*{margin-top:1.1em}
+.lecture .corps>.chapo{margin-top:52px}
+.lecture .corps>.intertitre{margin-top:60px}
+.lecture .corps>.citation{margin-top:60px}
+
+/* 6. Chiffres */
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+caption{text-align:left;margin-bottom:18px}
+th,td{padding:13px 18px;text-align:left;font-weight:480}
+th:last-child,td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+thead th{font-size:var(--petit);font-weight:600;padding-block:0 10px}
+tbody tr:nth-child(odd)>*{background:var(--lilas)}
+tbody tr>:first-child{border-radius:10px 0 0 10px}tbody tr>:last-child{border-radius:0 10px 10px 0}
+tfoot tr>*{background:var(--aub);color:var(--papier);font-weight:600}
+tfoot tr>:first-child{border-radius:10px 0 0 10px}tfoot tr>:last-child{border-radius:0 10px 10px 0}
+.compare{margin-bottom:34px}.compare .petit{margin-top:6px}
+.lnum{font-variant-numeric:lining-nums tabular-nums}
+
+/* 7. Secours */
+.repli{margin-top:clamp(44px,5vw,72px);align-items:baseline}
+.repli .corps>p:first-child{font-size:clamp(2rem,4vw,3.5rem);line-height:1;letter-spacing:-.03em;margin-bottom:14px}
+.repli .corps>p+p{max-width:none}
+.systeme{font-variant-numeric:normal}
+
+/* 8. Le nom */
+.champ{background:var(--or);border-radius:10px 56px 10px 10px;padding:clamp(40px,7vw,104px) clamp(20px,5vw,72px);display:grid;place-items:center start}
+.vide{--h:clamp(24px,4.1vw,60px);position:relative;padding:calc(var(--h)*.623);background:color-mix(in srgb,var(--papier) 46%,var(--or))}
+.vide svg{height:var(--h);width:calc(var(--h)*9.252);fill:currentColor}
+.phrases{margin-top:44px;display:grid;gap:30px}
+
+/* 9. Signature */
+.signature{display:flex;align-items:center;min-height:min(100svh,1000px);padding-block:80px;overflow:clip}
+.signature>div{width:100%;align-items:end}
+.signature .chapo{font-weight:600}
+.signe{height:clamp(300px,43vw,680px);width:auto;overflow:visible;fill:currentColor;margin-left:26%}
+.c{transform-box:view-box;transform-origin:4199.5px 546px;transition:transform .44s var(--tour)}
+.c.avant{transform:rotate(-180deg);transition:none}
+.signature .bouton{margin-top:28px}
+
+footer{padding:64px var(--marge) 56px;border-radius:56px 0 0 0;row-gap:36px}
+.sous-jaune{background:var(--or)}
+footer .nom{color:var(--or)}
+footer p+p{margin-top:.8em}
+#alerte{padding:14px var(--marge);background:var(--aub);color:var(--papier)}
+
+@media (max-width:760px){
+  :root{--marge:20px}
+  .grille{display:block}
+  .notes+.corps{margin-top:34px}
+  .barre .petit{display:none}
+  .ouverture{padding-top:26px}
+  .ouverture .affiche{margin-top:44px;margin-bottom:34px}
+  .ouverture .broc{position:static;width:58%;margin:0 0 34px auto}
+  .pied{gap:22px}
+  .geant{height:auto;margin-top:0}
+  .geant.y{font-size:17rem;line-height:.74}.geant.g{font-size:21.25rem;line-height:.74}
+  .pied br{display:none}
+  .voix .corps{display:block;margin-top:64px}
+  .voix .ecart{margin-top:26px}
+  .un{font-size:73vw;line-height:.76;margin-top:34px}
+  .mot{min-height:0;gap:56px;padding-bottom:56px}
+  .pas{margin-top:46px}.pas .corps{margin-top:0}
+  .pas{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
+  .lecture figure{max-width:260px}
+  .lecture .corps>.chapo{margin-top:34px}
+  th,td{padding:12px 12px}
+  .signature{min-height:0}
+  .signature>div{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:48px}
+  .signe{height:300px;margin:0 0 0 24%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<p id="alerte" hidden>Les polices de la marque n’ont pas pu être chargées. Cette page s’affiche avec les polices de secours.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nom" viewBox="0 0 7337 793" overflow="visible">
+    <path d="M0 104H299V117C231 124 215 140 215 182V698C215 736 231 750 269 750H339C413 750 451 696 475 585H492L471 780H0V767C68 760 85 744 85 702V182C85 140 68 124 0 117Z"/>
+    <path d="M988 533H678C678 644 738 719 832 719C896 719 942 684 980 628V654C942 744 868 793 782 793C648 793 544 690 544 550C544 402 648 299 780 299C908 299 988 390 988 533ZM680 507H864C864 394 836 325 782 325C728 325 687 390 680 507Z"/>
+    <path d="M1366 323V458C1340 372 1298 325 1240 325C1200 325 1174 347 1174 382C1174 428 1208 458 1256 480C1338 518 1402 554 1402 638C1402 732 1328 793 1226 793C1174 793 1123 781 1084 757V619C1114 711 1164 767 1226 767C1276 767 1304 744 1304 708C1304 662 1270 634 1222 612C1140 574 1076 536 1076 448C1076 356 1144 299 1240 299C1288 299 1332 307 1366 323Z"/>
+    <path d="M2075 656.3C2033.2 740.1 1947.6 793 1854 793C1717.6 793 1607 682.4 1607 546C1607 409.6 1717.6 299 1854 299C1961.7 299 2049 348.5 2049 409.5C2049 445.4 2019.9 474.5 1984 474.5C1948.1 474.5 1919 445.4 1919 409.5C1919 361.5 1899 331.5 1857 331.5C1785 331.5 1737 420 1737 533C1737 646 1799 719 1893 719C1969 719 2021 682 2075 630.3Z"/>
+    <path d="M2577 533H2267C2267 644 2327 719 2421 719C2485 719 2531 684 2569 628V654C2531 744 2457 793 2371 793C2237 793 2133 690 2133 550C2133 402 2237 299 2369 299C2497 299 2577 390 2577 533ZM2269 507H2453C2453 394 2425 325 2371 325C2317 325 2276 390 2269 507Z"/>
+    <path d="M2693 715V434C2693 392 2678 373 2628 369V356L2810 286V380C2846 329 2890 299 2947 299C3035 299 3083 360 3083 462V715C3083 748 3096 762 3141 767V780H2908V767C2953 762 2966 748 2966 715V480C2966 410 2944 377 2900 377C2864 377 2839 393 2810 423V715C2810 748 2823 762 2868 767V780H2635V767C2680 762 2693 748 2693 715Z"/>
+    <path d="M3247 338H3165V325C3213 321 3241 294 3247 241L3364 196V312H3495V338H3364V646C3364 694 3387 719 3425 719C3459 719 3489 700 3511 668V694C3483 760 3437 793 3377 793C3295 793 3247 748 3247 664Z"/>
+    <path d="M3855 323V458C3829 372 3787 325 3729 325C3689 325 3663 347 3663 382C3663 428 3697 458 3745 480C3827 518 3891 554 3891 638C3891 732 3817 793 3715 793C3663 793 3612 781 3573 757V619C3603 711 3653 767 3715 767C3765 767 3793 744 3793 708C3793 662 3759 634 3711 612C3629 574 3565 536 3565 448C3565 356 3633 299 3729 299C3777 299 3821 307 3855 323Z"/>
+    <path d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+    <path d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+    <path d="M4832 715V434C4832 392 4817 373 4767 369V356L4949 286V715C4949 748 4962 762 5007 767V780H4774V767C4819 762 4832 748 4832 715ZM4888.5 65C4924.4 65 4953.5 94.1 4953.5 130C4953.5 165.9 4924.4 195 4888.5 195C4852.6 195 4823.5 165.9 4823.5 130C4823.5 94.1 4852.6 65 4888.5 65Z"/>
+    <path d="M5105 715V148C5105 106 5090 87 5040 83V70L5222 0V715C5222 748 5235 762 5280 767V780H5047V767C5092 762 5105 748 5105 715Z"/>
+    <path d="M5379 715V148C5379 106 5364 87 5314 83V70L5496 0V715C5496 748 5509 762 5554 767V780H5321V767C5366 762 5379 748 5379 715Z"/>
+    <path d="M5660 715V434C5660 392 5645 373 5595 369V356L5777 286V715C5777 748 5790 762 5835 767V780H5602V767C5647 762 5660 748 5660 715ZM5716.5 65C5752.4 65 5781.5 94.1 5781.5 130C5781.5 165.9 5752.4 195 5716.5 195C5680.6 195 5651.5 165.9 5651.5 130C5651.5 94.1 5680.6 65 5716.5 65Z"/>
+    <path d="M6140 299C6276.4 299 6387 409.6 6387 546C6387 682.4 6276.4 793 6140 793C6003.6 793 5893 682.4 5893 546C5893 409.6 6003.6 299 6140 299ZM6109.2 327.2C6045.3 336.1 6007.2 441.4 6024.1 562.3C6041.1 683.2 6106.8 773.8 6170.8 764.9C6234.8 755.9 6272.9 650.6 6255.9 529.7C6238.9 408.9 6173.2 318.2 6109.2 327.2Z"/>
+    <path d="M6504 715V434C6504 392 6489 373 6439 369V356L6621 286V380C6657 329 6701 299 6758 299C6846 299 6894 360 6894 462V715C6894 748 6907 762 6952 767V780H6719V767C6764 762 6777 748 6777 715V480C6777 410 6755 377 6711 377C6675 377 6650 393 6621 423V715C6621 748 6634 762 6679 767V780H6446V767C6491 762 6504 748 6504 715Z"/>
+    <path d="M7301 323V458C7275 372 7233 325 7175 325C7135 325 7109 347 7109 382C7109 428 7143 458 7191 480C7273 518 7337 554 7337 638C7337 732 7263 793 7161 793C7109 793 7058 781 7019 757V619C7049 711 7099 767 7161 767C7211 767 7239 744 7239 708C7239 662 7205 634 7157 612C7075 574 7011 536 7011 448C7011 356 7079 299 7175 299C7223 299 7267 307 7301 323Z"/>
+  </symbol>
+</svg>
+
+<header class="ouverture jaune" style="padding-inline:var(--marge);padding-top:var(--marge)">
+  <div class="barre">
+    <svg class="nom" role="img" aria-label="Les cents billions"><use href="#nom"/></svg>
+    <p class="petit">Spécimen typographique</p>
+  </div>
+  <h1 class="affiche">
+    <span class="vh">On lit, on retourne, on relit.</span>
+    <span aria-hidden="true"><span class="ligne">On lit,</span><span class="ligne">on reto<span class="lettre">n</span>rne,</span><span class="ligne">on relit.</span></span>
+  </h1>
+  <canvas class="broc" role="img" aria-label="Un broc émaillé, son anse à gauche, imprimé en gros points"></canvas>
+  <div class="pied">
+    <p>Young Serif annonce, EB Garamond explique. <br>Dans ce titre, le&nbsp;u est un&nbsp;n&nbsp;retourné.</p>
+    <a class="bouton" href="#echelle">Voir les tailles</a>
+  </div>
+</header>
+
+<main>
+<section class="ouvre">
+  <h2 class="chapitre">Une voix forte, une&nbsp;voix posée.</h2>
+  <div class="grille voix">
+    <div class="notes">
+      <p class="geant y" aria-hidden="true">é</p>
+      <h3 class="intertitre">Young Serif</h3>
+      <p class="courant">Elle annonce : titres et grands mots. Une seule graisse, jamais tout en capitales, un point à la fin.</p>
+      <p class="signes y"><span>à â ç è é ê ë î ï ô ù û œ</span><span>É À Ç Œ « » ’ ! ? € ¢</span></p>
+    </div>
+    <div class="corps">
+      <p class="geant g" aria-hidden="true">é</p>
+      <h3 class="intertitre">EB Garamond</h3>
+      <p class="courant">Elle explique : textes, notes, boutons et chiffres. Graisse 480 pour lire, 600 pour les repères. <em>L’italique est réservé aux citations.</em></p>
+      <p class="signes"><span>à â ç è é ê ë î ï ô ù û œ</span><span>É À Ç Œ « » ’ ! ? € ¢</span></p>
+      <p class="ecart">Les deux é ont la même hauteur, parce que celui d’EB Garamond est réglé 1,25 fois plus gros. Côte à côte, on garde ce rapport.</p>
+    </div>
+  </div>
+</section>
+
+<section class="nuit mot">
+  <h2 class="vh">Le mot « un » se lit dans les deux sens</h2>
+  <p class="un" id="un" aria-hidden="true">un</p>
+  <div class="grille">
+    <div class="corps">
+      <p>À l’envers, « un » se lit encore « un ».<br>Un expert par domaine, une seule équipe.</p>
+      <button class="bouton" type="button" id="tourner">Retourner le mot</button>
+    </div>
+  </div>
+</section>
+
+<section class="jaune" id="echelle">
+  <div class="ouvre"><h2 class="chapitre">Sept tailles suffisent.</h2></div>
+  <div class="grille pas"><dl class="notes"><dt>Young Serif 400</dt><dd>De 64 à 232&nbsp;px, 13&nbsp;% de l’écran<br>Interligne 0,88, approche −0,035</dd></dl><p class="corps affiche">Affiche</p></div>
+  <div class="grille pas"><dl class="notes"><dt>Young Serif 400</dt><dd>De 44 à 116&nbsp;px, 7,2&nbsp;% de l’écran<br>Interligne 1,04, approche −0,022</dd></dl><p class="corps chapitre">Chapitre</p></div>
+  <div class="grille pas"><dl class="notes"><dt>EB Garamond 600</dt><dd>De 56 à 96&nbsp;px, 6&nbsp;% de l’écran<br>Interligne 1, approche −0,01</dd></dl><p class="corps chiffre lnum">1&nbsp;234,50&nbsp;€</p></div>
+  <div class="grille pas"><dl class="notes"><dt>Young Serif 400</dt><dd>De 28 à 40&nbsp;px, 2,6&nbsp;% de l’écran<br>Interligne 1,15, approche −0,01</dd></dl><p class="corps intertitre">Intertitre, pour ouvrir une partie</p></div>
+  <div class="grille pas"><dl class="notes"><dt>EB Garamond 480</dt><dd>De 24 à 32&nbsp;px, 2,2&nbsp;% de l’écran<br>Interligne 1,28, approche −0,005</dd></dl><p class="corps chapo">Chapô : deux ou trois lignes qui résument la page avant de la lire.</p></div>
+  <div class="grille pas"><dl class="notes"><dt>EB Garamond 480</dt><dd>21&nbsp;px partout<br>Interligne 1,42, 66&nbsp;signes par ligne</dd></dl><p class="corps courant">Texte courant : la taille de tout ce qui se lit. Elle ne change pas sur téléphone, la ligne devient seulement plus courte.</p></div>
+  <div class="grille pas"><dl class="notes"><dt>EB Garamond 600</dt><dd>16&nbsp;px partout, jamais moins<br>Interligne 1,35</dd></dl><p class="corps petit">Petit texte : légendes, repères, en-têtes de tableau.</p></div>
+</section>
+
+<section class="ouvre lecture">
+  <div class="grille">
+    <figure class="notes">
+      <canvas class="broc" id="broc2" role="img" aria-label="Le même broc à l’envers, son anse à droite : la silhouette d’un b"></canvas>
+      <figcaption class="petit">À&nbsp;l’endroit, l’anse dessine un&nbsp;c. À&nbsp;l’envers, le broc entier dessine un&nbsp;b.</figcaption>
+    </figure>
+    <div class="corps">
+      <h2 class="chapitre">On prend le problème par l’autre bout.</h2>
+      <p class="chapo">Un site qui rame, un plan à refaire, un tableau que personne n’ouvre : on regarde d’abord à quoi tout cela doit servir.</p>
+      <p class="courant">On commence par écouter. On demande qui se sert de l’outil, à quel moment, et ce qui le ralentit. Souvent, la question posée n’est pas la bonne. On la retourne jusqu’à ce qu’elle tienne en une phrase, puis on y répond.</p>
+      <h3 class="intertitre">Un expert par domaine, une seule équipe</h3>
+      <p class="courant">Sites web, plans 3D, automatisation et Power&nbsp;BI, visuels : chaque domaine a son expert, dans une seule équipe. Au 1<sup>er</sup> essai comme au 12<sup>e</sup>, on garde la même exigence.</p>
+      <p class="courant">On travaille à distance. On se rencontre d’abord par les mots, et <a href="#chiffres">les chiffres se vérifient</a>.</p>
+      <blockquote class="citation">« Vingt fois sur le métier remettez votre ouvrage : polissez-le sans cesse et le repolissez. »</blockquote>
+      <p class="petit">Nicolas Boileau, L’Art poétique, chant&nbsp;I</p>
+    </div>
+  </div>
+</section>
+
+<section class="ouvre" id="chiffres">
+  <h2 class="chapitre">Les chiffres s’alignent.</h2>
+  <div class="grille">
+    <div class="notes">
+      <div class="compare"><p class="chiffre">1&nbsp;908,76</p><p class="petit">Dans une phrase, ils ondulent comme des minuscules : 1&nbsp;908,76&nbsp;€ se fond dans le texte.</p></div>
+      <div class="compare"><p class="chiffre lnum">1&nbsp;908,76</p><p class="petit">Dans un tableau, ils ont tous la même hauteur et la même largeur.</p></div>
+    </div>
+    <div class="corps">
+      <table>
+        <caption class="petit">Montants d’essai, pour vérifier l’alignement</caption>
+        <thead><tr><th scope="col">Poste</th><th scope="col">Montant</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Site web</th><td>1&nbsp;111,11&nbsp;€</td></tr>
+          <tr><th scope="row">Plan 3D</th><td>808,08&nbsp;€</td></tr>
+          <tr><th scope="row">Tableau Power&nbsp;BI</th><td>2&nbsp;740,50&nbsp;€</td></tr>
+          <tr><th scope="row">Visuels</th><td>96,31&nbsp;€</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>4&nbsp;756,00&nbsp;€</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="lilas">
+  <div class="ouvre"><h2 class="chapitre">On se ressemble partout.</h2></div>
+  <div class="grille repli">
+    <div class="notes"><h3 class="intertitre">Site et PDF</h3><p>Young Serif et EB Garamond</p></div>
+    <div class="corps"><p style="font-family:var(--titre);font-weight:400">On retourne le problème.</p><p>Çà et là, l’œuvre « Noël » : 1&nbsp;234,50&nbsp;€, sans rien perdre.</p></div>
+  </div>
+  <div class="grille repli">
+    <div class="notes"><h3 class="intertitre">Word, PowerPoint, Excel</h3><p>Georgia gras et Garamond</p></div>
+    <div class="corps systeme"><p style="font-family:Georgia,serif;font-weight:700">On retourne le problème.</p><p style="font-family:Garamond,Georgia,serif;font-weight:400">Çà et là, l’œuvre « Noël » : 1&nbsp;234,50&nbsp;€, sans rien perdre.</p></div>
+  </div>
+  <div class="grille repli">
+    <div class="notes"><h3 class="intertitre">Power BI</h3><p>Georgia gras et Cambria</p></div>
+    <div class="corps systeme"><p style="font-family:Georgia,serif;font-weight:700">On retourne le problème.</p><p style="font-family:Cambria,Georgia,serif;font-weight:400;font-size:1.1875rem">Çà et là, l’œuvre « Noël » : 1&nbsp;234,50&nbsp;€, sans rien perdre.</p></div>
+  </div>
+</section>
+
+<section class="ouvre">
+  <h2 class="chapitre">Le nom se dessine, il&nbsp;ne se tape pas.</h2>
+  <div class="grille">
+    <div class="notes">
+      <p class="courant">Le logo n’est écrit dans aucune police. On pose toujours son fichier, avec un vide égal à la hauteur de son c.</p>
+    </div>
+    <div class="corps">
+      <div class="champ"><div class="vide"><svg role="img" aria-label="Le logo et son vide de protection"><use href="#nom"/></svg></div></div>
+      <div class="phrases">
+        <p class="chapo">Les&nbsp;cents&nbsp;billions réunit un expert par domaine.</p>
+        <p class="courant">Dans une phrase, le nom prend la police et la graisse de la phrase. Seul le L porte une majuscule. Il ne s’écrit jamais en Young Serif : à côté du logo, on croirait une copie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jaune signature">
+  <div class="grille">
+    <div class="notes">
+      <h2 class="chapo">Un cent retourné fait billions.</h2>
+      <button class="bouton" type="button" id="refaire">Refaire le demi-tour</button>
+    </div>
+    <svg class="signe corps" viewBox="4076 0 637 793" role="img" aria-label="Le c se retourne et devient le b du logo">
+      <path d="M4141 715V148C4141 106 4126 87 4076 83V70L4258 0V780H4083V767C4128 762 4141 748 4141 715Z"/>
+      <path class="c" id="c" d="M4245 435.7C4286.8 351.9 4372.4 299 4466 299C4602.4 299 4713 409.6 4713 546C4713 682.4 4602.4 793 4466 793C4358.3 793 4271 743.5 4271 682.5C4271 646.6 4300.1 617.5 4336 617.5C4371.9 617.5 4401 646.6 4401 682.5C4401 730.5 4421 760.5 4463 760.5C4535 760.5 4583 672 4583 559C4583 446 4521 373 4427 373C4351 373 4299 410 4245 461.7Z"/>
+    </svg>
+  </div>
+</section>
+</main>
+
+<div class="sous-jaune">
+<footer class="nuit grille">
+  <div class="notes"><svg class="nom" role="img" aria-label="Les cents billions"><use href="#nom"/></svg></div>
+  <div class="corps">
+    <p class="courant">Young Serif, dessinée par Bastien Sozeau, <a href="https://noirblancrouge.com/fonts/young-serif">NoirBlancRouge</a>. EB Garamond, dessinée par Georg Duffner et Octavio Pardo, <a href="https://github.com/octaviopardo/EBGaramond12">projet EB Garamond</a>.</p>
+    <p class="courant">Les deux sont libres, sous <a href="https://openfontlicense.org/open-font-license-official-text/">licence OFL&nbsp;1.1</a> : logo, site, PDF et usage commercial compris.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+const REDUIT = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* Contrôle : les trois fichiers de la marque sont-ils vraiment chargés ? */
+Promise.allSettled(['400 40px "Young Serif"', '480 40px "EB Garamond"', 'italic 480 40px "EB Garamond"'].map(f => document.fonts.load(f, 'é'))).then(r => {
+  const ok = r.every(x => x.status === 'fulfilled' && x.value.length > 0);
+  $('#alerte').hidden = ok;
+  console.info('Polices de la marque :', ok ? 'les trois fichiers sont chargés' : 'ABSENTES, secours affiché');
+});
+
+/* Demi-tours : un seul par écran */
+let angle = 0;
+$('#tourner').addEventListener('click', () => { angle += 180; $('#un').style.transform = `rotate(${angle}deg)`; });
+const c = $('#c');
+const refaire = () => { c.classList.add('avant'); c.getBoundingClientRect(); setTimeout(() => c.classList.remove('avant'), REDUIT ? 0 : 420); };
+$('#refaire').addEventListener('click', refaire);
+if (!REDUIT) {
+  const broc2 = $('#broc2');
+  const voir = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    voir.unobserve(e.target);
+    e.target === c ? refaire() : setTimeout(() => broc2.classList.remove('attend'), 420);
+  }), { threshold: .6 });
+  broc2.classList.add('attend');
+  voir.observe(broc2); voir.observe(c);
+}
+
+/* Le broc : volume calculé, éclairé, puis tramé en gros points comme une photo imprimée */
+const lisse = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const H = 1.7, CA = Math.cos(.3), SA = Math.sin(.3);
+const rayon = y => .66 + .03 * y;
+function dist(x, y, z) {
+  const r = Math.hypot(x, z), R = rayon(y);
+  const a = r - R + .05, b = Math.abs(y) - H + .05;
+  const plein = Math.min(Math.max(a, b), 0) + Math.hypot(Math.max(a, 0), Math.max(b, 0)) - .05;
+  const corps = Math.max(plein, -Math.max(r - R + .07, -(y + 1.55)));
+  const X = x * CA - z * SA, Z = x * SA + z * CA;
+  const anse = Math.max(Math.hypot((Math.hypot((X + .58) / .84, (y - .52) / .86) - 1) * .82, Z * .8) - .12, R - .03 - r);
+  const k = .09, h = Math.max(k - Math.abs(corps - anse), 0) / k;
+  return Math.min(corps, anse) - h * h * k * .25;
+}
+function tonalite(w, h) {
+  const T = new Float32Array(w * h).fill(-1), M = new Float32Array(w * h), vue = 4.05, cx = -.42, D = 9, haut = 3.7;
+  const n = Math.hypot(haut, D), fy = -haut / n, fz = -D / n, L = [-.5, .62, .6];
+  const viser = (i, j) => {
+    const v = (.5 - j / h) * vue / n;
+    let dx = (i / w - .5) * vue * w / h / n, dy = fy - v * fz, dz = fz + v * fy; const m = Math.hypot(dx, dy, dz); dx /= m; dy /= m; dz /= m;
+    for (let s = 0, t = 6.6; s < 90 && t < 12; s++) { const x = cx + dx * t, y = haut + dy * t, z = D + dz * t, d = dist(x, y, z); if (d < .002) return [x, y, z, dx, dy, dz]; t += d * .75; }
+    return null;
+  };
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const touche = viser(i + .5, j + .5);
+    if (!touche) continue;
+    M[j * w + i] = 1;
+    const [x, y, z, dx, dy, dz] = touche, e = .004;
+    let nx = dist(x + e, y, z) - dist(x - e, y, z), ny = dist(x, y + e, z) - dist(x, y - e, z), nz = dist(x, y, z + e) - dist(x, y, z - e);
+    const q = Math.hypot(nx, ny, nz); nx /= q; ny /= q; nz /= q;
+    let ombre = 1; for (let s = .06; s < 3;) { const o = dist(x + nx * .02 + L[0] * s, y + ny * .02 + L[1] * s, z + nz * .02 + L[2] * s); ombre = Math.min(ombre, 7 * o / s); if (o < .003) { ombre = 0; break; } s += Math.max(.04, o); }
+    let creux = 0; for (let s = 1; s < 5; s++) { const o = s * .11; creux += (o - dist(x + nx * o, y + ny * o, z + nz * o)) / 2 ** s; }
+    const dif = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]) * Math.max(0, ombre), f = 2 * (dx * nx + dy * ny + dz * nz), rx = dx - f * nx, ry = dy - f * ny;
+    let lum = .13 + .98 * dif + .13 * Math.max(0, nx * .8 + nz * .3); lum *= Math.max(.12, 1 - 2.2 * Math.max(0, creux));
+    const loin = Math.hypot(x, z) - rayon(y), bord = Math.abs(loin) < .09 && (y > H - .03 || loin > -.02 && loin < .02 && (y > H - .1 || y < -H + .09));
+    if (bord) lum *= .12;
+    if (loin > -.04) lum *= .3 + .7 * lisse(0, .42, -(dx * nx + dy * ny + dz * nz));
+    lum += .5 * lisse(-.86, -.78, rx) * (1 - lisse(-.62, -.54, rx)) * lisse(-.5, -.42, ry) * (bord ? .5 : 1);
+    T[j * w + i] = Math.min(.94, Math.max(.1, 1 - Math.pow(Math.min(1, lum), .82)));
+  }
+  // Contour adouci : seize visées par case, seulement là où l'objet s'arrête
+  const net = M.slice();
+  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+    const k = j * w + i, somme = net[k - 1] + net[k + 1] + net[k - w] + net[k + w] + net[k];
+    if (somme === 0 || somme === 5) continue;
+    let dedans = 0; for (let a = 0; a < 16; a++) if (viser(i + (a % 4 + .5) / 4, j + ((a >> 2) + .5) / 4)) dedans++;
+    M[k] = dedans / 16;
+  }
+  return [T, M];
+}
+const TW = 180, TH = 300, [TON, FORME] = tonalite(TW, TH);
+function tramer(cv) {
+  const px = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * px), He = Math.round(cv.clientHeight * px);
+  if (!W || cv.width === W && cv.dataset.fait) return;
+  cv.width = W; cv.height = He; cv.dataset.fait = 1;
+  const g = cv.getContext('2d'), im = g.createImageData(W, He), p = Math.max(6.5, cv.clientWidth / 42) * px, w2 = 2 * Math.PI / p / Math.SQRT2;
+  const [r, v, b] = getComputedStyle(cv).color.match(/\d+/g).map(Number);
+  for (let y = 0; y < He; y++) for (let x = 0; x < W; x++) {
+    const a = Math.min(TW - 1.001, Math.max(0, x / W * TW - .5)), o = Math.min(TH - 1.001, Math.max(0, y / He * TH - .5)), i = a | 0, j = o | 0, fa = a - i, fo = o - j;
+    let ton = 0, plein = 0, forme = 0;
+    for (let c4 = 0; c4 < 4; c4++) {
+      const k = (j + (c4 >> 1)) * TW + i + (c4 & 1), po = (c4 & 1 ? fa : 1 - fa) * (c4 >> 1 ? fo : 1 - fo);
+      forme += FORME[k] * po;
+      if (TON[k] >= 0) { ton += TON[k] * po; plein += po; }
+    }
+    if (!plein) continue;
+    const s = .5 + .25 * (Math.cos((x + y) * w2) + Math.cos((x - y) * w2));
+    const encre = Math.min(1, Math.max(0, (s - 1 + ton / plein) * p * .6 + .5)) * Math.min(1, Math.max(0, (forme - .5) * W / TW + .5));
+    const k = (y * W + x) * 4; im.data[k] = r; im.data[k + 1] = v; im.data[k + 2] = b; im.data[k + 3] = encre * 255;
+  }
+  g.putImageData(im, 0, 0);
+}
+const brocs = document.querySelectorAll('.broc');
+let attente; new ResizeObserver(() => { clearTimeout(attente); attente = setTimeout(() => brocs.forEach(tramer), 60); }).observe(document.documentElement);
+brocs.forEach(tramer);
+</script>
+</body>
+</html>

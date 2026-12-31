@@ -1,0 +1,62 @@
+[
+ {
+  "nom": "Vert forge",
+  "hex": "#0B3B2C",
+  "rgb": [
+   11,
+   59,
+   44
+  ],
+  "cmjn_approx": [
+   81,
+   0,
+   25,
+   77
+  ]
+ },
+ {
+  "nom": "Soufre",
+  "hex": "#F5DC45",
+  "rgb": [
+   245,
+   220,
+   69
+  ],
+  "cmjn_approx": [
+   0,
+   10,
+   72,
+   4
+  ]
+ },
+ {
+  "nom": "Brume",
+  "hex": "#DDEFE2",
+  "rgb": [
+   221,
+   239,
+   226
+  ],
+  "cmjn_approx": [
+   8,
+   0,
+   5,
+   6
+  ]
+ },
+ {
+  "nom": "Blanc",
+  "hex": "#FFFFFF",
+  "rgb": [
+   255,
+   255,
+   255
+  ],
+  "cmjn_approx": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+]

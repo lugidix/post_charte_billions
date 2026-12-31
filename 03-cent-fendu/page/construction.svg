@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-900 -860 1720 1720" role="img" aria-labelledby="tc">
+<title id="tc">Construction de l'emblème : grille de 32 modules, deux axes, points et poignées réels, épaisseurs</title>
+<defs>
+<pattern id="module" x="-640" y="-640" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H40M0 0V40" stroke="#1F6A57" stroke-width="1.4" opacity=".42"/></pattern>
+</defs>
+<rect x="-900" y="-860" width="1720" height="1720" fill="#fff"/>
+<!-- la forme finale, tracés identiques à logo.svg -->
+<g id="forme" fill="#C3D6CB">
+<path d="M-12 -640C-324 -532.6 -560 -355 -560 0C-560 355 -324 532.6 -12 640L-70 320C-174.7 312.7 -240 205 -240 0C-240 -205 -174.7 -312.7 -70 -320Z"/>
+<path d="M12 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320Z"/>
+<path d="M12 640L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 12 640Z"/>
+</g>
+<!-- grille : 1 module u = 40 unités, 32 modules de côté -->
+<rect x="-640" y="-640" width="1280" height="1280" fill="url(#module)"/>
+<path d="M-640 -640H640V640H-640Z" fill="none" stroke="#1F6A57" stroke-width="2"/>
+<!-- axe de symétrie (horizontal) et axe de la fente (vertical) -->
+<g id="axes" stroke="#0A2A23" stroke-width="3" stroke-dasharray="22 8 4 8"><path d="M-640 0H640"/><path d="M0 -700V700"/></g>
+<!-- lignes d'alignement utilisées -->
+<g id="alignements" stroke="#0A2A23" stroke-width="2" stroke-dasharray="7 7"><path d="M-700 -320H640M-700 320H640"/><path d="M-560 -640V730M-240 -640V640M600 -640V730"/><path d="M600 -200H690M600 200H690"/></g>
+<!-- poignées de Bézier réelles : aucune n'est décorative, elles viennent des tracés -->
+<g id="poignees" stroke="#1F6A57" stroke-width="4" fill="none">
+<path d="M-12 -640L-324 -532.6M-560 -355V355M-12 640L-324 532.6M-70 320L-174.7 312.7M-240 -205V205M-70 -320L-174.7 -312.7"/>
+<path d="M12 -640L324 -532.6M600 -200L478.8 -418.7M600 -200L445 -256.4M70 -320L284.9 -312.5"/>
+<path d="M12 640L324 532.6M600 200L478.8 418.7M600 200L445 256.4M70 320L284.9 312.5"/>
+</g>
+<g id="bouts-de-poignees" fill="#fff" stroke="#1F6A57" stroke-width="4">
+<circle cx="-324" cy="-532.6" r="8"/><circle cx="-560" cy="-355" r="8"/><circle cx="-560" cy="355" r="8"/><circle cx="-324" cy="532.6" r="8"/><circle cx="-174.7" cy="312.7" r="8"/><circle cx="-240" cy="205" r="8"/><circle cx="-240" cy="-205" r="8"/><circle cx="-174.7" cy="-312.7" r="8"/>
+<circle cx="324" cy="-532.6" r="8"/><circle cx="478.8" cy="-418.7" r="8"/><circle cx="445" cy="-256.4" r="8"/><circle cx="284.9" cy="-312.5" r="8"/>
+<circle cx="324" cy="532.6" r="8"/><circle cx="478.8" cy="418.7" r="8"/><circle cx="445" cy="256.4" r="8"/><circle cx="284.9" cy="312.5" r="8"/>
+</g>
+<!-- 12 points d'ancrage : 6 pour le dos, 3 par lame -->
+<g id="points" fill="#0A2A23">
+<path d="M-21 -649h18v18h-18zM-569 -9h18v18h-18zM-21 631h18v18h-18zM-79 311h18v18h-18zM-249 -9h18v18h-18zM-79 -329h18v18h-18z"/>
+<path d="M3 -649h18v18h-18zM591 -209h18v18h-18zM61 -329h18v18h-18zM3 631h18v18h-18zM591 191h18v18h-18zM61 311h18v18h-18z"/>
+</g>
+<!-- cotes, en modules -->
+<g id="cotes" stroke="#0A2A23" stroke-width="3" fill="none">
+<path d="M-560 740H600M-560 726V754M600 726V754"/>
+<path d="M-780 -640V640M-794 -640H-766M-794 640H-766"/>
+<path d="M-690 -640V640M-704 -640H-676M-704 -320H-676M-704 320H-676M-704 640H-676"/>
+<path d="M680 -200V200M666 -200H694M666 200H694"/>
+<path d="M-70 -760H70M-70 -774V-746M70 -774V-746"/>
+<path d="M-556 60H-244M-556 46V74M-244 46V74"/>
+</g>
+<!-- pente du sommet : 19° sous l'horizontale, la même des deux côtés -->
+<g id="angle" stroke="#0A2A23" stroke-width="3" fill="none"><path d="M232 -640A220 220 0 0 1 220 -568.4"/></g>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#0A2A23" text-anchor="middle">
+<text x="20" y="790">29 u</text>
+<text x="-840" y="10">32 u</text>
+<text x="-734" y="-470">8 u</text><text x="-734" y="10">16 u</text><text x="-734" y="490">8 u</text>
+<text x="742" y="10">10 u</text>
+<text x="0" y="-794">fente : 3,5 u contre le blanc, 0,6 u au sommet</text>
+<text x="-400" y="108">dos : 8 u</text>
+<text x="274" y="-592">19°</text>
+</g>
+</svg>

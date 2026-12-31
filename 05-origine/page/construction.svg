@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 1620 1120" role="img" aria-labelledby="titre-construction" font-family="'Libre Franklin',Arial,sans-serif" font-size="22">
+<title id="titre-construction">Construction du logo D</title>
+<rect x="-60" y="-60" width="1620" height="1120" fill="#fff"/>
+<g id="logo" fill="#B1B1B1" fill-rule="evenodd">
+<path d="M0 500A500 500 0 1 1 1000 500A500 500 0 1 1 0 500ZM104 500A396 396 0 1 1 896 500A396 396 0 1 1 104 500Z"/>
+<path d="M437 141.4A180 180 0 1 0 670.2 251.4C650.9 338.8 618.5 409 534.2 409L437 409Z"/>
+<path d="M487 515.6A206 206 0 0 1 330.7 427.4A180 180 0 1 0 487 715L487 682.6C451.4 716.1 418.1 736.6 368.2 736.6C324.5 736.6 289 686.6 289 625C289 566.3 324.5 518.8 368.2 518.8C418.1 518.8 451.4 537.6 487 568.3Z"/>
+<path d="M513 515.6A206 206 0 0 0 669.3 427.4A180 180 0 0 1 836.6 594.4L774 607L836.6 619.6A180 180 0 0 1 513 715ZM604.8 517L667.8 517C705.6 517 730.8 534 730.8 555.7C730.8 577.4 705.6 594.5 667.8 594.5L604.8 594.5ZM604.8 619.5L677.7 619.5C721.4 619.5 750.6 646.1 750.6 679.8C750.6 713.6 721.4 740.2 677.7 740.2L604.8 740.2Z"/>
+</g>
+<g id="cercles" fill="none" stroke="#000" stroke-width="1.6">
+<circle cx="500" cy="500" r="500"/><circle cx="500" cy="500" r="396"/><circle cx="500" cy="500" r="370" stroke-dasharray="10 8"/>
+<circle cx="500" cy="310" r="180"/><circle cx="343" cy="607" r="180"/><circle cx="657" cy="607" r="180"/>
+<circle cx="500" cy="310" r="206" stroke-dasharray="3 7"/>
+</g>
+<g id="axes" stroke="#757575" stroke-width="1.6" stroke-dasharray="14 5 3 5"><path d="M500 60V960M150 607H880M500 310L343 607L657 607Z" fill="none"/></g>
+<g id="lignes-de-base" stroke="#000" stroke-width="1.6"><path d="M400 409H1100M330 740.2H1100"/></g>
+<g id="centres"><circle cx="500" cy="500" r="6"/><circle cx="500" cy="310" r="6"/><circle cx="343" cy="607" r="6"/><circle cx="657" cy="607" r="6"/></g>
+<g id="cotes" fill="none" stroke="#000" stroke-width="3"><path d="M0 -24V-44M104 -24V-44M0 -34H104"/><path d="M487 822V842M513 822V842M487 832H513"/></g>
+<text x="116" y="-27">cadre 104</text><text x="526" y="840">joint 26</text>
+<text x="1112" y="416">sol du L : 0,409 D</text><text x="1112" y="747">sol du B : 0,740 D</text>
+<g id="mesures"><text x="1080" y="20" font-size="30">Pour R = 500</text>
+<text x="1080" y="66">Cadre : 104, soit 0,208 R</text><text x="1080" y="98">Rond : rayon 180, soit 0,360 R</text><text x="1080" y="130">Joint : 26 partout, soit 0,052 R</text><text x="1080" y="162">Centre du logo aux centres : 190</text><text x="1080" y="194">Le L garde son rond entier</text><text x="1080" y="226">C et B creusés au rayon 206 (180 + 26)</text><text x="1080" y="258">Barre du B : 25, égale au joint à l’œil</text><text x="1080" y="290">Hauteurs : L 349, C et B 360</text></g>
+<g id="ouvertures"><text x="1080" y="900" font-size="30">Quatre ouvertures</text><text x="1080" y="940">Une dans le L, une dans le C, deux dans le B</text></g>
+</svg>
